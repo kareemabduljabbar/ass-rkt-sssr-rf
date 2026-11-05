@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>АСС «РКТ СССР и РФ» — Сравнение</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #1b2733; background: #eef1f5; }
+
+  .topbar { height: 64px; background: #14324f; color: #fff; display: flex; align-items: center; padding: 0 24px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 320px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: #2f5d8a; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .brand-text strong { display: block; font-size: 15px; font-weight: 600; }
+  .brand-text span { display: block; font-size: 11px; color: #9fb3c8; margin-top: 1px; }
+  .search { position: relative; flex: 1; max-width: 560px; }
+  .search input { width: 100%; height: 40px; border: none; border-radius: 8px; padding: 0 14px 0 40px; font-size: 14px; outline: none; }
+  .search svg { position: absolute; left: 12px; top: 11px; opacity: .45; }
+  .user { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .role { font-size: 12px; color: #9fb3c8; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #2f5d8a; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+  .tabs { height: 48px; background: #fff; border-bottom: 1px solid #dfe5ec; display: flex; align-items: center; padding: 0 24px; gap: 4px; }
+  .tabs a { padding: 15px 14px; font-size: 14px; color: #4a5b6c; text-decoration: none; border-bottom: 2px solid transparent; }
+  .tabs a.active { color: #14324f; border-bottom-color: #2f5d8a; font-weight: 600; }
+  .count { background: #2f5d8a; color: #fff; font-size: 11px; border-radius: 9px; padding: 1px 6px; margin-left: 5px; }
+
+  .wrap { padding: 20px 24px; height: 888px; }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+  h1 { font-size: 22px; font-weight: 600; color: #14324f; }
+  .muted { font-size: 13px; color: #6b7a8a; }
+  .spacer { flex: 1; }
+  .btn { height: 38px; padding: 0 16px; border: none; border-radius: 8px; background: #2f5d8a; color: #fff; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #3b4a5a; border: 1px solid #dfe5ec; font-weight: 500; }
+
+  .tablecard { background: #fff; border: 1px solid #dfe5ec; border-radius: 10px; overflow: hidden; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  thead th { text-align: left; font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: #6b7a8a; font-weight: 600; padding: 12px 14px; background: #f8fafc; border-bottom: 1px solid #dfe5ec; }
+  thead th.obj { background: #f2f6fa; }
+  .objhead { display: flex; align-items: flex-start; gap: 8px; }
+  .objname { font-size: 14px; font-weight: 600; color: #14324f; text-transform: none; letter-spacing: 0; }
+  .objsub { font-size: 11.5px; color: #6b7a8a; text-transform: none; letter-spacing: 0; margin-top: 2px; }
+  .rm { margin-left: auto; color: #9fb0c0; font-size: 16px; line-height: 1; cursor: pointer; }
+  td { padding: 11px 14px; border-bottom: 1px solid #eef1f5; font-size: 13.5px; }
+  tr:last-child td { border-bottom: none; }
+  td.k { color: #6b7a8a; background: #fcfdfe; }
+  td.diff { background: #fff7e0; font-weight: 600; color: #4a3b12; }
+  td.same { color: #55657a; }
+
+  .legend { display: flex; align-items: center; gap: 18px; margin-top: 14px; font-size: 12.5px; color: #6b7a8a; }
+  .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: #fff7e0; border: 1px solid #f0dfae; margin-right: 6px; vertical-align: -1px; }
+
+  .summary { margin-top: 18px; background: #fff; border: 1px solid #dfe5ec; border-radius: 10px; padding: 14px 18px 8px; }
+  .summary h2 { font-size: 15px; font-weight: 600; color: #14324f; margin-bottom: 6px; }
+  .summary ul { list-style: none; }
+  .summary li { position: relative; padding: 8px 0 8px 18px; font-size: 13.5px; color: #31404f; border-bottom: 1px solid #f1f4f8; }
+  .summary li:last-child { border-bottom: none; }
+  .summary li:before { content: ""; position: absolute; left: 2px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: #2f5d8a; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">РКТ</div>
+    <div class="brand-text">
+      <strong>АСС «РКТ СССР и РФ»</strong>
+      <span>автоматизированная справочная система</span>
+    </div>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14324f" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+    </svg>
+    <input type="text" placeholder="Поиск: Р-7, 8К71, «Союз» ...">
+  </div>
+  <div class="user">
+    <span class="role">Редактор</span>
+    <div class="avatar">ДП</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <a href="#">Каталог</a>
+  <a href="#">Хронология</a>
+  <a href="#">Справочники</a>
+  <a href="#">Подборки</a>
+  <a class="active" href="#">Сравнение<span class="count">3</span></a>
+</nav>
+
+<div class="wrap">
+  <div class="head">
+    <h1>Сравнение объектов</h1>
+    <span class="muted">3 из 5</span>
+    <div class="spacer"></div>
+    <button class="btn ghost">Добавить объект</button>
+    <button class="btn">Экспорт</button>
+  </div>
+
+  <div class="tablecard">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:280px">Характеристика</th>
+          <th class="obj" style="width:373px">
+            <div class="objhead">
+              <div>
+                <div class="objname">Р-7</div>
+                <div class="objsub">8К71 · 1957</div>
+              </div>
+              <span class="rm">×</span>
+            </div>
+          </th>
+          <th class="obj" style="width:373px">
+            <div class="objhead">
+              <div>
+                <div class="objname">«Союз-2.1б»</div>
+                <div class="objsub">14А14 · 2006</div>
+              </div>
+              <span class="rm">×</span>
+            </div>
+          </th>
+          <th class="obj" style="width:373px">
+            <div class="objhead">
+              <div>
+                <div class="objname">«Ангара-А5»</div>
+                <div class="objsub">14А127 · 2014</div>
+              </div>
+              <span class="rm">×</span>
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="k">Тип</td><td class="same">Ракета-носитель</td><td class="same">Ракета-носитель</td><td class="same">Ракета-носитель</td></tr>
+        <tr><td class="k">Первый пуск</td><td class="diff">1957</td><td class="diff">2006</td><td class="diff">2014</td></tr>
+        <tr><td class="k">Стартовая масса</td><td class="diff">267 т</td><td class="diff">313 т</td><td class="diff">773 т</td></tr>
+        <tr><td class="k">Длина</td><td class="diff">31,0 м</td><td class="diff">46,3 м</td><td class="diff">55,4 м</td></tr>
+        <tr><td class="k">Диаметр</td><td class="same">10,3 м</td><td class="same">10,3 м</td><td class="diff">8,9 м</td></tr>
+        <tr><td class="k">ПН на НОО</td><td class="diff">1,3 т</td><td class="diff">8,2 т</td><td class="diff">24,5 т</td></tr>
+        <tr><td class="k">Число ступеней</td><td class="diff">2</td><td class="diff">3</td><td class="diff">3</td></tr>
+        <tr><td class="k">Топливо</td><td class="same">керосин + O₂</td><td class="same">керосин + O₂</td><td class="diff">керосин + O₂ (кислород)</td></tr>
+        <tr><td class="k">Разработчик</td><td class="diff">ОКБ-1</td><td class="diff">ЦСКБ-Прогресс</td><td class="diff">ГКНПЦ им. М. В. Хруничева</td></tr>
+        <tr><td class="k">Статус</td><td class="diff">снята с эксплуатации</td><td class="diff">эксплуатируется</td><td class="diff">эксплуатируется</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="legend">
+    <span><span class="swatch"></span>различающиеся значения выделены</span>
+    <span>остальные значения совпадают</span>
+    <span class="spacer"></span>
+    <span>Максимум 5 объектов</span>
+  </div>
+
+  <div class="summary">
+    <h2>Итоги сравнения</h2>
+    <ul>
+      <li>Наибольшая стартовая масса — «Ангара-А5» (773 т), наименьшая — Р-7 (267 т).</li>
+      <li>Наибольшая полезная нагрузка на НОО — «Ангара-А5» (24,5 т).</li>
+      <li>Эксплуатируются «Союз-2.1б» и «Ангара-А5», Р-7 снята с эксплуатации.</li>
+      <li>Совпадают тип носителя и тип топлива — керосин и жидкий кислород.</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

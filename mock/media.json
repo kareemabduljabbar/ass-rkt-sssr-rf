@@ -1,0 +1,1141 @@
+{
+  "meta": {
+    "schema": "assrkt-media-extension-v1",
+    "generated_at": "2026-12-15T16:26:25.361Z",
+    "note": "Демонстрационное расширение API изображениями. В актуальной SQL-схеме (docs/sql/01_schema.sql) таблиц и полей для изображений нет; требуется миграция из docs/site/MEDIA.md. Поля не являются существующими полями БД.",
+    "attribution": "Все файлы получены с Wikimedia Commons; автор и лицензия указаны в каждом объекте MediaImage.",
+    "local_root": "/images/"
+  },
+  "products": {
+    "1": {
+      "cover": {
+        "url": "/images/products/r7-launch.jpg",
+        "alt": "Ракета-носитель «Союз-ФГ» стартует с космодрома Байконур",
+        "caption": "Пуск ракеты-носителя «Союз-ФГ» семейства Р-7 с кораблём «Союз ТМА-9», 18 сентября 2006 года.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Sojuz_TMA-9_into_flight.jpg",
+        "author": "Bill Ingalls",
+        "license": "Public domain",
+        "license_url": null,
+        "width": 1491,
+        "height": 2369
+      },
+      "gallery": [
+        {
+          "url": "/images/products/r7-vdnkh.jpg",
+          "alt": "Ракета семейства Р-7 на ВДНХ",
+          "caption": "Ракета-носитель «Восток» семейства Р-7 на ВДНХ (павильон «Космос»).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Semyorka_Rocket_R7_by_Sergei_Korolyov_in_VDNH_Ostankino_RAF0540.jpg",
+          "author": "Sergei Arssenev",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2616,
+          "height": 3488
+        },
+        {
+          "url": "/images/products/r7-stamp.jpg",
+          "alt": "Почтовая марка России с изображением межконтинентальной ракеты Р-7",
+          "caption": "Почтовая марка России 2004 года с изображением межконтинентальной баллистической ракеты Р-7.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Russia_stamp_2004_%E2%84%96_988.jpg",
+          "author": "Почта России (эскиз марки); скан — Meshok.net",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 528,
+          "height": 734
+        },
+        {
+          "url": "/images/products/r7-evolution.png",
+          "alt": "Схема эволюции ракет семейства Р-7",
+          "caption": "Эволюция ранних советских носителей семейства Р-7: от МБР Р-7 до «Востока» и «Союза» (схема NASA).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Roket_Launcher_R-7.svg",
+          "author": "NASA / Peter Gorin / Emmanuel Dissais",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 1123,
+          "height": 784
+        }
+      ]
+    },
+    "3": {
+      "cover": {
+        "url": "/images/products/r7-vdnkh.jpg",
+        "alt": "Ракета семейства Р-7 на ВДНХ",
+        "caption": "Ракета-носитель «Восток» семейства Р-7 на ВДНХ (павильон «Космос»).",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Semyorka_Rocket_R7_by_Sergei_Korolyov_in_VDNH_Ostankino_RAF0540.jpg",
+        "author": "Sergei Arssenev",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2616,
+        "height": 3488
+      },
+      "gallery": [
+        {
+          "url": "/images/products/vostok-stamp.jpg",
+          "alt": "Почтовая марка СССР с ракетой «Восток» на стартовом столе",
+          "caption": "Почтовая марка СССР 1969 года «Восток на стартовом столе».",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3732_stamp_(Vostok_on_Launching_Pad).jpg",
+          "author": "USSR Post",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 903,
+          "height": 1253
+        },
+        {
+          "url": "/images/people/gagarin.jpg",
+          "alt": "Портрет Юрия Гагарина",
+          "caption": "Юрий Алексеевич Гагарин — первый космонавт планеты.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_(cropped).jpg",
+          "author": "ТАСС",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 1306,
+          "height": 1597
+        },
+        {
+          "url": "/images/products/r7-evolution.png",
+          "alt": "Схема эволюции ракет семейства Р-7",
+          "caption": "Эволюция ранних советских носителей семейства Р-7: от МБР Р-7 до «Востока» и «Союза» (схема NASA).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Roket_Launcher_R-7.svg",
+          "author": "NASA / Peter Gorin / Emmanuel Dissais",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 1123,
+          "height": 784
+        }
+      ]
+    },
+    "8": {
+      "cover": {
+        "url": "/images/products/soyuz21b-launch-01.jpg",
+        "alt": "Ракета «Союз-2.1б» стартует с космодрома",
+        "caption": "Пуск ракеты-носителя «Союз-2.1б» с космическим аппаратом «Глонасс-К2» № 13Л.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_2.1b_GLONASS-K2_13L_launch_01.jpg",
+        "author": "Министерство обороны Российской Федерации",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "width": 1200,
+        "height": 800
+      },
+      "gallery": [
+        {
+          "url": "/images/products/soyuz21b-launch-02.jpg",
+          "alt": "Пуск ракеты «Союз-2.1б»",
+          "caption": "Кадр пуска ракеты-носителя «Союз-2.1б» с космическим аппаратом «Глонасс-К2» № 13Л.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_2.1b_GLONASS-K2_13L_launch_02.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "url": "/images/products/soyuz21b-launch-03.jpg",
+          "alt": "Кадр старта ракеты «Союз-2.1б»",
+          "caption": "Пуск ракеты-носителя «Союз-2.1б» с космическим аппаратом «Глонасс-К2» № 13Л: кадр старта.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_2.1b_GLONASS-K2_13L_launch_03.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "url": "/images/products/soyuz21b-launch-04.jpg",
+          "alt": "Ракета «Союз-2.1б» на стартовой площадке 43/3",
+          "caption": "Ракета «Союз-2.1б» на стартовой площадке 43/3.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_2.1b_GLONASS-K2_13L_launch_04.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 1200,
+          "height": 800
+        },
+        {
+          "url": "/images/products/soyuz-engines.jpg",
+          "alt": "Сборка ракеты «Союз» в монтажном корпусе",
+          "caption": "Сборка ракеты «Союз» с кораблём «Союз ТМА-5» в монтажном корпусе Байконура, 2004 год.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_rocket_engines.jpg",
+          "author": "Bill Ingalls",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 3000,
+          "height": 1926
+        }
+      ]
+    },
+    "10": {
+      "cover": {
+        "url": "/images/products/proton-k-zvezda.jpg",
+        "alt": "«Протон-К» стартует с модулем «Звезда»",
+        "caption": "Пуск ракеты-носителя «Протон-К» с модулем «Звезда» для Международной космической станции, 2000 год.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Proton_Zvezda_crop.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "license_url": null,
+        "width": 1466,
+        "height": 2134
+      },
+      "gallery": [
+        {
+          "url": "/images/products/proton-k-zarya.jpg",
+          "alt": "«Протон-К» с модулем «Заря»",
+          "caption": "Пуск «Протона-К» с модулем «Заря» — первым элементом Международной космической станции, 1998 год.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Proton-K-Zarya.jpg",
+          "author": "NASA",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 2000,
+          "height": 3048
+        },
+        {
+          "url": "/images/products/proton-k-granat.jpg",
+          "alt": "«Протон-К» с обсерваторией «Гранат» перед пуском",
+          "caption": "«Протон-К» с обсерваторией «Гранат» перед пуском.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Proton_with_Granat.jpg",
+          "author": "Роскосмос",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 351,
+          "height": 441
+        }
+      ]
+    },
+    "11": {
+      "cover": {
+        "url": "/images/products/proton-m-night.jpg",
+        "alt": "Ночной старт ракеты «Протон-М»",
+        "caption": "Ночной пуск «Протона-М» с космическим аппаратом «Благовест», 17 августа 2017 года.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Night_start_of_Proton-M_rocket_with_Blagovest_satellite_17.08.2017.jpg",
+        "author": "Роскосмос",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "width": 550,
+        "height": 390
+      },
+      "gallery": [
+        {
+          "url": "/images/products/proton-m-rollout.jpg",
+          "alt": "«Протон-М» в монтажном корпусе перед вывозом",
+          "caption": "«Протон-М» в монтажном корпусе перед вывозом на стартовый комплекс, январь 2005 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Proton-M_Being_Readied_for_Rollout,_January_2005.jpg",
+          "author": "alexpgp",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+          "width": 2742,
+          "height": 1407
+        },
+        {
+          "url": "/images/products/proton-m-model.jpg",
+          "alt": "Макет ракеты «Протон-М» с головным обтекателем",
+          "caption": "Макет «Протона-М» с головным обтекателем диаметром 5 м на Парижском авиасалоне, 2011 год.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Model_of_Proton-M_launcher_with_5m_fairing.jpg",
+          "author": "Pavel Kolotilov",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "width": 1832,
+          "height": 3264
+        }
+      ]
+    },
+    "14": {
+      "cover": {
+        "url": "/images/products/angara-a5-launch-05.jpg",
+        "alt": "Старт ракеты «Ангара-А5»",
+        "caption": "Пуск ракеты-носителя «Ангара-А5» с космодрома Плесецк 19 июня 2025 года.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Angara-A5_from_the_Plesetsk_cosmodrome_(2025-06-19)_05.jpg",
+        "author": "Министерство обороны Российской Федерации",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "width": 6016,
+        "height": 4016
+      },
+      "gallery": [
+        {
+          "url": "/images/products/angara-a5-launch-01.jpg",
+          "alt": "«Ангара-А5» на стартовом комплексе",
+          "caption": "Ракета «Ангара-А5» на стартовом комплексе космодрома Плесецк, 19 июня 2025 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Angara-A5_from_the_Plesetsk_cosmodrome_(2025-06-19)_01.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 3000,
+          "height": 2000
+        },
+        {
+          "url": "/images/products/angara-a5-launch-02.jpg",
+          "alt": "Пуск «Ангары-А5» с Плесецка",
+          "caption": "Пуск «Ангары-А5» с космодрома Плесецк, 19 июня 2025 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Angara-A5_from_the_Plesetsk_cosmodrome_(2025-06-19)_02.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 6016,
+          "height": 4016
+        },
+        {
+          "url": "/images/products/angara-a5-launch-03.jpg",
+          "alt": "Ракета «Ангара-А5» в полёте",
+          "caption": "Кадр пуска «Ангары-А5» с космодрома Плесецк, 19 июня 2025 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Launch_of_the_Angara-A5_from_the_Plesetsk_cosmodrome_(2025-06-19)_03.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 3000,
+          "height": 2000
+        }
+      ]
+    },
+    "15": {
+      "cover": {
+        "url": "/images/products/energia-transporter.jpg",
+        "alt": "Ракета «Энергия» на транспортёре",
+        "caption": "Транспортировка ракеты-носителя «Энергия» на стартовый комплекс.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Energia-rocket-transporter-1.jpg",
+        "author": "Аркадий Тарасов",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 1480,
+        "height": 1092
+      },
+      "gallery": [
+        {
+          "url": "/images/products/buran-an225.jpg",
+          "alt": "«Буран» на самолёте-транспортировщике Ан-225",
+          "caption": "Орбитальный корабль «Буран» на самолёте-транспортировщике Ан-225 на авиасалоне в Ле-Бурже, 1989 год.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_(cropped).JPEG",
+          "author": "Master Sgt. Dave Casey (USAF)",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 1076,
+          "height": 568
+        },
+        {
+          "url": "/images/products/energia-render.png",
+          "alt": "Компьютерная визуализация ракеты «Энергия»",
+          "caption": "Компьютерная визуализация ракеты-носителя «Энергия» (свободная лицензия).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Energia_Render_3_corrected.png",
+          "author": "Galopujacyjez , Liquidhype777",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2160,
+          "height": 3840
+        },
+        {
+          "url": "/images/products/buran-energiya-model.jpg",
+          "alt": "Модель комплекса «Энергия — Буран»",
+          "caption": "Модель комплекса «Энергия — Буран».",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Buran-Energiya_235.jpg",
+          "author": "CucaEd",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2352,
+          "height": 1564
+        }
+      ]
+    },
+    "16": {
+      "cover": {
+        "url": "/images/products/n1-mockup.jpg",
+        "alt": "Макет ракеты Н-1 на стартовом столе",
+        "caption": "Макет Н-1 1М1 на стартовой позиции Байконура, конец 1967 года.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:N1_1M1_mockup_on_the_launch_pad_at_the_Baikonur_Cosmodrome_in_late_1967.jpg",
+        "author": "National Reconnaissance Office",
+        "license": "Public domain",
+        "license_url": null,
+        "width": 916,
+        "height": 1500
+      },
+      "gallery": [
+        {
+          "url": "/images/products/n1-kh8.jpg",
+          "alt": "Космический снимок ракеты Н-1 на стартовой позиции",
+          "caption": "Снимок разведывательного спутника KH-8: ракета Н-1 на площадке Тюратам, 19 сентября 1968 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:KH-8_N1.jpg",
+          "author": "U.S. Air Force",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 2624,
+          "height": 3456
+        }
+      ]
+    },
+    "19": {
+      "cover": {
+        "url": "/images/products/sputnik-replica.jpg",
+        "alt": "Макет первого искусственного спутника Земли ПС-1",
+        "caption": "Макет первого искусственного спутника Земли ПС-1 в Музее космонавтики и ракетной техники, Санкт-Петербург.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+        "author": "Andrey Butko",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 2048,
+        "height": 1536
+      },
+      "gallery": [
+        {
+          "url": "/images/products/sputnik-stamp.jpg",
+          "alt": "Почтовая марка СССР в честь запуска первого искусственного спутника Земли",
+          "caption": "Почтовая марка СССР 1957 года в честь запуска первого искусственного спутника Земли.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1957_CPA_2093_stamp_(Launching_of_First_Artificial_Earth_Satellite._Sputnik_1_encircling_Globe)_1200dpi.jpg",
+          "author": "Почта СССР; рисунок Е. Гундобина",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 1260,
+          "height": 1800
+        }
+      ]
+    },
+    "20": {
+      "cover": {
+        "url": "/images/people/gagarin.jpg",
+        "alt": "Портрет Юрия Гагарина",
+        "caption": "Юрий Алексеевич Гагарин — первый космонавт планеты.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_(cropped).jpg",
+        "author": "ТАСС",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0",
+        "width": 1306,
+        "height": 1597
+      },
+      "gallery": [
+        {
+          "url": "/images/products/vostok-stamp.jpg",
+          "alt": "Почтовая марка СССР с ракетой «Восток» на стартовом столе",
+          "caption": "Почтовая марка СССР 1969 года «Восток на стартовом столе».",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3732_stamp_(Vostok_on_Launching_Pad).jpg",
+          "author": "USSR Post",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 903,
+          "height": 1253
+        },
+        {
+          "url": "/images/products/r7-vdnkh.jpg",
+          "alt": "Ракета семейства Р-7 на ВДНХ",
+          "caption": "Ракета-носитель «Восток» семейства Р-7 на ВДНХ (павильон «Космос»).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Semyorka_Rocket_R7_by_Sergei_Korolyov_in_VDNH_Ostankino_RAF0540.jpg",
+          "author": "Sergei Arssenev",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2616,
+          "height": 3488
+        }
+      ]
+    },
+    "26": {
+      "cover": {
+        "url": "/images/products/mir-station.jpg",
+        "alt": "Станция «Мир» на орбите",
+        "caption": "Орбитальный комплекс «Мир» с пристыкованными кораблями, снимок с шаттла «Индевор» (STS-89), 1998 год.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+        "author": "NASA",
+        "license": "Public domain",
+        "license_url": null,
+        "width": 3124,
+        "height": 3044
+      },
+      "gallery": [
+        {
+          "url": "/images/products/mir-atlantis.jpg",
+          "alt": "Шаттл «Атлантис», пристыкованный к станции «Мир»",
+          "caption": "Шаттл «Атлантис», пристыкованный к станции «Мир», снимок экипажа «Мира», 4 июля 1995 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Atlantis_docked_to_MIR_-_GPN-2000-001315.jpg",
+          "author": "NASA",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 3000,
+          "height": 2400
+        }
+      ]
+    },
+    "29": {
+      "cover": {
+        "url": "/images/products/glonass-m.jpg",
+        "alt": "Макет навигационного спутника «Глонасс-М»",
+        "caption": "Макет навигационного спутника «Глонасс-М» на выставке CeBIT, 2011 год.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Glonass-M_small._CeBIT_2011_Samstag_PD_110.jpg",
+        "author": "Bin im Garten",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+        "width": 3953,
+        "height": 1825
+      },
+      "gallery": [
+        {
+          "url": "/images/products/glonass-m-maks.jpg",
+          "alt": "Космический аппарат «Глонасс-М» на авиасалоне МАКС-2015",
+          "caption": "Космический аппарат «Глонасс-М» на авиасалоне МАКС-2015.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Glonass-M_-_MAKS2015part8-13.jpg",
+          "author": "Vitaly V. Kuzmin",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2250,
+          "height": 1500
+        }
+      ]
+    },
+    "35": {
+      "cover": {
+        "url": "/images/products/briz-m.jpg",
+        "alt": "Макеты разгонных блоков «Бриз-М» и «Бриз-КМ»",
+        "caption": "Макеты разгонных блоков «Бриз-М» и «Бриз-КМ» на Парижском авиасалоне, 2013 год.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Maquettes_%C3%A9tages_Briz_M_et_KM.jpg",
+        "author": "Pline",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 1817,
+        "height": 1208
+      },
+      "gallery": [
+        {
+          "url": "/images/products/proton-m-night.jpg",
+          "alt": "Ночной старт ракеты «Протон-М»",
+          "caption": "Ночной пуск «Протона-М» с космическим аппаратом «Благовест», 17 августа 2017 года.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Night_start_of_Proton-M_rocket_with_Blagovest_satellite_17.08.2017.jpg",
+          "author": "Роскосмос",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 550,
+          "height": 390
+        }
+      ]
+    },
+    "36": {
+      "cover": {
+        "url": "/images/products/fregat.jpg",
+        "alt": "Разгонный блок «Фрегат» на авиасалоне МАКС-2013",
+        "caption": "Разгонный блок «Фрегат» на авиасалоне МАКС-2013.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:MAKS_Airshow_2013_(Ramenskoye_Airport,_Russia)_(525-13).jpg",
+        "author": "Vitaly V. Kuzmin",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 2250,
+        "height": 1453
+      },
+      "gallery": [
+        {
+          "url": "/images/products/soyuz21b-launch-04.jpg",
+          "alt": "Ракета «Союз-2.1б» на стартовой площадке 43/3",
+          "caption": "Ракета «Союз-2.1б» на стартовой площадке 43/3.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_2.1b_GLONASS-K2_13L_launch_04.jpg",
+          "author": "Министерство обороны Российской Федерации",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0",
+          "width": 1200,
+          "height": 800
+        }
+      ]
+    },
+    "39": {
+      "cover": {
+        "url": "/images/products/rd107.jpg",
+        "alt": "Жидкостный ракетный двигатель РД-107",
+        "caption": "Жидкостный ракетный двигатель РД-107 в Музее космонавтики и ракетной техники, Санкт-Петербург.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:RD-107_Vostok.jpg",
+        "author": "Photo by A. Sdobnikov",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0",
+        "width": 1944,
+        "height": 2592
+      },
+      "gallery": [
+        {
+          "url": "/images/products/soyuz-engines.jpg",
+          "alt": "Сборка ракеты «Союз» в монтажном корпусе",
+          "caption": "Сборка ракеты «Союз» с кораблём «Союз ТМА-5» в монтажном корпусе Байконура, 2004 год.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_rocket_engines.jpg",
+          "author": "Bill Ingalls",
+          "license": "Public domain",
+          "license_url": null,
+          "width": 3000,
+          "height": 1926
+        },
+        {
+          "url": "/images/products/r7-vdnkh.jpg",
+          "alt": "Ракета семейства Р-7 на ВДНХ",
+          "caption": "Ракета-носитель «Восток» семейства Р-7 на ВДНХ (павильон «Космос»).",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Semyorka_Rocket_R7_by_Sergei_Korolyov_in_VDNH_Ostankino_RAF0540.jpg",
+          "author": "Sergei Arssenev",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+          "width": 2616,
+          "height": 3488
+        }
+      ]
+    },
+    "43": {
+      "cover": {
+        "url": "/images/products/rd170.jpg",
+        "alt": "Жидкостный ракетный двигатель РД-170",
+        "caption": "Жидкостный ракетный двигатель РД-170 (масштабный макет 1:1) в павильоне «Космос» на ВДНХ.",
+        "source": "Wikimedia Commons",
+        "source_url": "https://commons.wikimedia.org/wiki/File:RD-170.jpg",
+        "author": "Stanislav Kozlovskiy",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+        "width": 3096,
+        "height": 4899
+      },
+      "gallery": [
+        {
+          "url": "/images/products/rd170-museum.jpg",
+          "alt": "Двигатель РД-170 в музее",
+          "caption": "Двигатель РД-170 в Музее космоса и ракетной техники, Санкт-Петербург.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:RD-170_rocket_engine.jpg",
+          "author": "Andrey Butko",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "width": 1536,
+          "height": 2048
+        },
+        {
+          "url": "/images/products/energia-transporter.jpg",
+          "alt": "Ракета «Энергия» на транспортёре",
+          "caption": "Транспортировка ракеты-носителя «Энергия» на стартовый комплекс.",
+          "source": "Wikimedia Commons",
+          "source_url": "https://commons.wikimedia.org/wiki/File:Energia-rocket-transporter-1.jpg",
+          "author": "Аркадий Тарасов",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+          "width": 1480,
+          "height": 1092
+        }
+      ]
+    }
+  },
+  "persons": {
+    "1": {
+      "url": "/images/people/korolev-stamp.jpg",
+      "alt": "Почтовая марка СССР с портретом Сергея Королёва",
+      "caption": "Почтовая марка СССР 1969 года с портретом С. П. Королёва.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1969_CPA_3731_stamp_(Sergei_Korolev).jpg",
+      "author": "Почта CCCH",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 2521,
+      "height": 1818
+    },
+    "2": {
+      "url": "/images/people/glushko-stamp.jpg",
+      "alt": "Почтовая марка России с портретом Валентина Глушко",
+      "caption": "Почтовая марка России 2008 года к 100-летию В. П. Глушко.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rus_Stamp_GST-Glushko.jpg",
+      "author": "почта России Нет данных:",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 401,
+      "height": 287
+    },
+    "3": {
+      "url": "/images/people/chelomey.jpg",
+      "alt": "Портрет Владимира Челомея",
+      "caption": "В. Н. Челомей, 1967 год. Фото Г. Корабельникова, Главархив Москвы.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Chelomey_1967.jpg",
+      "author": "Главархив Москвы; фото Г. Корабельникова",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "width": 1600,
+      "height": 1047
+    },
+    "4": {
+      "url": "/images/people/yangel-stamp.jpg",
+      "alt": "Почтовая марка Украины с портретом Михаила Янгеля",
+      "caption": "Почтовая марка Украины к 100-летию М. К. Янгеля, 2011 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mikhail_Yangel_2011.jpg",
+      "author": "Укрпошта",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 788,
+      "height": 727
+    },
+    "6": {
+      "url": "/images/people/pilyugin.jpg",
+      "alt": "Портрет Николая Пилюгина",
+      "caption": "Н. А. Пилюгин, 1975 год. Главархив Москвы.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Nikolay_Pilyugin_1975.jpg",
+      "author": "Главархив Москвы",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "width": 1310,
+      "height": 1690
+    },
+    "8": {
+      "url": "/images/people/reshetnev-stamp.jpg",
+      "alt": "Почтовая марка России с портретом Михаила Решетнёва",
+      "caption": "Почтовая марка России к 100-летию М. Ф. Решетнёва, 2024 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RUSMARKA-3340.jpg",
+      "author": "Почта России; художник М. Подобед",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 992,
+      "height": 709
+    }
+  },
+  "organizations": {
+    "1": {
+      "url": "/images/organizations/energia-building.jpg",
+      "alt": "Здание РКК «Энергия»",
+      "caption": "Здание РКК «Энергия».",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rkkenrgia7.jpg",
+      "author": "Qweasdqwe",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 2816,
+      "height": 2112
+    },
+    "2": {
+      "url": "/images/organizations/tsniimash.jpg",
+      "alt": "Вход в ЦНИИмаш",
+      "caption": "Вход в ЦНИИмаш (Королёв, улица Пионерская, 4).",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cniimashkor.JPG",
+      "author": "Qweasdqwe",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 2816,
+      "height": 2112
+    },
+    "3": {
+      "url": "/images/organizations/khrunichev.jpg",
+      "alt": "Вход в ГКНПЦ имени М. В. Хруничева",
+      "caption": "Вход в Государственный космический научно-производственный центр имени М. В. Хруничева.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:P42345701.jpg",
+      "author": "Анатолий Терентьев",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 2000,
+      "height": 1445
+    },
+    "5": {
+      "url": "/images/products/rd170-museum.jpg",
+      "alt": "Двигатель РД-170 в музее",
+      "caption": "Двигатель РД-170 в Музее космоса и ракетной техники, Санкт-Петербург.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RD-170_rocket_engine.jpg",
+      "author": "Andrey Butko",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 1536,
+      "height": 2048
+    },
+    "6": {
+      "url": "/images/organizations/kosmos-model.jpg",
+      "alt": "Модель ракеты-носителя «Космос»",
+      "caption": "Модель ракеты-носителя «Космос».",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kosmos_rocket.jpg",
+      "author": "Dmitry Shipulja (Дмитрий Шипуля)",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 600,
+      "height": 803
+    },
+    "7": {
+      "url": "/images/organizations/zenit2.jpg",
+      "alt": "Ракета-носитель «Зенит-2» перед пуском",
+      "caption": "Ракета-носитель «Зенит-2» перед пуском.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zenit-2_rocket_ready_for_launch.jpg",
+      "author": "Автор неизвестен",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 269,
+      "height": 392
+    },
+    "8": {
+      "url": "/images/organizations/mashinostroenie.jpg",
+      "alt": "Проходная и здание заводоуправления НПО машиностроения",
+      "caption": "Проходная и здание заводоуправления НПО машиностроения.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D1%80%D0%BE%D1%85%D0%BE%D0%B4%D0%BD%D0%B0%D1%8F_%D0%B8_%D0%B7%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5_%D0%B7%D0%B0%D0%B2%D0%BE%D0%B4%D0%BE%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9D%D0%9F%D0%9E_%D0%9C%D0%B0%D1%88%D0%B8%D0%BD%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%B5%D0%BD%D0%B8%D1%8F_(cropped).jpg",
+      "author": "YesSayYes",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 1276,
+      "height": 957
+    },
+    "11": {
+      "url": "/images/organizations/reshetnev-building.jpg",
+      "alt": "Главное здание АО «ИСС» имени академика М. Ф. Решетнёва",
+      "caption": "Главное здание АО «ИСС» имени академика М. Ф. Решетнёва в Железногорске, 2006 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%22Information_Satellite_Systems_Reshetnev%22_main_building_(2006).jpg",
+      "author": "MaxBioHazard at Russian Wikipedia",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 3264,
+      "height": 2448
+    },
+    "15": {
+      "url": "/images/organizations/kbha.jpg",
+      "alt": "Здание КБХА в Воронеже",
+      "caption": "Здание КБХА в Воронеже.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:KBHA.JPG",
+      "author": "Insider",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 1944,
+      "height": 2592
+    }
+  },
+  "equipmentClasses": {
+    "RN": {
+      "url": "/images/site/baikonur-pad.jpg",
+      "alt": "Стартовый стол ракеты «Союз» на космодроме Байконур",
+      "caption": "Стартовый комплекс «Гагаринский старт» на космодроме Байконур перед вывозом «Союза ТМА-13», октябрь 2008 года.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg",
+      "author": "Bill Ingalls",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 4256,
+      "height": 2832
+    },
+    "KA": {
+      "url": "/images/products/sputnik-replica.jpg",
+      "alt": "Макет первого искусственного спутника Земли ПС-1",
+      "caption": "Макет первого искусственного спутника Земли ПС-1 в Музее космонавтики и ракетной техники, Санкт-Петербург.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+      "author": "Andrey Butko",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 2048,
+      "height": 1536
+    },
+    "RB": {
+      "url": "/images/products/fregat.jpg",
+      "alt": "Разгонный блок «Фрегат» на авиасалоне МАКС-2013",
+      "caption": "Разгонный блок «Фрегат» на авиасалоне МАКС-2013.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:MAKS_Airshow_2013_(Ramenskoye_Airport,_Russia)_(525-13).jpg",
+      "author": "Vitaly V. Kuzmin",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 2250,
+      "height": 1453
+    },
+    "ZHRD": {
+      "url": "/images/products/rd170.jpg",
+      "alt": "Жидкостный ракетный двигатель РД-170",
+      "caption": "Жидкостный ракетный двигатель РД-170 (масштабный макет 1:1) в павильоне «Космос» на ВДНХ.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:RD-170.jpg",
+      "author": "Stanislav Kozlovskiy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 3096,
+      "height": 4899
+    },
+    "PK": {
+      "url": "/images/products/soyuz-ms.jpg",
+      "alt": "Космический корабль «Союз МС» на орбите",
+      "caption": "Космический корабль «Союз МС» на орбите.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Soyuz_MS.jpg",
+      "author": "NASA; обработка — CactiStaccingCrane",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 3600,
+      "height": 2700
+    },
+    "OS": {
+      "url": "/images/products/mir-station.jpg",
+      "alt": "Станция «Мир» на орбите",
+      "caption": "Орбитальный комплекс «Мир» с пристыкованными кораблями, снимок с шаттла «Индевор» (STS-89), 1998 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 3124,
+      "height": 3044
+    }
+  },
+  "events": {
+    "1": {
+      "url": "/images/products/sputnik-replica.jpg",
+      "alt": "Макет первого искусственного спутника Земли ПС-1",
+      "caption": "Макет первого искусственного спутника Земли ПС-1 в Музее космонавтики и ракетной техники, Санкт-Петербург.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B5%D1%80%D0%B2%D1%8B%D0%B9_%D0%B2_%D0%BC%D0%B8%D1%80%D0%B5_%D0%B8%D1%81%D0%BA%D1%83%D1%81%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9_%D1%81%D0%BF%D1%83%D1%82%D0%BD%D0%B8%D0%BA_%D0%97%D0%B5%D0%BC%D0%BB%D0%B8.jpg",
+      "author": "Andrey Butko",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "width": 2048,
+      "height": 1536
+    },
+    "2": {
+      "url": "/images/people/gagarin.jpg",
+      "alt": "Портрет Юрия Гагарина",
+      "caption": "Юрий Алексеевич Гагарин — первый космонавт планеты.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_(cropped).jpg",
+      "author": "ТАСС",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "width": 1306,
+      "height": 1597
+    },
+    "3": {
+      "url": "/images/products/voskhod-crew.jpg",
+      "alt": "Портреты Павла Беляева и Алексея Леонова",
+      "caption": "Экипаж «Восхода-2»: Павел Беляев и Алексей Леонов (фотомонтаж).",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Voskhod_2_Crew_Portrait.jpg",
+      "author": "Erick Soares3 (монтаж); Александр Бормотов; NASA",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 880,
+      "height": 810
+    },
+    "4": {
+      "url": "/images/products/salyut-drawing.png",
+      "alt": "Схема станции «Салют-1» с кораблём «Союз»",
+      "caption": "Иллюстрация NASA: станция «Салют-1» и приближающийся корабль «Союз».",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Salyut_1_and_Soyuz_drawing.png",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 2080,
+      "height": 1466
+    },
+    "5": {
+      "url": "/images/products/mir-station.jpg",
+      "alt": "Станция «Мир» на орбите",
+      "caption": "Орбитальный комплекс «Мир» с пристыкованными кораблями, снимок с шаттла «Индевор» (STS-89), 1998 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 3124,
+      "height": 3044
+    },
+    "6": {
+      "url": "/images/products/buran-an225.jpg",
+      "alt": "«Буран» на самолёте-транспортировщике Ан-225",
+      "caption": "Орбитальный корабль «Буран» на самолёте-транспортировщике Ан-225 на авиасалоне в Ле-Бурже, 1989 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_(cropped).JPEG",
+      "author": "Master Sgt. Dave Casey (USAF)",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 1076,
+      "height": 568
+    },
+    "7": {
+      "url": "/images/site/iss.jpg",
+      "alt": "Международная космическая станция на орбите",
+      "caption": "Международная космическая станция, снимок с корабля Crew Dragon, декабрь 2021 года.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 7556,
+      "height": 5020
+    },
+    "8": {
+      "url": "/images/products/angara12-launch.jpg",
+      "alt": "Старт ракеты «Ангара-1.2»",
+      "caption": "Пуск ракеты-носителя «Ангара-1.2» с космодрома Плесецк (второй полёт).",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Angara-1.2_second_flight.jpg",
+      "author": "РВСН России",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "width": 1200,
+      "height": 679
+    },
+    "9": {
+      "url": "/images/products/luna25-model.jpg",
+      "alt": "Макет посадочного аппарата «Луна-25»",
+      "caption": "Макет посадочного аппарата «Луна-25» на авиасалоне в Ле-Бурже, 2015 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Maquette-Luna-Glob-Lander-b-DSC_0075.jpg",
+      "author": "Pline",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 3309,
+      "height": 3481
+    }
+  },
+  "site": {
+    "catalogHero": {
+      "url": "/images/site/baikonur-pad.jpg",
+      "alt": "Стартовый стол ракеты «Союз» на космодроме Байконур",
+      "caption": "Стартовый комплекс «Гагаринский старт» на космодроме Байконур перед вывозом «Союза ТМА-13», октябрь 2008 года.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg",
+      "author": "Bill Ingalls",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 4256,
+      "height": 2832
+    },
+    "timelineHero": {
+      "url": "/images/products/buran-an225.jpg",
+      "alt": "«Буран» на самолёте-транспортировщике Ан-225",
+      "caption": "Орбитальный корабль «Буран» на самолёте-транспортировщике Ан-225 на авиасалоне в Ле-Бурже, 1989 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_(cropped).JPEG",
+      "author": "Master Sgt. Dave Casey (USAF)",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 1076,
+      "height": 568
+    },
+    "compareHero": {
+      "url": "/images/products/proton-k-zarya.jpg",
+      "alt": "«Протон-К» с модулем «Заря»",
+      "caption": "Пуск «Протона-К» с модулем «Заря» — первым элементом Международной космической станции, 1998 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Proton-K-Zarya.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 2000,
+      "height": 3048
+    },
+    "referencesHero": {
+      "url": "/images/organizations/energia-building.jpg",
+      "alt": "Здание РКК «Энергия»",
+      "caption": "Здание РКК «Энергия».",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rkkenrgia7.jpg",
+      "author": "Qweasdqwe",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 2816,
+      "height": 2112
+    },
+    "authHero": {
+      "url": "/images/people/gagarin.jpg",
+      "alt": "Портрет Юрия Гагарина",
+      "caption": "Юрий Алексеевич Гагарин — первый космонавт планеты.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_(cropped).jpg",
+      "author": "ТАСС",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0",
+      "width": 1306,
+      "height": 1597
+    },
+    "collectionsHero": {
+      "url": "/images/products/mir-station.jpg",
+      "alt": "Станция «Мир» на орбите",
+      "caption": "Орбитальный комплекс «Мир» с пристыкованными кораблями, снимок с шаттла «Индевор» (STS-89), 1998 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 3124,
+      "height": 3044
+    },
+    "serviceHero": {
+      "url": "/images/organizations/tsniimash.jpg",
+      "alt": "Вход в ЦНИИмаш",
+      "caption": "Вход в ЦНИИмаш (Королёв, улица Пионерская, 4).",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cniimashkor.JPG",
+      "author": "Qweasdqwe",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 2816,
+      "height": 2112
+    },
+    "notFound": {
+      "url": "/images/site/iss.jpg",
+      "alt": "Международная космическая станция на орбите",
+      "caption": "Международная космическая станция, снимок с корабля Crew Dragon, декабрь 2021 года.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+      "author": "NASA",
+      "license": "Public domain",
+      "license_url": null,
+      "width": 7556,
+      "height": 5020
+    },
+    "accountHero": {
+      "url": "/images/organizations/tsniimash.jpg",
+      "alt": "Вход в ЦНИИмаш",
+      "caption": "Вход в ЦНИИмаш (Королёв, улица Пионерская, 4).",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cniimashkor.JPG",
+      "author": "Qweasdqwe",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "width": 2816,
+      "height": 2112
+    },
+    "favoritesHero": {
+      "url": "/images/products/salyut-model.jpg",
+      "alt": "Макет станции «Салют» на выставке",
+      "caption": "Макет станции «Салют» на выставке Gateway to Space в Будапеште, 2016 год.",
+      "source": "Wikimedia Commons",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gateway_to_space_2016,_Budapest,_Salyut_model_2.jpg",
+      "author": "Christo",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 2592,
+      "height": 1944
+    }
+  }
+}

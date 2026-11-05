@@ -1,0 +1,57 @@
+{
+  "name": "ass-rkt-sssr-rf",
+  "private": true,
+  "version": "1.0.0",
+  "description": "АСС «РКТ СССР и РФ» — автоматизированная справочная система по ракетно-космической технике",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "preview": "vite preview",
+    "preview:demo": "vite preview --mode demo",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed:mock": "node scripts/build-mock-data.mjs",
+    "seed:media": "node scripts/build-media-data.mjs",
+    "docs:media": "node scripts/build-media-report.mjs",
+    "check:visual": "node scripts/visual-check.mjs",
+    "check:e2e": "node scripts/e2e-check.mjs",
+    "check:a11y": "node scripts/a11y-check.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/golos-text": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "lucide-react": "^1.92.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^6.30.6"
+  },
+  "overrides": {
+    "@babel/core": "7.29.19",
+    "@babel/helpers": "7.29.19"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react-swc": "^4.3.3",
+    "axe-core": "^4.14.1",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^7.3.8",
+    "vitest": "^3.2.7"
+  }
+}

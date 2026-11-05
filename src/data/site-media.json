@@ -1,0 +1,122 @@
+{
+  "catalogHero": {
+    "url": "/images/site/baikonur-pad.jpg",
+    "alt": "Стартовый стол ракеты «Союз» на космодроме Байконур",
+    "caption": "Стартовый комплекс «Гагаринский старт» на космодроме Байконур перед вывозом «Союза ТМА-13», октябрь 2008 года.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Baikonur_Cosmodrome_Soyuz_launch_pad.jpg",
+    "author": "Bill Ingalls",
+    "license": "Public domain",
+    "license_url": null,
+    "width": 4256,
+    "height": 2832
+  },
+  "timelineHero": {
+    "url": "/images/products/buran-an225.jpg",
+    "alt": "«Буран» на самолёте-транспортировщике Ан-225",
+    "caption": "Орбитальный корабль «Буран» на самолёте-транспортировщике Ан-225 на авиасалоне в Ле-Бурже, 1989 год.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Buran_on_An-225_(Le_Bourget_1989)_(cropped).JPEG",
+    "author": "Master Sgt. Dave Casey (USAF)",
+    "license": "Public domain",
+    "license_url": null,
+    "width": 1076,
+    "height": 568
+  },
+  "compareHero": {
+    "url": "/images/products/proton-k-zarya.jpg",
+    "alt": "«Протон-К» с модулем «Заря»",
+    "caption": "Пуск «Протона-К» с модулем «Заря» — первым элементом Международной космической станции, 1998 год.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Proton-K-Zarya.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "license_url": null,
+    "width": 2000,
+    "height": 3048
+  },
+  "referencesHero": {
+    "url": "/images/organizations/energia-building.jpg",
+    "alt": "Здание РКК «Энергия»",
+    "caption": "Здание РКК «Энергия».",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rkkenrgia7.jpg",
+    "author": "Qweasdqwe",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 2816,
+    "height": 2112
+  },
+  "authHero": {
+    "url": "/images/people/gagarin.jpg",
+    "alt": "Портрет Юрия Гагарина",
+    "caption": "Юрий Алексеевич Гагарин — первый космонавт планеты.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%81%D0%BC%D0%BE%D0%BD%D0%B0%D0%B2%D1%82_%D0%AE%D1%80%D0%B8%D0%B9_%D0%93%D0%B0%D0%B3%D0%B0%D1%80%D0%B8%D0%BD_(cropped).jpg",
+    "author": "ТАСС",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0",
+    "width": 1306,
+    "height": 1597
+  },
+  "collectionsHero": {
+    "url": "/images/products/mir-station.jpg",
+    "alt": "Станция «Мир» на орбите",
+    "caption": "Орбитальный комплекс «Мир» с пристыкованными кораблями, снимок с шаттла «Индевор» (STS-89), 1998 год.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Mir_Space_Station_viewed_from_Endeavour_during_STS-89.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "license_url": null,
+    "width": 3124,
+    "height": 3044
+  },
+  "serviceHero": {
+    "url": "/images/organizations/tsniimash.jpg",
+    "alt": "Вход в ЦНИИмаш",
+    "caption": "Вход в ЦНИИмаш (Королёв, улица Пионерская, 4).",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cniimashkor.JPG",
+    "author": "Qweasdqwe",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 2816,
+    "height": 2112
+  },
+  "notFound": {
+    "url": "/images/site/iss.jpg",
+    "alt": "Международная космическая станция на орбите",
+    "caption": "Международная космическая станция, снимок с корабля Crew Dragon, декабрь 2021 года.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_station_pictured_from_the_SpaceX_Crew_Dragon_5.jpg",
+    "author": "NASA",
+    "license": "Public domain",
+    "license_url": null,
+    "width": 7556,
+    "height": 5020
+  },
+  "accountHero": {
+    "url": "/images/organizations/tsniimash.jpg",
+    "alt": "Вход в ЦНИИмаш",
+    "caption": "Вход в ЦНИИмаш (Королёв, улица Пионерская, 4).",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cniimashkor.JPG",
+    "author": "Qweasdqwe",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "width": 2816,
+    "height": 2112
+  },
+  "favoritesHero": {
+    "url": "/images/products/salyut-model.jpg",
+    "alt": "Макет станции «Салют» на выставке",
+    "caption": "Макет станции «Салют» на выставке Gateway to Space в Будапеште, 2016 год.",
+    "source": "Wikimedia Commons",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Gateway_to_space_2016,_Budapest,_Salyut_model_2.jpg",
+    "author": "Christo",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "width": 2592,
+    "height": 1944
+  }
+}

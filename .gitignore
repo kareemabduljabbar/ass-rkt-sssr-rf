@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-ssr/
+coverage/
+.vite/
+*.local
+.env.local
+.env.*.local
+.DS_Store
+Thumbs.db
+screenshots/
+playwright-report/
+test-results/
+__pycache__/

@@ -1,0 +1,543 @@
+Project ass_rkt {
+  database_type: 'PostgreSQL'
+  Note: 'АСС «РКТ СССР и РФ»: итоговая ER-диаграмма схемы ass_rkt (3НФ)'
+}
+
+enum alias_type {
+  "название"
+  "индекс разработчика"
+  "индекс заказчика"
+  "английское название"
+  "сокращение"
+}
+
+enum audit_action {
+  "INSERT"
+  "UPDATE"
+  "DELETE"
+  "PUBLISH"
+}
+
+enum designer_role {
+  "главный конструктор"
+  "ведущий конструктор"
+  "руководитель разработки"
+}
+
+enum launch_result {
+  "успешный"
+  "частично успешный"
+  "аварийный"
+}
+
+enum org_type {
+  "КБ"
+  "завод"
+  "НИИ"
+  "министерство"
+  "эксплуатант"
+}
+
+enum product_status {
+  "в разработке"
+  "эксплуатируется"
+  "снята с эксплуатации"
+  "отменена"
+}
+
+enum propellant_kind {
+  "окислитель"
+  "горючее"
+  "монотопливо"
+}
+
+enum relation_type {
+  "создан на базе"
+  "модификация"
+  "входит в состав"
+  "выводит"
+  "устанавливается"
+}
+
+enum stage_type {
+  "центральный блок"
+  "боковой блок"
+  "верхняя ступень"
+}
+
+Table country {
+  id integer [pk, increment]
+  code char(3) [not null, unique]
+  name varchar(80) [not null, unique]
+  is_current boolean [not null]
+
+  Note: 'Страны (СССР, Россия, Украина, Казахстан)'
+}
+
+Table organization {
+  id integer [pk, increment]
+  name varchar(200) [not null, unique]
+  short_name varchar(120) [not null]
+  org_type org_type [not null]
+  country_id integer [not null, unique]
+  city varchar(120)
+  founded_year smallint
+  closed_year smallint
+  is_active boolean [not null]
+
+  Note: 'Организации: КБ, заводы, НИИ, министерства'
+}
+
+Table organization_name_history {
+  id integer [pk, increment]
+  organization_id integer [not null, unique]
+  name varchar(200) [not null, unique]
+  valid_from smallint [not null, unique]
+  valid_to smallint
+
+  Note: 'Исторические наименования организаций'
+}
+
+Table person {
+  id integer [pk, increment]
+  last_name varchar(80) [not null]
+  first_name varchar(80) [not null]
+  patronymic varchar(80)
+  birth_year smallint
+  death_year smallint
+  country_id integer
+  biography text
+
+  Note: 'Персоналии: конструкторы и руководители'
+}
+
+Table equipment_class {
+  id integer [pk, increment]
+  code varchar(16) [not null, unique]
+  name varchar(80) [not null, unique]
+  parent_id integer
+  sort_order smallint [not null]
+
+  Note: 'Классы техники, иерархия'
+}
+
+Table family {
+  id integer [pk, increment]
+  name varchar(120) [not null, unique]
+  class_id integer [not null, unique]
+  country_id integer [not null]
+  description text
+
+  Note: 'Семейства изделий'
+}
+
+Table propellant {
+  id integer [pk, increment]
+  name varchar(60) [not null, unique]
+  kind propellant_kind [not null]
+  formula varchar(40)
+
+  Note: 'Компоненты топлива'
+}
+
+Table launch_site {
+  id integer [pk, increment]
+  name varchar(120) [not null, unique]
+  country_id integer [not null]
+  location varchar(160) [not null]
+  first_launch_year smallint
+
+  Note: 'Космодромы'
+}
+
+Table event_type {
+  id integer [pk, increment]
+  code varchar(24) [not null, unique]
+  name varchar(80) [not null, unique]
+
+  Note: 'Типы исторических событий'
+}
+
+Table source_type {
+  id integer [pk, increment]
+  code varchar(24) [not null, unique]
+  name varchar(80) [not null, unique]
+
+  Note: 'Типы источников'
+}
+
+Table source {
+  id integer [pk, increment]
+  source_type_id integer [not null]
+  title varchar(300) [not null]
+  authors varchar(300)
+  publisher varchar(200)
+  year smallint
+  url varchar(500)
+  isbn varchar(20)
+  accessed_on date
+  added_by integer
+  added_at timestamptz [not null]
+  note text
+
+  Note: 'Источники сведений'
+}
+
+Table role {
+  id integer [pk, increment]
+  code varchar(24) [not null, unique]
+  name varchar(60) [not null, unique]
+  description varchar(300)
+
+  Note: 'Роли пользователей'
+}
+
+Table app_user {
+  id integer [pk, increment]
+  login varchar(64) [not null, unique]
+  email varchar(160) [not null, unique]
+  password_hash varchar(255) [not null]
+  display_name varchar(160) [not null]
+  role_id integer [not null]
+  is_active boolean [not null]
+  created_at timestamptz [not null]
+
+  Note: 'Учётные записи пользователей'
+}
+
+Table product {
+  id integer [pk, increment]
+  name varchar(200) [not null, unique]
+  class_id integer [not null, unique]
+  family_id integer
+  country_id integer [not null, unique]
+  status product_status [not null]
+  developer_org_id integer
+  manufacturer_org_id integer
+  design_start_year smallint
+  first_launch_year smallint
+  service_start_year smallint
+  service_end_year smallint
+  description text
+  is_published boolean [not null]
+  created_by integer
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+
+  Note: 'Изделие ракетно-космической техники'
+}
+
+Table product_alias {
+  id integer [pk, increment]
+  product_id integer [not null, unique]
+  alias varchar(200) [not null, unique]
+  alias_type alias_type [not null]
+
+  Note: 'Индексы, синонимы и переводы наименований'
+}
+
+Table launcher {
+  product_id integer [pk]
+  launch_mass_t numeric(10,2)
+  length_m numeric(6,2)
+  diameter_m numeric(6,2)
+  stages_count smallint [not null]
+  payload_leo_t numeric(8,3)
+  payload_geo_t numeric(8,3)
+  payload_sso_t numeric(8,3)
+
+  Note: 'Характеристики ракеты-носителя'
+}
+
+Table launcher_propellant {
+  product_id integer [pk]
+  propellant_id integer [pk]
+  role propellant_kind [pk]
+
+  Note: 'Компоненты топлива носителя'
+}
+
+Table spacecraft {
+  product_id integer [pk]
+  purpose varchar(120) [not null]
+  orbit_type varchar(80)
+  mass_dry_kg numeric(10,1)
+  mass_max_kg numeric(10,1)
+  crew_capacity smallint
+  power_w numeric(10,1)
+  lifetime_years numeric(5,1)
+
+  Note: 'Характеристики космического аппарата'
+}
+
+Table upper_stage {
+  product_id integer [pk]
+  propellant_mass_kg numeric(10,1)
+  thrust_kn numeric(8,1)
+  restarts smallint
+  engine_product_id integer
+
+  Note: 'Характеристики разгонного блока'
+}
+
+Table engine {
+  product_id integer [pk]
+  thrust_vacuum_kn numeric(8,2)
+  thrust_sea_kn numeric(8,2)
+  isp_vacuum_s numeric(6,1)
+  isp_sea_s numeric(6,1)
+  chamber_pressure_mpa numeric(5,2)
+  engine_mass_kg numeric(8,1)
+
+  Note: 'Характеристики жидкостного ракетного двигателя'
+}
+
+Table engine_propellant {
+  engine_id integer [pk]
+  propellant_id integer [pk]
+  role propellant_kind [pk]
+
+  Note: 'Компоненты топлива двигателя'
+}
+
+Table stage {
+  id integer [pk, increment]
+  product_id integer [not null, unique]
+  stage_no smallint [not null, unique]
+  stage_type stage_type [not null]
+  name varchar(120)
+  dry_mass_kg numeric(10,1)
+  propellant_mass_kg numeric(10,1)
+
+  Note: 'Ступени ракеты-носителя'
+}
+
+Table stage_engine {
+  stage_id integer [pk]
+  engine_id integer [pk]
+  engine_count smallint [not null]
+
+  Note: 'Установка двигателей на ступень'
+}
+
+Table product_link {
+  product_id integer [pk]
+  related_product_id integer [pk]
+  relation_type relation_type [pk]
+  note varchar(300)
+
+  Note: 'Связи между изделиями'
+}
+
+Table product_designer {
+  product_id integer [pk]
+  person_id integer [pk]
+  designer_role designer_role [pk]
+
+  Note: 'Конструкторы изделия'
+}
+
+Table launch {
+  id integer [pk, increment]
+  launch_date date [not null]
+  launcher_id integer [not null]
+  payload_id integer
+  payload_designation varchar(200)
+  site_id integer [not null]
+  result launch_result [not null]
+  orbit varchar(120)
+  is_manned boolean [not null]
+  note varchar(400)
+
+  Note: 'Пуски'
+}
+
+Table event {
+  id integer [pk, increment]
+  event_date date [not null, unique]
+  event_type_id integer [not null]
+  title varchar(200) [not null, unique]
+  description text
+  product_id integer
+  site_id integer
+  source_id integer
+
+  Note: 'События хронологии'
+}
+
+Table product_source {
+  product_id integer [pk]
+  source_id integer [pk]
+  page_ref varchar(60)
+  verified_on date [not null]
+  next_check_on date
+
+  Note: 'Привязка источников к изделиям'
+}
+
+Table collection {
+  id integer [pk, increment]
+  user_id integer [not null, unique]
+  title varchar(160) [not null, unique]
+  description text
+  is_public boolean [not null]
+  items_count smallint [not null]
+  created_at timestamptz [not null]
+
+  Note: 'Подборки пользователей'
+}
+
+Table collection_item {
+  collection_id integer [pk]
+  product_id integer [pk]
+  position smallint [not null]
+  note varchar(300)
+
+  Note: 'Состав подборки'
+}
+
+Table favorite {
+  user_id integer [pk]
+  product_id integer [pk]
+  added_at timestamptz [not null]
+
+  Note: 'Избранные изделия'
+}
+
+Table audit_log {
+  id bigint [pk, increment]
+  table_name varchar(64) [not null]
+  record_id integer [not null]
+  action audit_action [not null]
+  user_id integer
+  changed_at timestamptz [not null]
+  diff jsonb
+
+  Note: 'Журнал изменений'
+}
+
+Table daily_stat {
+  id integer [pk, increment]
+  stat_date date [not null, unique]
+  new_products integer [not null]
+  edits integer [not null]
+  publications integer [not null]
+  new_sources integer [not null]
+  new_users integer [not null]
+  created_at timestamptz [not null]
+  file_path varchar(300)
+
+  Note: 'Суточная статистика активности базы'
+}
+
+Table archive_product {
+  id integer [pk, increment]
+  product_id integer [not null, unique]
+  name varchar(200) [not null]
+  class_id integer [not null]
+  archived_at timestamptz [not null]
+  archived_by integer
+  reason varchar(300)
+  snapshot jsonb [not null]
+
+  Note: 'Архив изделий (JSON-снимок)'
+}
+
+TableGroup "Справочники" {
+  country
+  organization
+  organization_name_history
+  person
+  equipment_class
+  family
+  propellant
+  launch_site
+  event_type
+  source_type
+  source
+  role
+}
+
+TableGroup "Пользователи" {
+  app_user
+}
+
+TableGroup "Изделия и связи" {
+  product
+  product_alias
+  launcher
+  launcher_propellant
+  spacecraft
+  upper_stage
+  engine
+  engine_propellant
+  stage
+  stage_engine
+  product_link
+  product_designer
+}
+
+TableGroup "Пуски, события, подборки" {
+  launch
+  event
+  product_source
+  collection
+  collection_item
+  favorite
+}
+
+TableGroup "Служебные" {
+  audit_log
+  daily_stat
+  archive_product
+}
+
+Ref: app_user.role_id > role.id [delete: restrict]
+Ref: archive_product.archived_by > app_user.id [delete: set null]
+Ref: audit_log.user_id > app_user.id [delete: set null]
+Ref: collection.user_id > app_user.id [delete: cascade]
+Ref: collection_item.collection_id > collection.id [delete: cascade]
+Ref: collection_item.product_id > product.id [delete: cascade]
+Ref: engine.product_id > product.id [delete: cascade]
+Ref: engine_propellant.engine_id > engine.product_id [delete: cascade]
+Ref: engine_propellant.propellant_id > propellant.id [delete: restrict]
+Ref: equipment_class.parent_id > equipment_class.id [delete: restrict]
+Ref: event.event_type_id > event_type.id [delete: restrict]
+Ref: event.product_id > product.id [delete: set null]
+Ref: event.site_id > launch_site.id [delete: set null]
+Ref: event.source_id > source.id [delete: set null]
+Ref: family.class_id > equipment_class.id [delete: restrict]
+Ref: family.country_id > country.id [delete: restrict]
+Ref: favorite.product_id > product.id [delete: cascade]
+Ref: favorite.user_id > app_user.id [delete: cascade]
+Ref: launch.launcher_id > launcher.product_id [delete: restrict]
+Ref: launch.payload_id > product.id [delete: set null]
+Ref: launch.site_id > launch_site.id [delete: restrict]
+Ref: launch_site.country_id > country.id [delete: restrict]
+Ref: launcher.product_id > product.id [delete: cascade]
+Ref: launcher_propellant.product_id > launcher.product_id [delete: cascade]
+Ref: launcher_propellant.propellant_id > propellant.id [delete: restrict]
+Ref: organization.country_id > country.id [delete: restrict]
+Ref: organization_name_history.organization_id > organization.id [delete: cascade]
+Ref: person.country_id > country.id [delete: set null]
+Ref: product.class_id > equipment_class.id [delete: restrict]
+Ref: product.country_id > country.id [delete: restrict]
+Ref: product.created_by > app_user.id [delete: set null]
+Ref: product.developer_org_id > organization.id [delete: restrict]
+Ref: product.family_id > family.id [delete: set null]
+Ref: product.manufacturer_org_id > organization.id [delete: restrict]
+Ref: product_alias.product_id > product.id [delete: cascade]
+Ref: product_designer.person_id > person.id [delete: cascade]
+Ref: product_designer.product_id > product.id [delete: cascade]
+Ref: product_link.product_id > product.id [delete: cascade]
+Ref: product_link.related_product_id > product.id [delete: cascade]
+Ref: product_source.product_id > product.id [delete: cascade]
+Ref: product_source.source_id > source.id [delete: restrict]
+Ref: source.added_by > app_user.id [delete: set null]
+Ref: source.source_type_id > source_type.id [delete: restrict]
+Ref: spacecraft.product_id > product.id [delete: cascade]
+Ref: stage.product_id > launcher.product_id [delete: cascade]
+Ref: stage_engine.engine_id > engine.product_id [delete: restrict]
+Ref: stage_engine.stage_id > stage.id [delete: cascade]
+Ref: upper_stage.engine_product_id > engine.product_id [delete: set null]
+Ref: upper_stage.product_id > product.id [delete: cascade]

@@ -1,0 +1,147 @@
+Project ass_rkt_conceptual {
+  database_type: 'PostgreSQL'
+  Note: 'АСС «РКТ СССР и РФ»: концептуальная ER-диаграмма предметной области'
+}
+
+Table product {
+  id integer [pk]
+  name varchar(200)
+  status varchar(40)
+  first_launch_year smallint
+
+  Note: 'Изделие: ракета-носитель, аппарат, разгонный блок, двигатель, корабль, станция'
+}
+
+Table equipment_class {
+  id integer [pk]
+  code varchar(16)
+  name varchar(80)
+
+  Note: 'Класс техники (иерархический классификатор)'
+}
+
+Table family {
+  id integer [pk]
+  name varchar(120)
+
+  Note: 'Семейство изделий'
+}
+
+Table country {
+  id integer [pk]
+  code char(3)
+  name varchar(80)
+
+  Note: 'Страна разработки и эксплуатации'
+}
+
+Table organization {
+  id integer [pk]
+  name varchar(200)
+  org_type varchar(30)
+
+  Note: 'Организация: КБ, завод, НИИ, министерство'
+}
+
+Table person {
+  id integer [pk]
+  full_name varchar(200)
+
+  Note: 'Персоналия: конструктор, руководитель'
+}
+
+Table role {
+  id integer [pk]
+  code varchar(24)
+  name varchar(60)
+
+  Note: 'Роль пользователя: гость, пользователь, редактор, администратор'
+}
+
+Table app_user {
+  id integer [pk]
+  login varchar(64)
+  display_name varchar(160)
+
+  Note: 'Учётная запись пользователя системы'
+}
+
+Table stage {
+  id integer [pk]
+  stage_no smallint
+  stage_type varchar(30)
+
+  Note: 'Ступень ракеты-носителя'
+}
+
+Table engine {
+  id integer [pk]
+  name varchar(200)
+  thrust_vacuum_kn numeric(8,2)
+
+  Note: 'Жидкостный ракетный двигатель'
+}
+
+Table launch {
+  id integer [pk]
+  launch_date date
+  result varchar(30)
+
+  Note: 'Пуск: дата, носитель, полезная нагрузка, космодром'
+}
+
+Table launch_site {
+  id integer [pk]
+  name varchar(120)
+
+  Note: 'Космодром'
+}
+
+Table event {
+  id integer [pk]
+  event_date date
+  title varchar(200)
+
+  Note: 'Историческое событие хронологии'
+}
+
+Table source {
+  id integer [pk]
+  title varchar(300)
+  year smallint
+
+  Note: 'Источник сведений: издание, статья, веб-ресурс, музейный каталог'
+}
+
+Table collection {
+  id integer [pk]
+  title varchar(160)
+  items_count smallint
+
+  Note: 'Тематическая подборка изделий'
+}
+
+Ref: product.class_id > equipment_class.id
+Ref: product.family_id > family.id
+Ref: product.country_id > country.id
+Ref: product.developer_org_id > organization.id
+Ref: product.manufacturer_org_id > organization.id
+Ref: product <> person
+Ref: product <> source
+Ref: product <> collection
+Ref: product <> engine
+Ref: product <> product
+
+Ref: stage.product_id > product.id
+Ref: stage <> engine
+
+Ref: launch.launcher_id > product.id
+Ref: launch.payload_id > product.id
+Ref: launch.site_id > launch_site.id
+
+Ref: event.product_id > product.id
+Ref: event.site_id > launch_site.id
+Ref: event.source_id > source.id
+
+Ref: collection.user_id > app_user.id
+Ref: app_user.role_id > role.id

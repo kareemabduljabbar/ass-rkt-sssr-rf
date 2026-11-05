@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>АСС «РКТ СССР и РФ» — Карточка объекта</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #1b2733; background: #eef1f5; }
+
+  .topbar { height: 64px; background: #14324f; color: #fff; display: flex; align-items: center; padding: 0 24px; gap: 24px; }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 320px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: #2f5d8a; display: grid; place-items: center; font-size: 11px; font-weight: 700; }
+  .brand-text strong { display: block; font-size: 15px; font-weight: 600; }
+  .brand-text span { display: block; font-size: 11px; color: #9fb3c8; margin-top: 1px; }
+  .search { position: relative; flex: 1; max-width: 560px; }
+  .search input { width: 100%; height: 40px; border: none; border-radius: 8px; padding: 0 14px 0 40px; font-size: 14px; outline: none; }
+  .search svg { position: absolute; left: 12px; top: 11px; opacity: .45; }
+  .user { margin-left: auto; display: flex; align-items: center; gap: 14px; }
+  .role { font-size: 12px; color: #9fb3c8; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: #2f5d8a; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+
+  .tabs { height: 48px; background: #fff; border-bottom: 1px solid #dfe5ec; display: flex; align-items: center; padding: 0 24px; gap: 4px; }
+  .tabs a { padding: 15px 14px; font-size: 14px; color: #4a5b6c; text-decoration: none; border-bottom: 2px solid transparent; }
+  .tabs a.active { color: #14324f; border-bottom-color: #2f5d8a; font-weight: 600; }
+  .count { background: #2f5d8a; color: #fff; font-size: 11px; border-radius: 9px; padding: 1px 6px; margin-left: 5px; }
+
+  .wrap { padding: 18px 24px; height: 888px; }
+  .crumbs { font-size: 13px; color: #6b7a8a; margin-bottom: 10px; }
+  .crumbs b { color: #2f5d8a; font-weight: 500; }
+
+  .titlebar { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 18px; }
+  h1 { font-size: 26px; font-weight: 600; color: #14324f; letter-spacing: -.01em; }
+  .subtitle { font-size: 13.5px; color: #6b7a8a; margin-top: 4px; }
+  .spacer { flex: 1; }
+  .chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+  .retired { background: #e4e9ef; color: #46586b; }
+
+  .cols { display: flex; gap: 20px; }
+  .left { flex: 1; min-width: 0; }
+  .right { width: 470px; }
+
+  .card { background: #fff; border: 1px solid #dfe5ec; border-radius: 10px; margin-bottom: 16px; }
+  .card-head { padding: 14px 18px; border-bottom: 1px solid #eef1f5; display: flex; align-items: center; }
+  .card-head h2 { font-size: 15px; font-weight: 600; color: #14324f; }
+  .card-head .muted { margin-left: auto; font-size: 12px; color: #6b7a8a; }
+  .card-body { padding: 6px 18px 14px; }
+
+  .props { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+  .prop { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid #f1f4f8; font-size: 13.5px; }
+  .prop .k { color: #6b7a8a; }
+  .prop .v { color: #1b2733; font-weight: 600; text-align: right; }
+  .prop .v.na { color: #a6b2bf; font-weight: 400; }
+
+  .links { padding: 4px 10px 10px; }
+  .link { display: flex; align-items: center; gap: 10px; padding: 9px 8px; border-radius: 8px; font-size: 13.5px; }
+  .link .lbl { color: #6b7a8a; font-size: 12.5px; }
+  .link .val { color: #2f5d8a; font-weight: 600; }
+  .link .arr { margin-left: auto; color: #9fb0c0; }
+
+  .src { padding: 6px 18px 14px; }
+  .src-item { padding: 9px 0; border-bottom: 1px solid #f1f4f8; font-size: 13px; line-height: 1.45; }
+  .src-item:last-child { border-bottom: none; }
+  .src-item .t { color: #1b2733; }
+  .src-item .meta { color: #8d9bab; font-size: 12px; margin-top: 2px; }
+
+  .actions { display: flex; gap: 10px; }
+  .desc { padding: 14px 18px 16px; font-size: 13.5px; line-height: 1.6; color: #31404f; }
+  .btn { height: 42px; padding: 0 18px; border: none; border-radius: 9px; background: #2f5d8a; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .btn.ghost { background: #fff; color: #3b4a5a; border: 1px solid #dfe5ec; font-weight: 500; }
+  .btn.linkbtn { background: transparent; color: #2f5d8a; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">РКТ</div>
+    <div class="brand-text">
+      <strong>АСС «РКТ СССР и РФ»</strong>
+      <span>автоматизированная справочная система</span>
+    </div>
+  </div>
+  <div class="search">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#14324f" stroke-width="2">
+      <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
+    </svg>
+    <input type="text" value="Р-7">
+  </div>
+  <div class="user">
+    <span class="role">Редактор</span>
+    <div class="avatar">ДП</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <a class="active" href="#">Каталог</a>
+  <a href="#">Хронология</a>
+  <a href="#">Справочники</a>
+  <a href="#">Подборки</a>
+  <a href="#">Сравнение<span class="count">2</span></a>
+</nav>
+
+<div class="wrap">
+  <div class="crumbs">Каталог &nbsp;/&nbsp; Ракеты-носители &nbsp;/&nbsp; <b>Р-7</b></div>
+
+  <div class="titlebar">
+    <div>
+      <h1>Р-7</h1>
+      <div class="subtitle">8К71 &nbsp;·&nbsp; семейство Р-7 &nbsp;·&nbsp; СССР</div>
+    </div>
+    <div class="spacer"></div>
+    <span class="chip retired">снята с эксплуатации</span>
+  </div>
+
+  <div class="cols">
+    <div class="left">
+      <div class="card">
+        <div class="card-head"><h2>Характеристики</h2><span class="muted">обновлено 12.03.2025</span></div>
+        <div class="card-body">
+          <div class="props">
+            <div class="prop"><span class="k">Тип</span><span class="v">Ракета-носитель</span></div>
+            <div class="prop"><span class="k">Первый пуск</span><span class="v">1957</span></div>
+            <div class="prop"><span class="k">Индекс разработчика</span><span class="v">8К71</span></div>
+            <div class="prop"><span class="k">Индекс заказчика</span><span class="v na">—</span></div>
+            <div class="prop"><span class="k">Страна</span><span class="v">СССР</span></div>
+            <div class="prop"><span class="k">Статус</span><span class="v">Снята с эксплуатации</span></div>
+            <div class="prop"><span class="k">Стартовая масса</span><span class="v">267 т</span></div>
+            <div class="prop"><span class="k">Длина</span><span class="v">31,0 м</span></div>
+            <div class="prop"><span class="k">Диаметр</span><span class="v">10,3 м</span></div>
+            <div class="prop"><span class="k">ПН на НОО</span><span class="v">1,3 т</span></div>
+            <div class="prop"><span class="k">Число ступеней</span><span class="v">2</span></div>
+            <div class="prop"><span class="k">Топливо</span><span class="v">керосин + O₂</span></div>
+            <div class="prop"><span class="k">Начало эксплуатации</span><span class="v">1957</span></div>
+            <div class="prop"><span class="k">Конец эксплуатации</span><span class="v">1961</span></div>
+            <div class="prop"><span class="k">Разработчик</span><span class="v">ОКБ-1</span></div>
+            <div class="prop"><span class="k">Изготовитель</span><span class="v">Завод № 88</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Описание</h2></div>
+        <div class="desc">
+          Двухступенчатая ракета-носитель, созданная в ОКБ-1 на базе межконтинентальной
+          баллистической ракеты. Первый пуск выполнен в 1957 году; в том же году ракета
+          вывела на орбиту первый искусственный спутник Земли ПС-1. На базе Р-7 созданы
+          носители семейств «Восток», «Восход» и «Союз».
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn">В подборку</button>
+        <button class="btn ghost">К сравнению</button>
+        <button class="btn ghost">Печать</button>
+        <div class="spacer"></div>
+        <button class="btn linkbtn">Редактировать</button>
+      </div>
+    </div>
+
+    <div class="right">
+      <div class="card">
+        <div class="card-head"><h2>Связи</h2></div>
+        <div class="links">
+          <div class="link"><span class="lbl">Семейство</span><span class="val">Р-7</span><span class="arr">›</span></div>
+          <div class="link"><span class="lbl">Ступени</span><span class="val">2 · боковые и центральный блок</span><span class="arr">›</span></div>
+          <div class="link"><span class="lbl">Двигатели</span><span class="val">РД-107, РД-108</span><span class="arr">›</span></div>
+          <div class="link"><span class="lbl">Разработчик</span><span class="val">ОКБ-1</span><span class="arr">›</span></div>
+          <div class="link"><span class="lbl">Изготовитель</span><span class="val">Завод № 88</span><span class="arr">›</span></div>
+          <div class="link"><span class="lbl">Пуски</span><span class="val">1957–1961, 28 пусков</span><span class="arr">›</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Источники</h2><span class="muted">2 записи</span></div>
+        <div class="src">
+          <div class="src-item">
+            <div class="t">Космонавтика: энциклопедия / гл. ред. В. П. Глушко. — М.: Советская энциклопедия, 1985. — С. 312.</div>
+            <div class="meta">печатное издание · проверено 12.03.2025</div>
+          </div>
+          <div class="src-item">
+            <div class="t">Ракетно-космическая корпорация «Энергия»: раздел «История». — URL: energia.ru (дата обращения 10.03.2025).</div>
+            <div class="meta">веб-ресурс · проверено 12.03.2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

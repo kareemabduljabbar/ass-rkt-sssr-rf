@@ -1,0 +1,1633 @@
+openapi: 3.1.0
+info:
+  title: АСС «РКТ СССР и РФ» — REST API
+  version: 1.1.0
+  description: |
+    Контракт API автоматизированной справочной системы «Ракетно-космическая техника СССР и
+    Российской Федерации». Базовый путь — /api/v1. Обмен в JSON, кодировка UTF-8.
+
+    Аутентификация веб-клиента — сессионная cookie (HttpOnly; в рабочем окружении Secure).
+    В демонстрационном API cookie называется ass_session. Для небезопасных методов (POST, PATCH,
+    PUT, DELETE) при наличии cookie csrftoken клиент передаёт заголовок X-CSRFToken; реальный
+    backend обязан проверять CSRF-токен.
+
+    Публичные данные — только опубликованные карточки со статусом, отличным от «отменена».
+    Ответы списков имеют вид {items, pagination}; ошибки — {error: {code, message, fields?}}.
+    Даты — ГГГГ-ММ-ДД. Отсутствующие значения — null. Машиночитаемая версия дополняет
+    docs/site/API_CONTRACT.md; демонстрационная реализация — mock/api.ts.
+
+    Расширение 1.1 (изображения): поля cover/gallery/image и схема MediaImage добавлены
+    в контракт и mock-данные. В актуальной SQL-схеме (docs/sql/01_schema.sql) таблиц и
+    полей для изображений нет, поэтому для реального backend требуется миграция БД,
+    описанная в docs/site/MEDIA.md. Поля не являются существующими полями БД.
+
+servers:
+  - url: /api/v1
+    description: Текущий домен (в разработке — Vite dev-сервер, в production — обратный прокси)
+  - url: http://127.0.0.1:5173/api/v1
+    description: Локальный демонстрационный API (VITE_API_MODE=mock)
+
+tags:
+  - name: auth
+    description: Аутентификация и учётная запись
+  - name: products
+    description: Каталог и карточка изделия
+  - name: compare
+    description: Сравнение изделий
+  - name: events
+    description: Хронология событий
+  - name: references
+    description: Справочники
+  - name: collections
+    description: Личные подборки
+  - name: favorites
+    description: Избранное
+  - name: service
+    description: Служебная сводка
+
+paths:
+  /auth/token:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Вход в учётную запись
+      description: |
+        Проверяет логин и пароль, создаёт сессию и устанавливает HttpOnly cookie. Возвращает
+        токен для API-клиентов. После пяти неудачных попыток вход блокируется на 15 минут (423).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginInput'
+      responses:
+        '200':
+          description: Успешный вход; в ответе Set-Cookie с сессией
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '423':
+          $ref: '#/components/responses/Locked'
+  /auth/register:
+    post:
+      tags: [auth]
+      operationId: register
+      summary: Регистрация пользователя
+      description: |
+        Логин: 3–64 символа, [a-z0-9_]; логин и email уникальны; пароль 8–128 символов. Роль
+        назначается системой — user. Сессия создаётся сразу.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterInput'
+      responses:
+        '201':
+          description: Учётная запись создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /auth/me:
+    get:
+      tags: [auth]
+      operationId: getMe
+      summary: Текущая учётная запись
+      description: Возвращает пользователя по cookie/токену либо null для гостя.
+      responses:
+        '200':
+          description: Текущий пользователь или null
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: Выход
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Сессия удалена, cookie очищена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+  /auth/password:
+    post:
+      tags: [auth]
+      operationId: changePassword
+      summary: Смена пароля
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePasswordInput'
+      responses:
+        '200':
+          description: Пароль изменён
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OkResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /products:
+    get:
+      tags: [products]
+      operationId: listProducts
+      summary: Каталог изделий
+      description: |
+        Только опубликованные карточки, кроме статуса «отменена». Класс с дочерними классами
+        включает изделия поддерева. Пропуски при сортировке всегда в конце. Поиск частичный,
+        без учёта регистра, по наименованию и всем альтернативным обозначениям.
+      parameters:
+        - { name: q, in: query, schema: { type: string }, description: Поиск по наименованию и обозначениям }
+        - { name: class, in: query, schema: { type: string }, description: Код класса техники }
+        - { name: purpose, in: query, schema: { type: string } }
+        - { name: period_from, in: query, schema: { type: integer } }
+        - { name: period_to, in: query, schema: { type: integer } }
+        - { name: developer, in: query, schema: { type: integer } }
+        - { name: propellant, in: query, schema: { type: integer } }
+        - { name: stages, in: query, schema: { type: integer } }
+        - { name: mass_min, in: query, schema: { type: number } }
+        - { name: mass_max, in: query, schema: { type: number } }
+        - { name: country, in: query, schema: { type: integer } }
+        - { name: family, in: query, schema: { type: integer } }
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: ['в разработке', 'эксплуатируется', 'снята с эксплуатации', 'отменена']
+        - name: sort
+          in: query
+          schema:
+            $ref: '#/components/schemas/CatalogSort'
+        - name: order
+          in: query
+          schema:
+            $ref: '#/components/schemas/SortOrder'
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Страница каталога
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /products/facets:
+    get:
+      tags: [products]
+      operationId: getFacets
+      summary: Варианты и диапазоны отбора
+      responses:
+        '200':
+          description: Фасеты по всему опубликованному каталогу
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CatalogFacets'
+  /products/{id}:
+    get:
+      tags: [products]
+      operationId: getProduct
+      summary: Карточка изделия
+      description: |
+        Полная карточка. Неопубликованная карточка возвращает 404 гостю и пользователю; редактор
+        и администратор получают её с is_published=false. Ссылки внутри карточки имеют признак
+        is_public, чтобы клиент не вёл на недоступные страницы.
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Карточка изделия
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductCard'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /compare:
+    get:
+      tags: [compare]
+      operationId: compareProducts
+      summary: Сравнение изделий
+      parameters:
+        - name: ids
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: '^\d+(,\d+){1,4}$'
+          description: От 2 до 5 уникальных идентификаторов через запятую; порядок сохраняется
+      responses:
+        '200':
+          description: Данные для сравнительной таблицы
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CompareResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /events:
+    get:
+      tags: [events]
+      operationId: listEvents
+      summary: Хронология событий
+      parameters:
+        - { name: date_from, in: query, schema: { type: string, format: date } }
+        - { name: date_to, in: query, schema: { type: string, format: date } }
+        - { name: event_type, in: query, schema: { type: string }, description: Код типа события }
+        - { name: product_id, in: query, schema: { type: integer } }
+        - name: order
+          in: query
+          schema:
+            $ref: '#/components/schemas/SortOrder'
+        - $ref: '#/components/parameters/Page'
+        - name: page_size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Страница событий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /references/{type}:
+    get:
+      tags: [references]
+      operationId: listReferences
+      summary: Список справочника
+      parameters:
+        - $ref: '#/components/parameters/ReferenceType'
+        - { name: q, in: query, schema: { type: string } }
+        - $ref: '#/components/parameters/Page'
+        - $ref: '#/components/parameters/PageSize'
+      responses:
+        '200':
+          description: Страница справочника
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferencePage'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /references/{type}/{id}:
+    get:
+      tags: [references]
+      operationId: getReference
+      summary: Детальная запись справочника
+      description: Детальные страницы предусмотрены для organizations, persons, equipment-classes и sources.
+      parameters:
+        - $ref: '#/components/parameters/ReferenceType'
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Запись справочника
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReferenceDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /collections:
+    get:
+      tags: [collections]
+      operationId: listCollections
+      summary: Свои подборки
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Список подборок пользователя
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionsResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags: [collections]
+      operationId: createCollection
+      summary: Создать подборку
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionInput'
+      responses:
+        '201':
+          description: Подборка создана
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /collections/{id}:
+    get:
+      tags: [collections]
+      operationId: getCollection
+      summary: Подборка с составом
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: Детальная подборка
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [collections]
+      operationId: updateCollection
+      summary: Изменить подборку
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionPatch'
+      responses:
+        '200':
+          description: Подборка изменена
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [collections]
+      operationId: deleteCollection
+      summary: Удалить подборку
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '204':
+          $ref: '#/components/responses/NoContent'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /collections/{id}/items:
+    post:
+      tags: [collections]
+      operationId: addCollectionItem
+      summary: Добавить изделие в подборку
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CollectionItemInput'
+      responses:
+        '201':
+          description: Изделие добавлено; возвращена подборка целиком
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/Unprocessable'
+  /collections/{id}/items/{productId}:
+    delete:
+      tags: [collections]
+      operationId: removeCollectionItem
+      summary: Удалить изделие из подборки
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+        - $ref: '#/components/parameters/ProductIdPath'
+      responses:
+        '200':
+          description: Изделие удалено; возвращена подборка целиком
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CollectionDetail'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /collections/{id}/export:
+    get:
+      tags: [collections]
+      operationId: exportCollection
+      summary: Экспорт подборки в CSV
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdPath'
+      responses:
+        '200':
+          description: CSV в UTF-8 с BOM, разделитель «;», конец строки CRLF
+          headers:
+            Content-Disposition:
+              schema:
+                type: string
+              description: attachment; filename="collection-{id}.csv"
+          content:
+            text/csv:
+              schema:
+                type: string
+                description: 'Заголовки: Позиция;Наименование;Класс;Индекс;Год первого пуска;Примечание'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /favorites:
+    get:
+      tags: [favorites]
+      operationId: listFavorites
+      summary: Избранное пользователя
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Список избранных изделий
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoritesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /favorites/{productId}:
+    put:
+      tags: [favorites]
+      operationId: addFavorite
+      summary: Добавить в избранное
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductIdPath'
+      responses:
+        '200':
+          description: Изделие в избранном (идемпотентно)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteToggleResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    delete:
+      tags: [favorites]
+      operationId: removeFavorite
+      summary: Убрать из избранного
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/ProductIdPath'
+      responses:
+        '200':
+          description: Изделие убрано из избранного (идемпотентно)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FavoriteToggleResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /service/summary:
+    get:
+      tags: [service]
+      operationId: getServiceSummary
+      summary: Сводка для редактора и администратора
+      security:
+        - sessionCookie: []
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Показатели данных; users_total равен null для редактора
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceSummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: ass_session
+      description: Сессионная cookie демонстрационного API; реальный Django может использовать другое имя
+    bearerAuth:
+      type: http
+      scheme: bearer
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PageSize:
+      name: page_size
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    IdPath:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    ProductIdPath:
+      name: productId
+      in: path
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    ReferenceType:
+      name: type
+      in: path
+      required: true
+      schema:
+        type: string
+        enum:
+          - organizations
+          - persons
+          - equipment-classes
+          - sources
+          - countries
+          - families
+          - propellants
+          - launch-sites
+          - event-types
+          - source-types
+          - roles
+
+  responses:
+    BadRequest:
+      description: Некорректный запрос или поля
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Требуется вход
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Недостаточно прав
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Ресурс не найден или недоступен
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Конфликт состояния (например, изделие уже в подборке)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unprocessable:
+      description: Нарушено бизнес-правило (например, в подборке уже 50 изделий)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Locked:
+      description: Учётная запись заблокирована на 15 минут после 5 неудачных попыток входа
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NoContent:
+      description: Успешно, без тела ответа
+
+  schemas:
+    ErrorPayload:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          examples: [validation_error]
+        message:
+          type: string
+        fields:
+          type: object
+          additionalProperties:
+            type: string
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          $ref: '#/components/schemas/ErrorPayload'
+
+    SortOrder:
+      type: string
+      enum: [asc, desc]
+      default: asc
+    CatalogSort:
+      type: string
+      enum: [name, first_launch_year, launch_mass_t, payload_leo_t, length_m, stages_count]
+      default: name
+    ProductStatus:
+      type: string
+      enum: ['в разработке', 'эксплуатируется', 'снята с эксплуатации', 'отменена']
+
+    LoginInput:
+      type: object
+      required: [login, password]
+      properties:
+        login: { type: string }
+        password: { type: string, format: password }
+    RegisterInput:
+      type: object
+      required: [login, email, display_name, password]
+      properties:
+        login: { type: string, pattern: '^[a-z0-9_]{3,64}$' }
+        email: { type: string, format: email }
+        display_name: { type: string, maxLength: 120 }
+        password: { type: string, format: password, minLength: 8, maxLength: 128 }
+    ChangePasswordInput:
+      type: object
+      required: [current_password, new_password]
+      properties:
+        current_password: { type: string, format: password }
+        new_password: { type: string, format: password, minLength: 8, maxLength: 128 }
+    User:
+      type: object
+      required: [id, login, email, display_name, role, role_name, is_active]
+      properties:
+        id: { type: integer }
+        login: { type: string }
+        email: { type: string, format: email }
+        display_name: { type: string }
+        role:
+          type: string
+          enum: [guest, user, editor, admin]
+        role_name: { type: string }
+        is_active: { type: boolean }
+        created_at: { type: [string, 'null'], description: 'Дата создания (ГГГГ-ММ-ДД или ISO)' }
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+          description: Токен для Authorization Bearer
+        user:
+          $ref: '#/components/schemas/User'
+    MeResponse:
+      type: object
+      required: [user]
+      properties:
+        user:
+          oneOf:
+            - $ref: '#/components/schemas/User'
+            - type: 'null'
+    OkResponse:
+      type: object
+      required: [ok]
+      properties:
+        ok: { type: boolean, const: true }
+
+    Pagination:
+      type: object
+      required: [page, page_size, total, pages]
+      properties:
+        page: { type: integer, minimum: 1 }
+        page_size: { type: integer, minimum: 1, maximum: 100 }
+        total: { type: integer, minimum: 0 }
+        pages: { type: integer, minimum: 1 }
+    ClassRef:
+      type: object
+      required: [id, code, name]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+    CountryRef:
+      type: object
+      required: [id, code, name]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+    OrganizationRef:
+      type: object
+      required: [id, name, short_name, org_type]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        short_name: { type: string }
+        org_type: { type: string }
+    MediaImage:
+      type: object
+      description: |
+        Изображение в расширении API 1.1. Поля отсутствуют в актуальной SQL-схеме;
+        для реального backend нужна миграция БД (docs/site/MEDIA.md). Массив gallery
+        содержит дополнительные изображения и не дублирует cover.
+      required: [url, alt, caption, source, author, license]
+      properties:
+        url:
+          type: string
+          description: URL локального файла (mock) или медиахранилища; допустимы /путь и http(s).
+        alt:
+          type: string
+          description: Осмысленный альтернативный текст изображения.
+        caption:
+          type: string
+          description: Подпись — что именно изображено.
+        source:
+          type: string
+          description: Источник/репозиторий, например Wikimedia Commons.
+        source_url:
+          type: [string, 'null']
+          format: uri
+          description: Страница файла-источника.
+        author:
+          type: string
+          description: Автор или правообладатель; если неизвестен — указано явно.
+        license:
+          type: string
+          description: Лицензия в человекочитаемом виде, например CC BY-SA 4.0.
+        license_url:
+          type: [string, 'null']
+          format: uri
+          description: Текст лицензии.
+        width: { type: [integer, 'null'] }
+        height: { type: [integer, 'null'] }
+    ProductFamilyRef:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+    ProductRef:
+      type: object
+      required: [id, name, class_code, class_name, is_public, cover]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        class_code: { type: string }
+        class_name: { type: string }
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Обложка для миниатюр (расширение 1.1; в SQL-схеме отсутствует).
+        is_public:
+          type: boolean
+          description: false — карточка не опубликована; публичный интерфейс не делает её ссылкой
+
+    ProductSummary:
+      type: object
+      required: [id, name, class_code, class_name, status, is_published, cover]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        class_code: { type: string }
+        class_name: { type: string }
+        family_name: { type: [string, 'null'] }
+        country_name: { type: [string, 'null'] }
+        status:
+          $ref: '#/components/schemas/ProductStatus'
+        developer_name: { type: [string, 'null'] }
+        manufacturer_name: { type: [string, 'null'] }
+        indices:
+          type: array
+          items: { type: string }
+        first_launch_year: { type: [integer, 'null'] }
+        launch_mass_t: { type: [number, 'null'] }
+        payload_leo_t: { type: [number, 'null'] }
+        is_published: { type: boolean }
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Обложка изделия (расширение 1.1).
+    ProductPage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductSummary'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    CatalogFacets:
+      type: object
+      required: [classes, countries, families, developers, propellants, purposes, statuses, stages, ranges]
+      properties:
+        classes:
+          type: array
+          items:
+            type: object
+            required: [code, name, parent_code, count]
+            properties:
+              code: { type: string }
+              name: { type: string }
+              parent_code: { type: [string, 'null'] }
+              count: { type: integer }
+        countries:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              count: { type: integer }
+        families:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              class_code: { type: string }
+              count: { type: integer }
+        developers:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              short_name: { type: string }
+              count: { type: integer }
+        propellants:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: integer }
+              name: { type: string }
+              count: { type: integer }
+        purposes:
+          type: array
+          items:
+            type: object
+            properties:
+              value: { type: string }
+              count: { type: integer }
+        statuses:
+          type: array
+          items:
+            type: object
+            properties:
+              value:
+                $ref: '#/components/schemas/ProductStatus'
+              count: { type: integer }
+        stages:
+          type: array
+          items:
+            type: object
+            properties:
+              value: { type: integer }
+              count: { type: integer }
+        ranges:
+          type: object
+          properties:
+            year_min: { type: [integer, 'null'] }
+            year_max: { type: [integer, 'null'] }
+            mass_min: { type: [number, 'null'] }
+            mass_max: { type: [number, 'null'] }
+            stages_min: { type: [integer, 'null'] }
+            stages_max: { type: [integer, 'null'] }
+
+    Alias:
+      type: object
+      required: [alias, alias_type]
+      properties:
+        alias: { type: string }
+        alias_type: { type: string }
+    Characteristic:
+      type: object
+      required: [key, group, label, unit, value]
+      properties:
+        key: { type: string }
+        group: { type: string }
+        label: { type: string }
+        unit: { type: [string, 'null'] }
+        value:
+          oneOf:
+            - { type: number }
+            - { type: string }
+            - { type: 'null' }
+          description: Отсутствующее значение — null; характеристика остаётся в списке
+    PropellantRef:
+      type: object
+      required: [name, kind, formula, role]
+      properties:
+        name: { type: string }
+        kind: { type: string }
+        formula: { type: [string, 'null'] }
+        role: { type: string }
+    StageEngine:
+      type: object
+      required: [product_id, name, count, is_public]
+      properties:
+        product_id: { type: integer }
+        name: { type: string }
+        count: { type: integer }
+        is_public: { type: boolean }
+    Stage:
+      type: object
+      required: [id, stage_no, stage_type, name, engines]
+      properties:
+        id: { type: integer }
+        stage_no: { type: integer }
+        stage_type: { type: string }
+        name: { type: string }
+        dry_mass_kg: { type: [number, 'null'] }
+        propellant_mass_kg: { type: [number, 'null'] }
+        engines:
+          type: array
+          items:
+            $ref: '#/components/schemas/StageEngine'
+    ProductLink:
+      type: object
+      required: [direction, relation_type, product]
+      properties:
+        direction:
+          type: string
+          enum: [outgoing, incoming]
+        relation_type: { type: string }
+        product:
+          $ref: '#/components/schemas/ProductRef'
+        note: { type: [string, 'null'] }
+    EngineRef:
+      type: object
+      required: [product_id, name, is_public]
+      properties:
+        product_id: { type: integer }
+        name: { type: string }
+        count: { type: [integer, 'null'] }
+        stage_no: { type: [integer, 'null'] }
+        is_public: { type: boolean }
+    DesignerRef:
+      type: object
+      required: [person_id, full_name, role, image]
+      properties:
+        person_id: { type: integer }
+        full_name: { type: string }
+        role: { type: string }
+        image:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Портрет конструктора (расширение 1.1).
+    Launch:
+      type: object
+      required: [id, launch_date, role, result, is_manned]
+      properties:
+        id: { type: integer }
+        launch_date: { type: string, format: date }
+        role:
+          type: string
+          enum: ['носитель', 'полезная нагрузка']
+        launcher:
+          oneOf:
+            - $ref: '#/components/schemas/ProductRef'
+            - type: 'null'
+        payload:
+          oneOf:
+            - $ref: '#/components/schemas/ProductRef'
+            - type: 'null'
+        payload_designation: { type: [string, 'null'] }
+        site_name: { type: [string, 'null'] }
+        result:
+          type: string
+          enum: ['успешный', 'частично успешный', 'аварийный']
+        orbit: { type: [string, 'null'] }
+        is_manned: { type: boolean }
+        note: { type: [string, 'null'] }
+    SourceSummary:
+      type: object
+      required: [id, source_type_code, source_type_name, title]
+      properties:
+        id: { type: integer }
+        source_type_code: { type: string }
+        source_type_name: { type: string }
+        title: { type: string }
+        authors: { type: [string, 'null'] }
+        publisher: { type: [string, 'null'] }
+        year: { type: [integer, 'null'] }
+        url: { type: [string, 'null'] }
+        isbn: { type: [string, 'null'] }
+        accessed_on: { type: [string, 'null'], format: date }
+        note: { type: [string, 'null'] }
+    SourceLink:
+      type: object
+      required: [source]
+      properties:
+        source:
+          $ref: '#/components/schemas/SourceSummary'
+        page_ref: { type: [string, 'null'] }
+        verified_on: { type: [string, 'null'], format: date }
+        next_check_on: { type: [string, 'null'], format: date }
+
+    ProductCard:
+      type: object
+      required:
+        - id
+        - name
+        - class
+        - country
+        - status
+        - is_published
+        - aliases
+        - characteristics
+        - propellants
+        - stages
+        - links
+        - engines
+        - designers
+        - launches
+        - sources
+        - launches_count
+        - successful_launches_count
+        - cover
+        - gallery
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        class:
+          $ref: '#/components/schemas/ClassRef'
+        family:
+          oneOf:
+            - $ref: '#/components/schemas/ProductFamilyRef'
+            - type: 'null'
+        country:
+          $ref: '#/components/schemas/CountryRef'
+        status:
+          $ref: '#/components/schemas/ProductStatus'
+        developer:
+          oneOf:
+            - $ref: '#/components/schemas/OrganizationRef'
+            - type: 'null'
+        manufacturer:
+          oneOf:
+            - $ref: '#/components/schemas/OrganizationRef'
+            - type: 'null'
+        design_start_year: { type: [integer, 'null'] }
+        first_launch_year: { type: [integer, 'null'] }
+        service_start_year: { type: [integer, 'null'] }
+        service_end_year: { type: [integer, 'null'] }
+        description: { type: [string, 'null'] }
+        is_published: { type: boolean }
+        actualized_on:
+          type: [string, 'null']
+          format: date
+          description: Дата последней проверки источников
+        aliases:
+          type: array
+          items:
+            $ref: '#/components/schemas/Alias'
+        characteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Characteristic'
+        propellants:
+          type: array
+          items:
+            $ref: '#/components/schemas/PropellantRef'
+        stages:
+          type: array
+          items:
+            $ref: '#/components/schemas/Stage'
+        links:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductLink'
+        engines:
+          type: array
+          items:
+            $ref: '#/components/schemas/EngineRef'
+        designers:
+          type: array
+          items:
+            $ref: '#/components/schemas/DesignerRef'
+        launches:
+          type: array
+          items:
+            $ref: '#/components/schemas/Launch'
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceLink'
+        launches_count: { type: integer }
+        successful_launches_count: { type: integer }
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Обложка карточки (расширение 1.1).
+        gallery:
+          type: array
+          description: Дополнительные изображения галереи, без дублирования cover (расширение 1.1).
+          items:
+            $ref: '#/components/schemas/MediaImage'
+
+    CompareItem:
+      type: object
+      required: [id, name, class_code, class_name, indices, first_launch_year, propellant_names, characteristics, cover]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        class_code: { type: string }
+        class_name: { type: string }
+        indices:
+          type: array
+          items: { type: string }
+        first_launch_year: { type: [integer, 'null'] }
+        propellant_names:
+          type: array
+          items: { type: string }
+        characteristics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Characteristic'
+        cover:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Обложка изделия для заголовка столбца (расширение 1.1).
+    CompareResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          minItems: 2
+          maxItems: 5
+          items:
+            $ref: '#/components/schemas/CompareItem'
+
+    EventTypeRef:
+      type: object
+      required: [code, name]
+      properties:
+        code: { type: string }
+        name: { type: string }
+    EventItem:
+      type: object
+      required: [id, event_date, event_type, title, image]
+      properties:
+        id: { type: integer }
+        event_date: { type: string, format: date }
+        event_type:
+          $ref: '#/components/schemas/EventTypeRef'
+        title: { type: string }
+        description: { type: [string, 'null'] }
+        product:
+          oneOf:
+            - $ref: '#/components/schemas/ProductRef'
+            - type: 'null'
+        site_name: { type: [string, 'null'] }
+        source:
+          oneOf:
+            - $ref: '#/components/schemas/SourceSummary'
+            - type: 'null'
+        image:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Изображение события (расширение 1.1).
+    EventPage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+
+    OrganizationSummary:
+      type: object
+      required: [id, name, short_name, org_type, is_active, related_products_count, image]
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        short_name: { type: string }
+        org_type: { type: string }
+        country:
+          oneOf:
+            - $ref: '#/components/schemas/CountryRef'
+            - type: 'null'
+        city: { type: [string, 'null'] }
+        founded_year: { type: [integer, 'null'] }
+        closed_year: { type: [integer, 'null'] }
+        is_active: { type: boolean }
+        related_products_count: { type: integer }
+        image:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Фотография организации (расширение 1.1).
+    OrganizationNameHistory:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        valid_from: { type: [integer, 'null'] }
+        valid_to: { type: [integer, 'null'] }
+    RelatedProduct:
+      type: object
+      required: [product, role]
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductRef'
+        role: { type: string }
+    OrganizationDetail:
+      allOf:
+        - $ref: '#/components/schemas/OrganizationSummary'
+        - type: object
+          required: [name_history, related_products]
+          properties:
+            name_history:
+              type: array
+              items:
+                $ref: '#/components/schemas/OrganizationNameHistory'
+            related_products:
+              type: array
+              items:
+                $ref: '#/components/schemas/RelatedProduct'
+    PersonSummary:
+      type: object
+      required: [id, full_name, last_name, first_name, related_products_count, image]
+      properties:
+        id: { type: integer }
+        full_name: { type: string }
+        last_name: { type: string }
+        first_name: { type: string }
+        patronymic: { type: [string, 'null'] }
+        birth_year: { type: [integer, 'null'] }
+        death_year: { type: [integer, 'null'] }
+        country:
+          oneOf:
+            - $ref: '#/components/schemas/CountryRef'
+            - type: 'null'
+        related_products_count: { type: integer }
+        image:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Портрет персоны (расширение 1.1).
+    PersonDetail:
+      allOf:
+        - $ref: '#/components/schemas/PersonSummary'
+        - type: object
+          required: [biography, related_products]
+          properties:
+            biography: { type: [string, 'null'] }
+            related_products:
+              type: array
+              items:
+                $ref: '#/components/schemas/RelatedProduct'
+    EquipmentClassSummary:
+      type: object
+      required: [id, code, name, parent_id, sort_order, product_count, image]
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+        parent_id: { type: [integer, 'null'] }
+        sort_order: { type: integer }
+        product_count: { type: integer }
+        image:
+          oneOf:
+            - $ref: '#/components/schemas/MediaImage'
+            - type: 'null'
+          description: Представительное изображение класса техники (расширение 1.1).
+    EquipmentClassDetail:
+      allOf:
+        - $ref: '#/components/schemas/EquipmentClassSummary'
+        - type: object
+          required: [parent, children, products]
+          properties:
+            parent:
+              oneOf:
+                - type: object
+                  required: [id, code, name]
+                  properties:
+                    id: { type: integer }
+                    code: { type: string }
+                    name: { type: string }
+                - type: 'null'
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/EquipmentClassSummary'
+            products:
+              type: array
+              items:
+                $ref: '#/components/schemas/ProductSummary'
+    SourceRelatedProduct:
+      type: object
+      required: [product]
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductRef'
+        page_ref: { type: [string, 'null'] }
+        verified_on: { type: [string, 'null'], format: date }
+        next_check_on: { type: [string, 'null'], format: date }
+    SourceDetail:
+      allOf:
+        - $ref: '#/components/schemas/SourceSummary'
+        - type: object
+          required: [related_products]
+          properties:
+            related_products:
+              type: array
+              items:
+                $ref: '#/components/schemas/SourceRelatedProduct'
+
+    FamilyRef:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        class:
+          oneOf:
+            - $ref: '#/components/schemas/ClassRef'
+            - type: 'null'
+        country:
+          oneOf:
+            - $ref: '#/components/schemas/CountryRef'
+            - type: 'null'
+        description: { type: [string, 'null'] }
+    PropellantSummary:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        kind: { type: string }
+        formula: { type: [string, 'null'] }
+    LaunchSiteRef:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        country:
+          oneOf:
+            - $ref: '#/components/schemas/CountryRef'
+            - type: 'null'
+        location: { type: [string, 'null'] }
+        first_launch_year: { type: [integer, 'null'] }
+    SourceTypeRef:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+    RoleRef:
+      type: object
+      properties:
+        id: { type: integer }
+        code: { type: string }
+        name: { type: string }
+        description: { type: [string, 'null'] }
+    ReferenceItem:
+      anyOf:
+        - $ref: '#/components/schemas/OrganizationSummary'
+        - $ref: '#/components/schemas/PersonSummary'
+        - $ref: '#/components/schemas/EquipmentClassSummary'
+        - $ref: '#/components/schemas/SourceSummary'
+        - $ref: '#/components/schemas/CountryRef'
+        - $ref: '#/components/schemas/FamilyRef'
+        - $ref: '#/components/schemas/PropellantSummary'
+        - $ref: '#/components/schemas/LaunchSiteRef'
+        - $ref: '#/components/schemas/EventTypeRef'
+        - $ref: '#/components/schemas/SourceTypeRef'
+        - $ref: '#/components/schemas/RoleRef'
+    ReferencePage:
+      type: object
+      required: [items, pagination]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReferenceItem'
+        pagination:
+          $ref: '#/components/schemas/Pagination'
+    ReferenceDetail:
+      anyOf:
+        - $ref: '#/components/schemas/OrganizationDetail'
+        - $ref: '#/components/schemas/PersonDetail'
+        - $ref: '#/components/schemas/EquipmentClassDetail'
+        - $ref: '#/components/schemas/SourceDetail'
+
+    CollectionSummary:
+      type: object
+      required: [id, title, is_public, items_count, created_at]
+      properties:
+        id: { type: integer }
+        title: { type: string, maxLength: 120 }
+        description: { type: [string, 'null'] }
+        is_public: { type: boolean }
+        items_count: { type: integer, minimum: 0, maximum: 50 }
+        created_at: { type: string, format: date-time }
+    CollectionItem:
+      type: object
+      required: [product, position]
+      properties:
+        product:
+          $ref: '#/components/schemas/ProductSummary'
+        position: { type: integer, minimum: 1 }
+        note: { type: [string, 'null'] }
+    CollectionDetail:
+      allOf:
+        - $ref: '#/components/schemas/CollectionSummary'
+        - type: object
+          required: [items]
+          properties:
+            items:
+              type: array
+              items:
+                $ref: '#/components/schemas/CollectionItem'
+    CollectionsResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CollectionSummary'
+    CollectionInput:
+      type: object
+      required: [title]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: [string, 'null'], maxLength: 1000 }
+        is_public: { type: boolean, default: false }
+    CollectionPatch:
+      type: object
+      minProperties: 1
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        description: { type: [string, 'null'], maxLength: 1000 }
+        is_public: { type: boolean }
+    CollectionItemInput:
+      type: object
+      required: [product_id]
+      properties:
+        product_id: { type: integer }
+        note: { type: [string, 'null'], maxLength: 500 }
+
+    FavoritesResponse:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProductSummary'
+    FavoriteToggleResponse:
+      type: object
+      required: [ok, is_favorite]
+      properties:
+        ok: { type: boolean }
+        is_favorite: { type: boolean }
+
+    ServiceSummary:
+      type: object
+      required:
+        - cards_total
+        - cards_published
+        - cards_without_sources
+        - average_completeness
+        - sources_total
+        - events_total
+        - organizations_total
+        - persons_total
+        - collections_total
+        - users_total
+      properties:
+        cards_total: { type: integer }
+        cards_published: { type: integer }
+        cards_without_sources: { type: integer }
+        average_completeness: { type: number }
+        sources_total: { type: integer }
+        events_total: { type: integer }
+        organizations_total: { type: integer }
+        persons_total: { type: integer }
+        collections_total: { type: integer }
+        users_total:
+          type: [integer, 'null']
+          description: null для редактора

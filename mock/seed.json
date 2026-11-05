@@ -1,0 +1,4606 @@
+{
+  "meta": {
+    "generated_from": "docs/sql/04_seed.sql",
+    "generated_at": "2026-12-15",
+    "source_version": "1.0"
+  },
+  "countries": [
+    {
+      "id": 1,
+      "code": "SUN",
+      "name": "СССР",
+      "is_current": false
+    },
+    {
+      "id": 2,
+      "code": "RUS",
+      "name": "Россия",
+      "is_current": true
+    },
+    {
+      "id": 3,
+      "code": "UKR",
+      "name": "Украина",
+      "is_current": true
+    },
+    {
+      "id": 4,
+      "code": "KAZ",
+      "name": "Казахстан",
+      "is_current": true
+    }
+  ],
+  "organizations": [
+    {
+      "id": 1,
+      "name": "Ракетно-космическая корпорация «Энергия» им. С.П. Королёва",
+      "short_name": "РКК «Энергия»",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Москва",
+      "founded_year": 1946,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-1",
+          "valid_from": 1946,
+          "valid_to": 1966
+        },
+        {
+          "name": "ЦКБЭМ",
+          "valid_from": 1966,
+          "valid_to": 1974
+        },
+        {
+          "name": "НПО «Энергия»",
+          "valid_from": 1974,
+          "valid_to": 1994
+        },
+        {
+          "name": "РКК «Энергия»",
+          "valid_from": 1994,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Центральный научно-исследовательский институт машиностроения",
+      "short_name": "ЦНИИмаш",
+      "org_type": "НИИ",
+      "country_id": 2,
+      "city": "Королёв",
+      "founded_year": 1946,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "Завод № 88",
+          "valid_from": 1946,
+          "valid_to": 1956
+        },
+        {
+          "name": "НИИ-88",
+          "valid_from": 1956,
+          "valid_to": 1967
+        },
+        {
+          "name": "ЦНИИмаш",
+          "valid_from": 1967,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Государственный космический научно-производственный центр им. М.В. Хруничева",
+      "short_name": "ГКНПЦ им. М.В. Хруничева",
+      "org_type": "завод",
+      "country_id": 2,
+      "city": "Москва",
+      "founded_year": 1916,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "Завод № 23",
+          "valid_from": 1916,
+          "valid_to": 1961
+        },
+        {
+          "name": "Машиностроительный завод им. М.В. Хруничева",
+          "valid_from": 1961,
+          "valid_to": 1993
+        },
+        {
+          "name": "ГКНПЦ им. М.В. Хруничева",
+          "valid_from": 1993,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Ракетно-космический центр «Прогресс»",
+      "short_name": "ЦСКБ-Прогресс",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Самара",
+      "founded_year": 1959,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "Филиал № 3 ОКБ-1",
+          "valid_from": 1959,
+          "valid_to": 1974
+        },
+        {
+          "name": "ЦСКБ",
+          "valid_from": 1974,
+          "valid_to": 1996
+        },
+        {
+          "name": "ЦСКБ-Прогресс",
+          "valid_from": 1996,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "НПО «Энергомаш» им. академика В.П. Глушко",
+      "short_name": "НПО «Энергомаш»",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Химки",
+      "founded_year": 1929,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-456",
+          "valid_from": 1946,
+          "valid_to": 1974
+        },
+        {
+          "name": "НПО «Энергомаш»",
+          "valid_from": 1974,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Конструкторское бюро «Южное» им. М.К. Янгеля",
+      "short_name": "КБ «Южное»",
+      "org_type": "КБ",
+      "country_id": 3,
+      "city": "Днепр",
+      "founded_year": 1951,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-586",
+          "valid_from": 1951,
+          "valid_to": 1966
+        },
+        {
+          "name": "КБ «Южное»",
+          "valid_from": 1966,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Южный машиностроительный завод им. А.М. Макарова",
+      "short_name": "ЮМЗ",
+      "org_type": "завод",
+      "country_id": 3,
+      "city": "Днепр",
+      "founded_year": 1944,
+      "closed_year": null,
+      "is_active": true,
+      "history": []
+    },
+    {
+      "id": 8,
+      "name": "НПО «Машиностроения»",
+      "short_name": "НПО «Машиностроения»",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Реутов",
+      "founded_year": 1944,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-52",
+          "valid_from": 1944,
+          "valid_to": 1966
+        },
+        {
+          "name": "НПО «Машиностроения»",
+          "valid_from": 1966,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "ПАО «Кузнецов»",
+      "short_name": "ПАО «Кузнецов»",
+      "org_type": "завод",
+      "country_id": 2,
+      "city": "Самара",
+      "founded_year": 1912,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "Завод № 24",
+          "valid_from": 1912,
+          "valid_to": 1991
+        },
+        {
+          "name": "ПАО «Кузнецов»",
+          "valid_from": 1991,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "НПО им. С.А. Лавочкина",
+      "short_name": "НПО им. С.А. Лавочкина",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Химки",
+      "founded_year": 1937,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-301",
+          "valid_from": 1937,
+          "valid_to": 1960
+        },
+        {
+          "name": "НПО им. С.А. Лавочкина",
+          "valid_from": 1960,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "АО «Информационные спутниковые системы» им. М.Ф. Решетнёва",
+      "short_name": "АО «ИСС»",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Железногорск",
+      "founded_year": 1959,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-10",
+          "valid_from": 1959,
+          "valid_to": 1991
+        },
+        {
+          "name": "АО «ИСС»",
+          "valid_from": 1991,
+          "valid_to": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Государственная корпорация по космической деятельности «Роскосмос»",
+      "short_name": "Роскосмос",
+      "org_type": "министерство",
+      "country_id": 2,
+      "city": "Москва",
+      "founded_year": 1992,
+      "closed_year": null,
+      "is_active": true,
+      "history": []
+    },
+    {
+      "id": 13,
+      "name": "Министерство общего машиностроения СССР",
+      "short_name": "МОМ",
+      "org_type": "министерство",
+      "country_id": 1,
+      "city": "Москва",
+      "founded_year": 1965,
+      "closed_year": 1991,
+      "is_active": false,
+      "history": [
+        {
+          "name": "Министерство общего машиностроения",
+          "valid_from": 1965,
+          "valid_to": 1991
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Производственное объединение «Полёт»",
+      "short_name": "ПО «Полёт»",
+      "org_type": "завод",
+      "country_id": 2,
+      "city": "Омск",
+      "founded_year": 1941,
+      "closed_year": null,
+      "is_active": true,
+      "history": []
+    },
+    {
+      "id": 15,
+      "name": "Конструкторское бюро химавтоматики",
+      "short_name": "КБХА",
+      "org_type": "КБ",
+      "country_id": 2,
+      "city": "Воронеж",
+      "founded_year": 1941,
+      "closed_year": null,
+      "is_active": true,
+      "history": [
+        {
+          "name": "ОКБ-154",
+          "valid_from": 1941,
+          "valid_to": 1967
+        },
+        {
+          "name": "КБХА",
+          "valid_from": 1967,
+          "valid_to": null
+        }
+      ]
+    }
+  ],
+  "persons": [
+    {
+      "id": 1,
+      "last_name": "Королёв",
+      "first_name": "Сергей",
+      "patronymic": "Павлович",
+      "birth_year": 1907,
+      "death_year": 1966,
+      "country_id": 1,
+      "biography": "Главный конструктор ракетно-космической техники, руководитель ОКБ-1."
+    },
+    {
+      "id": 2,
+      "last_name": "Глушко",
+      "first_name": "Валентин",
+      "patronymic": "Петрович",
+      "birth_year": 1908,
+      "death_year": 1989,
+      "country_id": 1,
+      "biography": "Конструктор жидкостных ракетных двигателей, руководитель ОКБ-456."
+    },
+    {
+      "id": 3,
+      "last_name": "Челомей",
+      "first_name": "Владимир",
+      "patronymic": "Николаевич",
+      "birth_year": 1914,
+      "death_year": 1984,
+      "country_id": 1,
+      "biography": "Главный конструктор ОКБ-52, создатель ракеты-носителя «Протон»."
+    },
+    {
+      "id": 4,
+      "last_name": "Янгель",
+      "first_name": "Михаил",
+      "patronymic": "Кузмич",
+      "birth_year": 1911,
+      "death_year": 1971,
+      "country_id": 1,
+      "biography": "Главный конструктор ОКБ-586, создатель ракет семейства «Космос»."
+    },
+    {
+      "id": 5,
+      "last_name": "Кузнецов",
+      "first_name": "Николай",
+      "patronymic": "Дмитриевич",
+      "birth_year": 1911,
+      "death_year": 1995,
+      "country_id": 1,
+      "biography": "Главный конструктор двигателей НК-33."
+    },
+    {
+      "id": 6,
+      "last_name": "Пилюгин",
+      "first_name": "Николай",
+      "patronymic": "Алексеевич",
+      "birth_year": 1908,
+      "death_year": 1982,
+      "country_id": 1,
+      "biography": "Главный конструктор систем управления."
+    },
+    {
+      "id": 7,
+      "last_name": "Мишин",
+      "first_name": "Василий",
+      "patronymic": "Павлович",
+      "birth_year": 1917,
+      "death_year": 2001,
+      "country_id": 1,
+      "biography": "Главный конструктор ОКБ-1 после С.П. Королёва."
+    },
+    {
+      "id": 8,
+      "last_name": "Решетнёв",
+      "first_name": "Михаил",
+      "patronymic": "Фёдорович",
+      "birth_year": 1924,
+      "death_year": 1996,
+      "country_id": 1,
+      "biography": "Главный конструктор спутников связи и навигации."
+    }
+  ],
+  "equipment_classes": [
+    {
+      "id": 1,
+      "code": "RN",
+      "name": "Ракеты-носители",
+      "sort_order": 10,
+      "parent_id": null
+    },
+    {
+      "id": 2,
+      "code": "KA",
+      "name": "Космические аппараты",
+      "sort_order": 20,
+      "parent_id": null
+    },
+    {
+      "id": 3,
+      "code": "RB",
+      "name": "Разгонные блоки",
+      "sort_order": 30,
+      "parent_id": null
+    },
+    {
+      "id": 4,
+      "code": "ZHRD",
+      "name": "Жидкостные ракетные двигатели",
+      "sort_order": 40,
+      "parent_id": null
+    },
+    {
+      "id": 5,
+      "code": "PK",
+      "name": "Пилотируемые корабли",
+      "sort_order": 21,
+      "parent_id": 2
+    },
+    {
+      "id": 6,
+      "code": "OS",
+      "name": "Орбитальные станции",
+      "sort_order": 22,
+      "parent_id": 2
+    }
+  ],
+  "families": [
+    {
+      "id": 1,
+      "name": "Р-7",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Семейство ракет-носителей на базе МБР Р-7."
+    },
+    {
+      "id": 2,
+      "name": "Спутник",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители для запуска первых искусственных спутников Земли."
+    },
+    {
+      "id": 3,
+      "name": "Восток",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители программы пилотируемых полётов «Восток»."
+    },
+    {
+      "id": 4,
+      "name": "Восход",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители программы «Восход»."
+    },
+    {
+      "id": 5,
+      "name": "Союз",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Многоцелевые носители семейства «Союз»."
+    },
+    {
+      "id": 6,
+      "name": "Союз-2",
+      "class_id": 1,
+      "country_id": 2,
+      "description": "Модернизированное семейство «Союз-2»."
+    },
+    {
+      "id": 7,
+      "name": "Союз-5",
+      "class_id": 1,
+      "country_id": 2,
+      "description": "Перспективный носитель среднего класса."
+    },
+    {
+      "id": 8,
+      "name": "Протон",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Тяжёлые носители семейства «Протон»."
+    },
+    {
+      "id": 9,
+      "name": "Зенит",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители среднего класса «Зенит»."
+    },
+    {
+      "id": 10,
+      "name": "Ангара",
+      "class_id": 1,
+      "country_id": 2,
+      "description": "Модульные носители семейства «Ангара»."
+    },
+    {
+      "id": 11,
+      "name": "Энергия",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Сверхтяжёлый носитель «Энергия»."
+    },
+    {
+      "id": 12,
+      "name": "Н-1",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Сверхтяжёлый носитель лунной программы."
+    },
+    {
+      "id": 13,
+      "name": "Космос",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители семейства «Космос»."
+    },
+    {
+      "id": 14,
+      "name": "Циклон",
+      "class_id": 1,
+      "country_id": 1,
+      "description": "Носители семейства «Циклон»."
+    },
+    {
+      "id": 15,
+      "name": "Луна",
+      "class_id": 2,
+      "country_id": 1,
+      "description": "Аппараты лунной программы."
+    },
+    {
+      "id": 16,
+      "name": "Венера",
+      "class_id": 2,
+      "country_id": 1,
+      "description": "Аппараты исследования Венеры."
+    },
+    {
+      "id": 17,
+      "name": "Марс",
+      "class_id": 2,
+      "country_id": 1,
+      "description": "Аппараты исследования Марса."
+    },
+    {
+      "id": 18,
+      "name": "Салют",
+      "class_id": 6,
+      "country_id": 1,
+      "description": "Орбитальные станции «Салют»."
+    },
+    {
+      "id": 19,
+      "name": "Мир",
+      "class_id": 6,
+      "country_id": 1,
+      "description": "Орбитальная станция «Мир»."
+    },
+    {
+      "id": 20,
+      "name": "МКС",
+      "class_id": 6,
+      "country_id": 2,
+      "description": "Международная космическая станция."
+    },
+    {
+      "id": 21,
+      "name": "Восток-КА",
+      "class_id": 2,
+      "country_id": 1,
+      "description": "Космические корабли «Восток»."
+    },
+    {
+      "id": 22,
+      "name": "Союз-КА",
+      "class_id": 5,
+      "country_id": 1,
+      "description": "Пилотируемые корабли «Союз»."
+    },
+    {
+      "id": 23,
+      "name": "Прогресс",
+      "class_id": 2,
+      "country_id": 2,
+      "description": "Грузовые корабли «Прогресс»."
+    },
+    {
+      "id": 24,
+      "name": "ГЛОНАСС",
+      "class_id": 2,
+      "country_id": 2,
+      "description": "Навигационные аппараты «ГЛОНАСС»."
+    },
+    {
+      "id": 25,
+      "name": "Канопус",
+      "class_id": 2,
+      "country_id": 2,
+      "description": "Аппараты дистанционного зондирования «Канопус»."
+    },
+    {
+      "id": 26,
+      "name": "Ресурс",
+      "class_id": 2,
+      "country_id": 2,
+      "description": "Аппараты «Ресурс»."
+    },
+    {
+      "id": 27,
+      "name": "Спектр",
+      "class_id": 2,
+      "country_id": 2,
+      "description": "Астрофизические аппараты «Спектр»."
+    },
+    {
+      "id": 28,
+      "name": "Блок Д",
+      "class_id": 3,
+      "country_id": 1,
+      "description": "Разгонный блок «Д» и его модификации."
+    },
+    {
+      "id": 29,
+      "name": "Бриз",
+      "class_id": 3,
+      "country_id": 2,
+      "description": "Разгонные блоки «Бриз»."
+    },
+    {
+      "id": 30,
+      "name": "Фрегат",
+      "class_id": 3,
+      "country_id": 2,
+      "description": "Разгонные блоки «Фрегат»."
+    },
+    {
+      "id": 31,
+      "name": "Волга",
+      "class_id": 3,
+      "country_id": 2,
+      "description": "Разгонный блок «Волга»."
+    }
+  ],
+  "propellants": [
+    {
+      "id": 1,
+      "name": "керосин",
+      "kind": "горючее",
+      "formula": "C12H26"
+    },
+    {
+      "id": 2,
+      "name": "жидкий кислород",
+      "kind": "окислитель",
+      "formula": "O2"
+    },
+    {
+      "id": 3,
+      "name": "НДМГ",
+      "kind": "горючее",
+      "formula": "C2H8N2"
+    },
+    {
+      "id": 4,
+      "name": "азотный тетраоксид",
+      "kind": "окислитель",
+      "formula": "N2O4"
+    },
+    {
+      "id": 5,
+      "name": "жидкий водород",
+      "kind": "горючее",
+      "formula": "H2"
+    }
+  ],
+  "launch_sites": [
+    {
+      "id": 1,
+      "name": "Байконур",
+      "country_id": 4,
+      "location": "Кызылординская область",
+      "first_launch_year": 1957
+    },
+    {
+      "id": 2,
+      "name": "Плесецк",
+      "country_id": 2,
+      "location": "Архангельская область",
+      "first_launch_year": 1966
+    },
+    {
+      "id": 3,
+      "name": "Капустин Яр",
+      "country_id": 2,
+      "location": "Астраханская область",
+      "first_launch_year": 1947
+    },
+    {
+      "id": 4,
+      "name": "Восточный",
+      "country_id": 2,
+      "location": "Амурская область",
+      "first_launch_year": 2016
+    },
+    {
+      "id": 5,
+      "name": "Свободный",
+      "country_id": 2,
+      "location": "Амурская область",
+      "first_launch_year": 1997
+    }
+  ],
+  "event_types": [
+    {
+      "id": 1,
+      "code": "first_launch",
+      "name": "Первый пуск"
+    },
+    {
+      "id": 2,
+      "code": "design_start",
+      "name": "Начало разработки"
+    },
+    {
+      "id": 3,
+      "code": "orbit",
+      "name": "Вывод на орбиту"
+    },
+    {
+      "id": 4,
+      "code": "failure",
+      "name": "Авария"
+    },
+    {
+      "id": 5,
+      "code": "retire",
+      "name": "Прекращение эксплуатации"
+    },
+    {
+      "id": 6,
+      "code": "anniversary",
+      "name": "Юбилейное событие"
+    }
+  ],
+  "source_types": [
+    {
+      "id": 1,
+      "code": "book",
+      "name": "Печатное издание"
+    },
+    {
+      "id": 2,
+      "code": "article",
+      "name": "Статья"
+    },
+    {
+      "id": 3,
+      "code": "web",
+      "name": "Веб-ресурс"
+    },
+    {
+      "id": 4,
+      "code": "museum",
+      "name": "Музейный каталог"
+    },
+    {
+      "id": 5,
+      "code": "archive",
+      "name": "Архивный документ"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "source_type_id": 1,
+      "title": "Космонавтика: Энциклопедия",
+      "authors": "Глушко В.П. (гл. ред.)",
+      "publisher": "Советская энциклопедия",
+      "year": 1985,
+      "url": null,
+      "isbn": "5-85270-008-1",
+      "accessed_on": "2025-03-10",
+      "note": null
+    },
+    {
+      "id": 2,
+      "source_type_id": 1,
+      "title": "Ракетно-космическая корпорация «Энергия» им. С.П. Королёва",
+      "authors": "Семёнов Ю.П. (ред.)",
+      "publisher": "РКК «Энергия»",
+      "year": 1996,
+      "url": null,
+      "isbn": null,
+      "accessed_on": "2025-03-10",
+      "note": null
+    },
+    {
+      "id": 3,
+      "source_type_id": 1,
+      "title": "Байконур: Космодром",
+      "authors": "Кузнецов В.И.",
+      "publisher": "Издательство «Космос»",
+      "year": 2007,
+      "url": null,
+      "isbn": null,
+      "accessed_on": "2025-02-20",
+      "note": null
+    },
+    {
+      "id": 4,
+      "source_type_id": 3,
+      "title": "Государственная корпорация «Роскосмос»: официальный сайт",
+      "authors": null,
+      "publisher": null,
+      "year": null,
+      "url": "https://www.roscosmos.ru",
+      "isbn": null,
+      "accessed_on": "2025-03-12",
+      "note": null
+    },
+    {
+      "id": 5,
+      "source_type_id": 3,
+      "title": "ГКНПЦ им. М.В. Хруничева: официальный сайт",
+      "authors": null,
+      "publisher": null,
+      "year": null,
+      "url": "https://www.khrunichev.ru",
+      "isbn": null,
+      "accessed_on": "2025-03-12",
+      "note": null
+    },
+    {
+      "id": 6,
+      "source_type_id": 3,
+      "title": "Encyclopedia Astronautica",
+      "authors": "Wade M.",
+      "publisher": null,
+      "year": null,
+      "url": "http://www.astronautix.com",
+      "isbn": null,
+      "accessed_on": "2025-03-05",
+      "note": null
+    },
+    {
+      "id": 7,
+      "source_type_id": 3,
+      "title": "Gunter's Space Page",
+      "authors": "Krebs G.D.",
+      "publisher": null,
+      "year": null,
+      "url": "https://space.skyrocket.de",
+      "isbn": null,
+      "accessed_on": "2025-03-05",
+      "note": null
+    },
+    {
+      "id": 8,
+      "source_type_id": 2,
+      "title": "Первый искусственный спутник Земли",
+      "authors": "Черток Б.Е.",
+      "publisher": "Земля и Вселенная",
+      "year": 1987,
+      "url": null,
+      "isbn": null,
+      "accessed_on": "2025-01-30",
+      "note": null
+    },
+    {
+      "id": 9,
+      "source_type_id": 4,
+      "title": "Государственный музей истории космонавтики им. К.Э. Циолковского: каталог фондов",
+      "authors": null,
+      "publisher": "ГМИК им. К.Э. Циолковского",
+      "year": 2020,
+      "url": null,
+      "isbn": null,
+      "accessed_on": "2025-03-01",
+      "note": null
+    },
+    {
+      "id": 10,
+      "source_type_id": 3,
+      "title": "РКЦ «Прогресс»: ракеты-носители «Союз-2»",
+      "authors": null,
+      "publisher": null,
+      "year": null,
+      "url": "https://www.samspace.ru",
+      "isbn": null,
+      "accessed_on": "2025-03-12",
+      "note": null
+    },
+    {
+      "id": 11,
+      "source_type_id": 5,
+      "title": "Архив РКК «Энергия»: опись 12, дело 45 (расчётно-пояснительная записка по изделию 11К25)",
+      "authors": null,
+      "publisher": "РКК «Энергия»",
+      "year": 1985,
+      "url": null,
+      "isbn": null,
+      "accessed_on": "2025-02-15",
+      "note": null
+    }
+  ],
+  "roles": [
+    {
+      "id": 1,
+      "code": "guest",
+      "name": "Гость",
+      "description": "Просмотр каталога, карточек, сравнения и хронологии."
+    },
+    {
+      "id": 2,
+      "code": "user",
+      "name": "Пользователь",
+      "description": "Гость, личные подборки и избранное."
+    },
+    {
+      "id": 3,
+      "code": "editor",
+      "name": "Редактор",
+      "description": "Ведение карточек, справочников, событий и источников, публикация."
+    },
+    {
+      "id": 4,
+      "code": "admin",
+      "name": "Администратор",
+      "description": "Полный доступ, пользователи, отчёты, импорт и экспорт."
+    }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "login": "admin",
+      "email": "admin@ass-rkt.ru",
+      "display_name": "Администратор системы",
+      "role_id": 4,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    },
+    {
+      "id": 2,
+      "login": "editor",
+      "email": "editor@ass-rkt.ru",
+      "display_name": "Соколов А. В.",
+      "role_id": 3,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    },
+    {
+      "id": 3,
+      "login": "editor_kuznecov",
+      "email": "kuznecov@ass-rkt.ru",
+      "display_name": "Кузнецов И. П.",
+      "role_id": 3,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    },
+    {
+      "id": 4,
+      "login": "user_smirnov",
+      "email": "smirnov@example.com",
+      "display_name": "Смирнов П. А.",
+      "role_id": 2,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    },
+    {
+      "id": 5,
+      "login": "user_kuznecova",
+      "email": "kuznecova@example.com",
+      "display_name": "Кузнецова М. И.",
+      "role_id": 2,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    },
+    {
+      "id": 6,
+      "login": "user_orlov",
+      "email": "orlov@example.com",
+      "display_name": "Орлов Д. С.",
+      "role_id": 2,
+      "is_active": true,
+      "created_at": "2025-03-01"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Р-7",
+      "class_id": 1,
+      "family_id": 1,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1953,
+      "first_launch_year": 1957,
+      "service_start_year": 1957,
+      "service_end_year": 1961,
+      "description": "Двухступенчатая ракета-носитель, созданная на базе межконтинентальной баллистической ракеты Р-7. Первый пуск — 1957 год; в том же году вывела на орбиту первый искусственный спутник Земли ПС-1.",
+      "is_published": true
+    },
+    {
+      "id": 2,
+      "name": "«Спутник»",
+      "class_id": 1,
+      "family_id": 2,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1956,
+      "first_launch_year": 1957,
+      "service_start_year": 1957,
+      "service_end_year": 1958,
+      "description": "Модификация Р-7 для запуска первых искусственных спутников Земли. Индекс 8К71ПС.",
+      "is_published": false
+    },
+    {
+      "id": 3,
+      "name": "«Восток»",
+      "class_id": 1,
+      "family_id": 3,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1958,
+      "first_launch_year": 1961,
+      "service_start_year": 1961,
+      "service_end_year": 1965,
+      "description": "Трёхступенчатая ракета-носитель, обеспечившая первый полёт человека в космос. Индекс 8К72К.",
+      "is_published": true
+    },
+    {
+      "id": 4,
+      "name": "«Восход»",
+      "class_id": 1,
+      "family_id": 4,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1962,
+      "first_launch_year": 1963,
+      "service_start_year": 1963,
+      "service_end_year": 1965,
+      "description": "Модификация носителя «Восток» для многоместных кораблей. Индекс 11А57.",
+      "is_published": false
+    },
+    {
+      "id": 5,
+      "name": "«Союз»",
+      "class_id": 1,
+      "family_id": 5,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 4,
+      "design_start_year": 1963,
+      "first_launch_year": 1966,
+      "service_start_year": 1966,
+      "service_end_year": 1976,
+      "description": "Носитель семейства «Союз» с третьей ступенью. Индекс 11А511.",
+      "is_published": false
+    },
+    {
+      "id": 6,
+      "name": "«Союз-У»",
+      "class_id": 1,
+      "family_id": 5,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 4,
+      "manufacturer_org_id": 4,
+      "design_start_year": 1970,
+      "first_launch_year": 1973,
+      "service_start_year": 1973,
+      "service_end_year": 2017,
+      "description": "Модернизированный носитель «Союз-У», использовавшийся для грузовых кораблей и спутников. Индекс 11А511У.",
+      "is_published": false
+    },
+    {
+      "id": 7,
+      "name": "«Союз-2.1а»",
+      "class_id": 1,
+      "family_id": 6,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 4,
+      "manufacturer_org_id": 4,
+      "design_start_year": 1999,
+      "first_launch_year": 2004,
+      "service_start_year": 2004,
+      "service_end_year": null,
+      "description": "Носитель «Союз-2» с двигателями РД-107А/РД-108А и цифровой системой управления. Индекс 14А14.",
+      "is_published": false
+    },
+    {
+      "id": 8,
+      "name": "«Союз-2.1б»",
+      "class_id": 1,
+      "family_id": 6,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 4,
+      "manufacturer_org_id": 4,
+      "design_start_year": 1999,
+      "first_launch_year": 2006,
+      "service_start_year": 2006,
+      "service_end_year": null,
+      "description": "Носитель «Союз-2» с двигателем РД-108А и повышенной энергетикой. Индекс 14А14.",
+      "is_published": true
+    },
+    {
+      "id": 9,
+      "name": "«Союз-5»",
+      "class_id": 1,
+      "family_id": 7,
+      "country_id": 2,
+      "status": "в разработке",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 4,
+      "design_start_year": 2015,
+      "first_launch_year": null,
+      "service_start_year": null,
+      "service_end_year": null,
+      "description": "Перспективный носитель среднего класса, создаваемый в рамках проекта «Иртыш».",
+      "is_published": false
+    },
+    {
+      "id": 10,
+      "name": "«Протон-К»",
+      "class_id": 1,
+      "family_id": 8,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 8,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1961,
+      "first_launch_year": 1967,
+      "service_start_year": 1967,
+      "service_end_year": 2012,
+      "description": "Тяжёлый носитель семейства «Протон». Индекс 8К82К.",
+      "is_published": true
+    },
+    {
+      "id": 11,
+      "name": "«Протон-М»",
+      "class_id": 1,
+      "family_id": 8,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 3,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1993,
+      "first_launch_year": 2001,
+      "service_start_year": 2001,
+      "service_end_year": null,
+      "description": "Модернизированный «Протон» с разгонным блоком «Бриз-М» и новой системой управления. Индекс 8К82КМ.",
+      "is_published": true
+    },
+    {
+      "id": 12,
+      "name": "«Зенит-2»",
+      "class_id": 1,
+      "family_id": 9,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 6,
+      "manufacturer_org_id": 7,
+      "design_start_year": 1976,
+      "first_launch_year": 1985,
+      "service_start_year": 1985,
+      "service_end_year": 1990,
+      "description": "Двухступенчатый носитель среднего класса. Индекс 11К77.",
+      "is_published": false
+    },
+    {
+      "id": 13,
+      "name": "«Ангара-1.2»",
+      "class_id": 1,
+      "family_id": 10,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 3,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1995,
+      "first_launch_year": 2014,
+      "service_start_year": 2014,
+      "service_end_year": null,
+      "description": "Носитель лёгкого класса на базе универсальных ракетных модулей. Индекс 14А125.",
+      "is_published": false
+    },
+    {
+      "id": 14,
+      "name": "«Ангара-А5»",
+      "class_id": 1,
+      "family_id": 10,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 3,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1995,
+      "first_launch_year": 2014,
+      "service_start_year": 2014,
+      "service_end_year": null,
+      "description": "Носитель тяжёлого класса на базе пяти универсальных ракетных модулей. Индекс 14А127.",
+      "is_published": true
+    },
+    {
+      "id": 15,
+      "name": "«Энергия»",
+      "class_id": 1,
+      "family_id": 11,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 1,
+      "design_start_year": 1976,
+      "first_launch_year": 1987,
+      "service_start_year": 1987,
+      "service_end_year": 1988,
+      "description": "Сверхтяжёлый носитель, обеспечивший полёт многоразового корабля «Буран». Индекс 11К25.",
+      "is_published": true
+    },
+    {
+      "id": 16,
+      "name": "Н-1",
+      "class_id": 1,
+      "family_id": 12,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1959,
+      "first_launch_year": 1969,
+      "service_start_year": 1969,
+      "service_end_year": 1972,
+      "description": "Сверхтяжёлый носитель лунной программы; все четыре пуска завершились аварией. Индекс 11А52.",
+      "is_published": true
+    },
+    {
+      "id": 17,
+      "name": "«Космос-3М»",
+      "class_id": 1,
+      "family_id": 13,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 6,
+      "manufacturer_org_id": 14,
+      "design_start_year": 1961,
+      "first_launch_year": 1967,
+      "service_start_year": 1967,
+      "service_end_year": 2010,
+      "description": "Носитель лёгкого класса на высококипящих компонентах топлива. Индекс 11К65М.",
+      "is_published": false
+    },
+    {
+      "id": 18,
+      "name": "«Циклон-2»",
+      "class_id": 1,
+      "family_id": 14,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 6,
+      "manufacturer_org_id": 7,
+      "design_start_year": 1962,
+      "first_launch_year": 1969,
+      "service_start_year": 1969,
+      "service_end_year": 2006,
+      "description": "Двухступенчатый носитель на базе МБР Р-36. Индекс 11К69.",
+      "is_published": false
+    },
+    {
+      "id": 19,
+      "name": "«Спутник-1»",
+      "class_id": 2,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1956,
+      "first_launch_year": 1957,
+      "service_start_year": 1957,
+      "service_end_year": 1958,
+      "description": "Первый искусственный спутник Земли ПС-1.",
+      "is_published": true
+    },
+    {
+      "id": 20,
+      "name": "«Восток-1»",
+      "class_id": 2,
+      "family_id": 21,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1958,
+      "first_launch_year": 1961,
+      "service_start_year": 1961,
+      "service_end_year": 1961,
+      "description": "Космический корабль, на котором Ю.А. Гагарин совершил первый полёт человека в космос.",
+      "is_published": true
+    },
+    {
+      "id": 21,
+      "name": "«Луна-1»",
+      "class_id": 2,
+      "family_id": 15,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1958,
+      "first_launch_year": 1959,
+      "service_start_year": 1959,
+      "service_end_year": 1959,
+      "description": "Первый аппарат, достигший окрестностей Луны.",
+      "is_published": false
+    },
+    {
+      "id": 22,
+      "name": "«Луна-9»",
+      "class_id": 2,
+      "family_id": 15,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1963,
+      "first_launch_year": 1966,
+      "service_start_year": 1966,
+      "service_end_year": 1966,
+      "description": "Аппарат, совершивший первую мягкую посадку на Луну.",
+      "is_published": false
+    },
+    {
+      "id": 23,
+      "name": "«Венера-7»",
+      "class_id": 2,
+      "family_id": 16,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1965,
+      "first_launch_year": 1970,
+      "service_start_year": 1970,
+      "service_end_year": 1970,
+      "description": "Спускаемый аппарат, впервые передавший данные с поверхности Венеры.",
+      "is_published": false
+    },
+    {
+      "id": 24,
+      "name": "«Марс-3»",
+      "class_id": 2,
+      "family_id": 17,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1967,
+      "first_launch_year": 1971,
+      "service_start_year": 1971,
+      "service_end_year": 1971,
+      "description": "Станция с первым спускаемым аппаратом, достигшим Марса.",
+      "is_published": false
+    },
+    {
+      "id": 25,
+      "name": "«Салют-1»",
+      "class_id": 6,
+      "family_id": 18,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1969,
+      "first_launch_year": 1971,
+      "service_start_year": 1971,
+      "service_end_year": 1971,
+      "description": "Первая долговременная орбитальная станция.",
+      "is_published": false
+    },
+    {
+      "id": 26,
+      "name": "«Мир»",
+      "class_id": 6,
+      "family_id": 19,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1976,
+      "first_launch_year": 1986,
+      "service_start_year": 1986,
+      "service_end_year": 2001,
+      "description": "Многомодульная орбитальная станция, эксплуатировавшаяся 15 лет.",
+      "is_published": true
+    },
+    {
+      "id": 27,
+      "name": "«Союз МС»",
+      "class_id": 5,
+      "family_id": 22,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 1,
+      "design_start_year": 2013,
+      "first_launch_year": 2016,
+      "service_start_year": 2016,
+      "service_end_year": null,
+      "description": "Пилотируемый корабль нового поколения серии «Союз МС».",
+      "is_published": false
+    },
+    {
+      "id": 28,
+      "name": "«Прогресс МС»",
+      "class_id": 2,
+      "family_id": 23,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 1,
+      "design_start_year": 2013,
+      "first_launch_year": 2015,
+      "service_start_year": 2015,
+      "service_end_year": null,
+      "description": "Грузовой корабль снабжения орбитальных станций.",
+      "is_published": false
+    },
+    {
+      "id": 29,
+      "name": "«ГЛОНАСС-М»",
+      "class_id": 2,
+      "family_id": 24,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 11,
+      "manufacturer_org_id": 11,
+      "design_start_year": 1998,
+      "first_launch_year": 2003,
+      "service_start_year": 2003,
+      "service_end_year": null,
+      "description": "Навигационный спутник ГЛОНАСС второго поколения.",
+      "is_published": true
+    },
+    {
+      "id": 30,
+      "name": "«Канопус-В»",
+      "class_id": 2,
+      "family_id": 25,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 11,
+      "manufacturer_org_id": 11,
+      "design_start_year": 2008,
+      "first_launch_year": 2012,
+      "service_start_year": 2012,
+      "service_end_year": null,
+      "description": "Аппарат дистанционного зондирования Земли.",
+      "is_published": false
+    },
+    {
+      "id": 31,
+      "name": "«Ресурс-П»",
+      "class_id": 2,
+      "family_id": 26,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 4,
+      "manufacturer_org_id": 4,
+      "design_start_year": 2008,
+      "first_launch_year": 2013,
+      "service_start_year": 2013,
+      "service_end_year": null,
+      "description": "Аппарат дистанционного зондирования Земли высокого разрешения.",
+      "is_published": false
+    },
+    {
+      "id": 32,
+      "name": "«Спектр-Р»",
+      "class_id": 2,
+      "family_id": 27,
+      "country_id": 2,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 10,
+      "manufacturer_org_id": 10,
+      "design_start_year": 2005,
+      "first_launch_year": 2011,
+      "service_start_year": 2011,
+      "service_end_year": 2019,
+      "description": "Астрофизическая обсерватория проекта «Радиоастрон».",
+      "is_published": false
+    },
+    {
+      "id": 33,
+      "name": "«МКС»",
+      "class_id": 6,
+      "family_id": 20,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1993,
+      "first_launch_year": 1998,
+      "service_start_year": 1998,
+      "service_end_year": null,
+      "description": "Международная космическая станция; в каталоге представлен российский сегмент.",
+      "is_published": false
+    },
+    {
+      "id": 34,
+      "name": "«Блок Д»",
+      "class_id": 3,
+      "family_id": 28,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 2,
+      "design_start_year": 1962,
+      "first_launch_year": 1967,
+      "service_start_year": 1967,
+      "service_end_year": 1988,
+      "description": "Разгонный блок для лунной программы и тяжёлых аппаратов. Индекс 11С824.",
+      "is_published": false
+    },
+    {
+      "id": 35,
+      "name": "«Бриз-М»",
+      "class_id": 3,
+      "family_id": 29,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 3,
+      "manufacturer_org_id": 3,
+      "design_start_year": 1993,
+      "first_launch_year": 1999,
+      "service_start_year": 1999,
+      "service_end_year": null,
+      "description": "Разгонный блок многократного включения для «Протона-М». Индекс 12КРБ.",
+      "is_published": true
+    },
+    {
+      "id": 36,
+      "name": "«Фрегат»",
+      "class_id": 3,
+      "family_id": 30,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 10,
+      "manufacturer_org_id": 10,
+      "design_start_year": 1995,
+      "first_launch_year": 2000,
+      "service_start_year": 2000,
+      "service_end_year": null,
+      "description": "Универсальный разгонный блок для носителей среднего класса. Индекс 14С44.",
+      "is_published": true
+    },
+    {
+      "id": 37,
+      "name": "«Волга»",
+      "class_id": 3,
+      "family_id": 31,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 4,
+      "manufacturer_org_id": 4,
+      "design_start_year": 2005,
+      "first_launch_year": 2008,
+      "service_start_year": 2008,
+      "service_end_year": null,
+      "description": "Разгонный блок для носителей «Союз-2». Индекс 14С46.",
+      "is_published": false
+    },
+    {
+      "id": 38,
+      "name": "«ДМ-SL»",
+      "class_id": 3,
+      "family_id": 28,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 1,
+      "manufacturer_org_id": 1,
+      "design_start_year": 1997,
+      "first_launch_year": 1999,
+      "service_start_year": 1999,
+      "service_end_year": null,
+      "description": "Коммерческая модификация блока «Д» для запусков на «Протоне». Индекс 11С861.",
+      "is_published": false
+    },
+    {
+      "id": 39,
+      "name": "РД-107",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1954,
+      "first_launch_year": 1957,
+      "service_start_year": 1957,
+      "service_end_year": 1965,
+      "description": "Четырёхкамерный двигатель первой ступени Р-7. Индекс 8Д74.",
+      "is_published": true
+    },
+    {
+      "id": 40,
+      "name": "РД-108",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1954,
+      "first_launch_year": 1957,
+      "service_start_year": 1957,
+      "service_end_year": 1965,
+      "description": "Четырёхкамерный двигатель второй ступени Р-7. Индекс 8Д75.",
+      "is_published": false
+    },
+    {
+      "id": 41,
+      "name": "РД-253",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1962,
+      "first_launch_year": 1969,
+      "service_start_year": 1969,
+      "service_end_year": 1995,
+      "description": "Двигатель первой ступени «Протона». Индекс 11Д43.",
+      "is_published": false
+    },
+    {
+      "id": 42,
+      "name": "РД-275",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1993,
+      "first_launch_year": 2001,
+      "service_start_year": 2001,
+      "service_end_year": null,
+      "description": "Форсированный двигатель первой ступени «Протон-М». Индекс 14Д14.",
+      "is_published": false
+    },
+    {
+      "id": 43,
+      "name": "РД-170",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1976,
+      "first_launch_year": 1987,
+      "service_start_year": 1987,
+      "service_end_year": 1988,
+      "description": "Самый мощный однокамерный двигатель, применявшийся на «Энергии». Индекс 11Д520.",
+      "is_published": true
+    },
+    {
+      "id": 44,
+      "name": "РД-180",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1994,
+      "first_launch_year": 1999,
+      "service_start_year": 1999,
+      "service_end_year": null,
+      "description": "Двигатель для ракеты-носителя Atlas V. Индекс 11Д521.",
+      "is_published": false
+    },
+    {
+      "id": 45,
+      "name": "РД-191",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 5,
+      "manufacturer_org_id": 5,
+      "design_start_year": 1998,
+      "first_launch_year": 2014,
+      "service_start_year": 2014,
+      "service_end_year": null,
+      "description": "Двигатель универсального ракетного модуля «Ангары». Индекс 14Д22.",
+      "is_published": false
+    },
+    {
+      "id": 46,
+      "name": "НК-33",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 9,
+      "manufacturer_org_id": 9,
+      "design_start_year": 1962,
+      "first_launch_year": 1969,
+      "service_start_year": 1969,
+      "service_end_year": 1972,
+      "description": "Двигатель первой ступени Н-1. Индекс 11Д111.",
+      "is_published": false
+    },
+    {
+      "id": 47,
+      "name": "РД-0110",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 1,
+      "status": "снята с эксплуатации",
+      "developer_org_id": 15,
+      "manufacturer_org_id": 15,
+      "design_start_year": 1963,
+      "first_launch_year": 1967,
+      "service_start_year": 1967,
+      "service_end_year": 2000,
+      "description": "Двигатель третьей ступени носителей «Восток», «Союз». Индекс 11Д55.",
+      "is_published": false
+    },
+    {
+      "id": 48,
+      "name": "11Д58М",
+      "class_id": 4,
+      "family_id": null,
+      "country_id": 2,
+      "status": "эксплуатируется",
+      "developer_org_id": 15,
+      "manufacturer_org_id": 15,
+      "design_start_year": 1997,
+      "first_launch_year": 2000,
+      "service_start_year": 2000,
+      "service_end_year": null,
+      "description": "Маршевый двигатель разгонных блоков «ДМ» и «Фрегат».",
+      "is_published": false
+    }
+  ],
+  "launchers": [
+    {
+      "product_id": 1,
+      "launch_mass_t": 267,
+      "length_m": 31,
+      "diameter_m": 10.3,
+      "stages_count": 2,
+      "payload_leo_t": 1.3,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 2,
+      "launch_mass_t": 267,
+      "length_m": 29.2,
+      "diameter_m": 10.3,
+      "stages_count": 2,
+      "payload_leo_t": 0.5,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 3,
+      "launch_mass_t": 287,
+      "length_m": 38.2,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 4.7,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 4,
+      "launch_mass_t": 298,
+      "length_m": 44.6,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 5.9,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 5,
+      "launch_mass_t": 308,
+      "length_m": 50.7,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 6.6,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 6,
+      "launch_mass_t": 313,
+      "length_m": 51.1,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 6.9,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 7,
+      "launch_mass_t": 313,
+      "length_m": 46.3,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 7,
+      "payload_geo_t": 2.8,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 8,
+      "launch_mass_t": 313,
+      "length_m": 46.3,
+      "diameter_m": 10.3,
+      "stages_count": 3,
+      "payload_leo_t": 8.2,
+      "payload_geo_t": 3.2,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 9,
+      "launch_mass_t": 530,
+      "length_m": 55,
+      "diameter_m": 4.1,
+      "stages_count": 3,
+      "payload_leo_t": 17.5,
+      "payload_geo_t": 5.4,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 10,
+      "launch_mass_t": 705,
+      "length_m": 50,
+      "diameter_m": 4.1,
+      "stages_count": 3,
+      "payload_leo_t": 19.8,
+      "payload_geo_t": 4.5,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 11,
+      "launch_mass_t": 705,
+      "length_m": 58.2,
+      "diameter_m": 4.1,
+      "stages_count": 3,
+      "payload_leo_t": 23,
+      "payload_geo_t": 6.3,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 12,
+      "launch_mass_t": 459,
+      "length_m": 57,
+      "diameter_m": 3.9,
+      "stages_count": 2,
+      "payload_leo_t": 13.7,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 13,
+      "launch_mass_t": 171,
+      "length_m": 41.5,
+      "diameter_m": 2.9,
+      "stages_count": 2,
+      "payload_leo_t": 3.8,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 14,
+      "launch_mass_t": 773,
+      "length_m": 55.4,
+      "diameter_m": 8.9,
+      "stages_count": 3,
+      "payload_leo_t": 24.5,
+      "payload_geo_t": 7,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 15,
+      "launch_mass_t": 2400,
+      "length_m": 59,
+      "diameter_m": 16,
+      "stages_count": 2,
+      "payload_leo_t": 100,
+      "payload_geo_t": 18,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 16,
+      "launch_mass_t": 2750,
+      "length_m": 105,
+      "diameter_m": 15.8,
+      "stages_count": 5,
+      "payload_leo_t": 95,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 17,
+      "launch_mass_t": 109,
+      "length_m": 32.4,
+      "diameter_m": 2.4,
+      "stages_count": 2,
+      "payload_leo_t": 1.5,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    },
+    {
+      "product_id": 18,
+      "launch_mass_t": 182,
+      "length_m": 39.7,
+      "diameter_m": 3,
+      "stages_count": 2,
+      "payload_leo_t": 2.8,
+      "payload_geo_t": null,
+      "payload_sso_t": null
+    }
+  ],
+  "launcher_propellants": [
+    {
+      "product_id": 1,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 1,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 3,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 3,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 7,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 7,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 8,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 8,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 9,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 9,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 10,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "product_id": 10,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 11,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "product_id": 11,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 12,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "product_id": 12,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 13,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 13,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 14,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 14,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 15,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 15,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 15,
+      "propellant_id": 5,
+      "role": "горючее"
+    },
+    {
+      "product_id": 16,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "product_id": 16,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 17,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "product_id": 17,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "product_id": 18,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "product_id": 18,
+      "propellant_id": 4,
+      "role": "окислитель"
+    }
+  ],
+  "spacecraft": [
+    {
+      "product_id": 19,
+      "purpose": "Первый искусственный спутник Земли",
+      "orbit_type": "НОО 215×939 км",
+      "mass_dry_kg": 83.6,
+      "mass_max_kg": 83.6,
+      "crew_capacity": 0,
+      "power_w": 1,
+      "lifetime_years": 0.1
+    },
+    {
+      "product_id": 20,
+      "purpose": "Пилотируемый корабль",
+      "orbit_type": "НОО",
+      "mass_dry_kg": 2460,
+      "mass_max_kg": 4725,
+      "crew_capacity": 1,
+      "power_w": 1000,
+      "lifetime_years": 0.1
+    },
+    {
+      "product_id": 21,
+      "purpose": "Облёт Луны",
+      "orbit_type": "Гелиоцентрическая",
+      "mass_dry_kg": 361,
+      "mass_max_kg": 361,
+      "crew_capacity": 0,
+      "power_w": 50,
+      "lifetime_years": 0.1
+    },
+    {
+      "product_id": 22,
+      "purpose": "Мягкая посадка на Луну",
+      "orbit_type": "Луна",
+      "mass_dry_kg": 1580,
+      "mass_max_kg": 1580,
+      "crew_capacity": 0,
+      "power_w": 100,
+      "lifetime_years": 0.1
+    },
+    {
+      "product_id": 23,
+      "purpose": "Спуск в атмосфере Венеры",
+      "orbit_type": "Венера",
+      "mass_dry_kg": 1180,
+      "mass_max_kg": 1180,
+      "crew_capacity": 0,
+      "power_w": 100,
+      "lifetime_years": 0.2
+    },
+    {
+      "product_id": 24,
+      "purpose": "Исследование Марса",
+      "orbit_type": "Марс",
+      "mass_dry_kg": 4650,
+      "mass_max_kg": 4650,
+      "crew_capacity": 0,
+      "power_w": 300,
+      "lifetime_years": 1
+    },
+    {
+      "product_id": 25,
+      "purpose": "Орбитальная станция",
+      "orbit_type": "НОО",
+      "mass_dry_kg": 18900,
+      "mass_max_kg": 18900,
+      "crew_capacity": 3,
+      "power_w": 4000,
+      "lifetime_years": 1
+    },
+    {
+      "product_id": 26,
+      "purpose": "Орбитальная станция",
+      "orbit_type": "НОО",
+      "mass_dry_kg": 20900,
+      "mass_max_kg": 129000,
+      "crew_capacity": 6,
+      "power_w": 10000,
+      "lifetime_years": 15
+    },
+    {
+      "product_id": 27,
+      "purpose": "Пилотируемый корабль",
+      "orbit_type": "НОО",
+      "mass_dry_kg": 7220,
+      "mass_max_kg": 7220,
+      "crew_capacity": 3,
+      "power_w": 1000,
+      "lifetime_years": 0.5
+    },
+    {
+      "product_id": 28,
+      "purpose": "Грузовой корабль",
+      "orbit_type": "НОО",
+      "mass_dry_kg": 7400,
+      "mass_max_kg": 7400,
+      "crew_capacity": 0,
+      "power_w": 1000,
+      "lifetime_years": 0.5
+    },
+    {
+      "product_id": 29,
+      "purpose": "Навигация",
+      "orbit_type": "СОО 19100 км",
+      "mass_dry_kg": 1415,
+      "mass_max_kg": 1415,
+      "crew_capacity": 0,
+      "power_w": 1000,
+      "lifetime_years": 7
+    },
+    {
+      "product_id": 30,
+      "purpose": "Дистанционное зондирование Земли",
+      "orbit_type": "СОО 510 км",
+      "mass_dry_kg": 400,
+      "mass_max_kg": 400,
+      "crew_capacity": 0,
+      "power_w": 300,
+      "lifetime_years": 5
+    },
+    {
+      "product_id": 31,
+      "purpose": "Дистанционное зондирование Земли",
+      "orbit_type": "СОО 475 км",
+      "mass_dry_kg": 6320,
+      "mass_max_kg": 6320,
+      "crew_capacity": 0,
+      "power_w": 2000,
+      "lifetime_years": 5
+    },
+    {
+      "product_id": 32,
+      "purpose": "Астрофизические исследования",
+      "orbit_type": "Высокоэллиптическая",
+      "mass_dry_kg": 3660,
+      "mass_max_kg": 3660,
+      "crew_capacity": 0,
+      "power_w": 1000,
+      "lifetime_years": 5
+    },
+    {
+      "product_id": 33,
+      "purpose": "Орбитальная станция",
+      "orbit_type": "НОО 400 км",
+      "mass_dry_kg": 420000,
+      "mass_max_kg": 420000,
+      "crew_capacity": 7,
+      "power_w": 100000,
+      "lifetime_years": 30
+    }
+  ],
+  "engines": [
+    {
+      "product_id": 39,
+      "thrust_vacuum_kn": 1000,
+      "thrust_sea_kn": 814,
+      "isp_vacuum_s": 313,
+      "isp_sea_s": 257,
+      "chamber_pressure_mpa": 6,
+      "engine_mass_kg": 1190
+    },
+    {
+      "product_id": 40,
+      "thrust_vacuum_kn": 950,
+      "thrust_sea_kn": 776,
+      "isp_vacuum_s": 315,
+      "isp_sea_s": 259,
+      "chamber_pressure_mpa": 6,
+      "engine_mass_kg": 1300
+    },
+    {
+      "product_id": 41,
+      "thrust_vacuum_kn": 1660,
+      "thrust_sea_kn": 1470,
+      "isp_vacuum_s": 316,
+      "isp_sea_s": 285,
+      "chamber_pressure_mpa": 15.7,
+      "engine_mass_kg": 1280
+    },
+    {
+      "product_id": 42,
+      "thrust_vacuum_kn": 1830,
+      "thrust_sea_kn": 1590,
+      "isp_vacuum_s": 316,
+      "isp_sea_s": 285,
+      "chamber_pressure_mpa": 15.7,
+      "engine_mass_kg": 1280
+    },
+    {
+      "product_id": 43,
+      "thrust_vacuum_kn": 7900,
+      "thrust_sea_kn": 7250,
+      "isp_vacuum_s": 337,
+      "isp_sea_s": 309,
+      "chamber_pressure_mpa": 24.5,
+      "engine_mass_kg": 9750
+    },
+    {
+      "product_id": 44,
+      "thrust_vacuum_kn": 4230,
+      "thrust_sea_kn": 3820,
+      "isp_vacuum_s": 338,
+      "isp_sea_s": 311,
+      "chamber_pressure_mpa": 26.7,
+      "engine_mass_kg": 5480
+    },
+    {
+      "product_id": 45,
+      "thrust_vacuum_kn": 2080,
+      "thrust_sea_kn": 1960,
+      "isp_vacuum_s": 337,
+      "isp_sea_s": 311,
+      "chamber_pressure_mpa": 26.2,
+      "engine_mass_kg": 2200
+    },
+    {
+      "product_id": 46,
+      "thrust_vacuum_kn": 1750,
+      "thrust_sea_kn": 1540,
+      "isp_vacuum_s": 331,
+      "isp_sea_s": 297,
+      "chamber_pressure_mpa": 15.2,
+      "engine_mass_kg": 1240
+    },
+    {
+      "product_id": 47,
+      "thrust_vacuum_kn": 300,
+      "thrust_sea_kn": 278,
+      "isp_vacuum_s": 326,
+      "isp_sea_s": 298,
+      "chamber_pressure_mpa": 7,
+      "engine_mass_kg": 680
+    },
+    {
+      "product_id": 48,
+      "thrust_vacuum_kn": 83.5,
+      "thrust_sea_kn": 0,
+      "isp_vacuum_s": 350,
+      "isp_sea_s": 0,
+      "chamber_pressure_mpa": 8,
+      "engine_mass_kg": 380
+    }
+  ],
+  "upper_stages": [
+    {
+      "product_id": 34,
+      "propellant_mass_kg": 17500,
+      "thrust_kn": 83.5,
+      "restarts": 3,
+      "engine_product_id": 48
+    },
+    {
+      "product_id": 35,
+      "propellant_mass_kg": 2250,
+      "thrust_kn": 19.6,
+      "restarts": 8,
+      "engine_product_id": 48
+    },
+    {
+      "product_id": 36,
+      "propellant_mass_kg": 5500,
+      "thrust_kn": 19.6,
+      "restarts": 5,
+      "engine_product_id": 48
+    },
+    {
+      "product_id": 37,
+      "propellant_mass_kg": 900,
+      "thrust_kn": 3,
+      "restarts": 4,
+      "engine_product_id": null
+    },
+    {
+      "product_id": 38,
+      "propellant_mass_kg": 18000,
+      "thrust_kn": 83.6,
+      "restarts": 3,
+      "engine_product_id": 48
+    }
+  ],
+  "engine_propellants": [
+    {
+      "engine_product_id": 39,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 39,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 40,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 40,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 41,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 41,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 42,
+      "propellant_id": 3,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 42,
+      "propellant_id": 4,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 43,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 43,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 44,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 44,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 45,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 45,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 46,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 46,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 47,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 47,
+      "propellant_id": 2,
+      "role": "окислитель"
+    },
+    {
+      "engine_product_id": 48,
+      "propellant_id": 1,
+      "role": "горючее"
+    },
+    {
+      "engine_product_id": 48,
+      "propellant_id": 2,
+      "role": "окислитель"
+    }
+  ],
+  "stages": [
+    {
+      "id": 1,
+      "product_id": 1,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки Б, В, Г, Д",
+      "dry_mass_kg": 3700,
+      "propellant_mass_kg": 35000
+    },
+    {
+      "id": 2,
+      "product_id": 1,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5200,
+      "propellant_mass_kg": 62000
+    },
+    {
+      "id": 3,
+      "product_id": 3,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки",
+      "dry_mass_kg": 3700,
+      "propellant_mass_kg": 35000
+    },
+    {
+      "id": 4,
+      "product_id": 3,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5200,
+      "propellant_mass_kg": 62000
+    },
+    {
+      "id": 5,
+      "product_id": 3,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок Е",
+      "dry_mass_kg": 1050,
+      "propellant_mass_kg": 6300
+    },
+    {
+      "id": 6,
+      "product_id": 8,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Блоки Б, В, Г, Д",
+      "dry_mass_kg": 3800,
+      "propellant_mass_kg": 39000
+    },
+    {
+      "id": 7,
+      "product_id": 8,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Блок А",
+      "dry_mass_kg": 5400,
+      "propellant_mass_kg": 90000
+    },
+    {
+      "id": 8,
+      "product_id": 8,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок И",
+      "dry_mass_kg": 2350,
+      "propellant_mass_kg": 22600
+    },
+    {
+      "id": 9,
+      "product_id": 10,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "Первая ступень",
+      "dry_mass_kg": 14000,
+      "propellant_mass_kg": 500000
+    },
+    {
+      "id": 10,
+      "product_id": 10,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Вторая ступень",
+      "dry_mass_kg": 8000,
+      "propellant_mass_kg": 140000
+    },
+    {
+      "id": 11,
+      "product_id": 10,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Третья ступень",
+      "dry_mass_kg": 4000,
+      "propellant_mass_kg": 52000
+    },
+    {
+      "id": 12,
+      "product_id": 11,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "Первая ступень",
+      "dry_mass_kg": 14000,
+      "propellant_mass_kg": 500000
+    },
+    {
+      "id": 13,
+      "product_id": 11,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Вторая ступень",
+      "dry_mass_kg": 8000,
+      "propellant_mass_kg": 140000
+    },
+    {
+      "id": 14,
+      "product_id": 11,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Третья ступень",
+      "dry_mass_kg": 4000,
+      "propellant_mass_kg": 52000
+    },
+    {
+      "id": 15,
+      "product_id": 14,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Универсальные ракетные модули",
+      "dry_mass_kg": 26000,
+      "propellant_mass_kg": 300000
+    },
+    {
+      "id": 16,
+      "product_id": 14,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Универсальный ракетный модуль",
+      "dry_mass_kg": 26000,
+      "propellant_mass_kg": 300000
+    },
+    {
+      "id": 17,
+      "product_id": 14,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Третья ступень",
+      "dry_mass_kg": 3500,
+      "propellant_mass_kg": 25000
+    },
+    {
+      "id": 18,
+      "product_id": 15,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Блоки 1-4 (РД-170)",
+      "dry_mass_kg": 30000,
+      "propellant_mass_kg": 700000
+    },
+    {
+      "id": 19,
+      "product_id": 15,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Блок Ц (РД-0120)",
+      "dry_mass_kg": 30000,
+      "propellant_mass_kg": 700000
+    },
+    {
+      "id": 20,
+      "product_id": 12,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "Первая ступень",
+      "dry_mass_kg": 8000,
+      "propellant_mass_kg": 260000
+    },
+    {
+      "id": 21,
+      "product_id": 12,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Вторая ступень",
+      "dry_mass_kg": 4000,
+      "propellant_mass_kg": 60000
+    },
+    {
+      "id": 22,
+      "product_id": 16,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Блоки А и Б (30 двигателей НК-33)",
+      "dry_mass_kg": 90000,
+      "propellant_mass_kg": 1600000
+    },
+    {
+      "id": 23,
+      "product_id": 16,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Блок В",
+      "dry_mass_kg": 60000,
+      "propellant_mass_kg": 500000
+    },
+    {
+      "id": 24,
+      "product_id": 16,
+      "stage_no": 3,
+      "stage_type": "центральный блок",
+      "name": "Блок Г",
+      "dry_mass_kg": 30000,
+      "propellant_mass_kg": 200000
+    },
+    {
+      "id": 25,
+      "product_id": 16,
+      "stage_no": 4,
+      "stage_type": "центральный блок",
+      "name": "Блок Д",
+      "dry_mass_kg": 20000,
+      "propellant_mass_kg": 120000
+    },
+    {
+      "id": 26,
+      "product_id": 16,
+      "stage_no": 5,
+      "stage_type": "верхняя ступень",
+      "name": "Блок Е",
+      "dry_mass_kg": 12000,
+      "propellant_mass_kg": 60000
+    },
+    {
+      "id": 27,
+      "product_id": 2,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки Б, В, Г, Д",
+      "dry_mass_kg": 3700,
+      "propellant_mass_kg": 35000
+    },
+    {
+      "id": 28,
+      "product_id": 2,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5200,
+      "propellant_mass_kg": 62000
+    },
+    {
+      "id": 29,
+      "product_id": 4,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки",
+      "dry_mass_kg": 3700,
+      "propellant_mass_kg": 35000
+    },
+    {
+      "id": 30,
+      "product_id": 4,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5200,
+      "propellant_mass_kg": 62000
+    },
+    {
+      "id": 31,
+      "product_id": 4,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок Е",
+      "dry_mass_kg": 1050,
+      "propellant_mass_kg": 6300
+    },
+    {
+      "id": 32,
+      "product_id": 5,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки",
+      "dry_mass_kg": 3700,
+      "propellant_mass_kg": 35000
+    },
+    {
+      "id": 33,
+      "product_id": 5,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5200,
+      "propellant_mass_kg": 62000
+    },
+    {
+      "id": 34,
+      "product_id": 5,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок И",
+      "dry_mass_kg": 2200,
+      "propellant_mass_kg": 21000
+    },
+    {
+      "id": 35,
+      "product_id": 6,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки",
+      "dry_mass_kg": 3800,
+      "propellant_mass_kg": 39000
+    },
+    {
+      "id": 36,
+      "product_id": 6,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок А",
+      "dry_mass_kg": 5400,
+      "propellant_mass_kg": 90000
+    },
+    {
+      "id": 37,
+      "product_id": 6,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок И",
+      "dry_mass_kg": 2350,
+      "propellant_mass_kg": 22600
+    },
+    {
+      "id": 38,
+      "product_id": 7,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Блоки Б, В, Г, Д",
+      "dry_mass_kg": 3800,
+      "propellant_mass_kg": 39000
+    },
+    {
+      "id": 39,
+      "product_id": 7,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Блок А",
+      "dry_mass_kg": 5400,
+      "propellant_mass_kg": 90000
+    },
+    {
+      "id": 40,
+      "product_id": 7,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Блок И",
+      "dry_mass_kg": 2350,
+      "propellant_mass_kg": 22600
+    },
+    {
+      "id": 41,
+      "product_id": 9,
+      "stage_no": 1,
+      "stage_type": "боковой блок",
+      "name": "Боковые блоки",
+      "dry_mass_kg": 9500,
+      "propellant_mass_kg": 90000
+    },
+    {
+      "id": 42,
+      "product_id": 9,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Центральный блок",
+      "dry_mass_kg": 12000,
+      "propellant_mass_kg": 220000
+    },
+    {
+      "id": 43,
+      "product_id": 9,
+      "stage_no": 3,
+      "stage_type": "верхняя ступень",
+      "name": "Третья ступень",
+      "dry_mass_kg": 4000,
+      "propellant_mass_kg": 30000
+    },
+    {
+      "id": 44,
+      "product_id": 13,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "УРМ-1",
+      "dry_mass_kg": 26000,
+      "propellant_mass_kg": 300000
+    },
+    {
+      "id": 45,
+      "product_id": 13,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "УРМ-2",
+      "dry_mass_kg": 3500,
+      "propellant_mass_kg": 25000
+    },
+    {
+      "id": 46,
+      "product_id": 17,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "Первая ступень",
+      "dry_mass_kg": 3000,
+      "propellant_mass_kg": 60000
+    },
+    {
+      "id": 47,
+      "product_id": 17,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Вторая ступень",
+      "dry_mass_kg": 1500,
+      "propellant_mass_kg": 12000
+    },
+    {
+      "id": 48,
+      "product_id": 18,
+      "stage_no": 1,
+      "stage_type": "центральный блок",
+      "name": "Первая ступень",
+      "dry_mass_kg": 5000,
+      "propellant_mass_kg": 150000
+    },
+    {
+      "id": 49,
+      "product_id": 18,
+      "stage_no": 2,
+      "stage_type": "центральный блок",
+      "name": "Вторая ступень",
+      "dry_mass_kg": 2500,
+      "propellant_mass_kg": 40000
+    }
+  ],
+  "stage_engines": [
+    {
+      "stage_id": 1,
+      "engine_product_id": 39,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 2,
+      "engine_product_id": 40,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 3,
+      "engine_product_id": 39,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 4,
+      "engine_product_id": 40,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 5,
+      "engine_product_id": 47,
+      "engine_count": 1
+    },
+    {
+      "stage_id": 6,
+      "engine_product_id": 39,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 7,
+      "engine_product_id": 40,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 8,
+      "engine_product_id": 47,
+      "engine_count": 1
+    },
+    {
+      "stage_id": 9,
+      "engine_product_id": 41,
+      "engine_count": 6
+    },
+    {
+      "stage_id": 12,
+      "engine_product_id": 42,
+      "engine_count": 6
+    },
+    {
+      "stage_id": 15,
+      "engine_product_id": 45,
+      "engine_count": 5
+    },
+    {
+      "stage_id": 18,
+      "engine_product_id": 43,
+      "engine_count": 4
+    },
+    {
+      "stage_id": 22,
+      "engine_product_id": 46,
+      "engine_count": 30
+    }
+  ],
+  "product_aliases": [
+    {
+      "product_id": 1,
+      "alias": "8К71",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 1,
+      "alias": "SS-6 Sapwood",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 2,
+      "alias": "8К71ПС",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 2,
+      "alias": "Sputnik",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 3,
+      "alias": "8К72К",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 3,
+      "alias": "Vostok",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 4,
+      "alias": "11А57",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 5,
+      "alias": "11А511",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 6,
+      "alias": "11А511У",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 7,
+      "alias": "14А14",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 8,
+      "alias": "14А14",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 8,
+      "alias": "Soyuz-2.1b",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 9,
+      "alias": "Иртыш",
+      "alias_type": "название"
+    },
+    {
+      "product_id": 10,
+      "alias": "8К82К",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 11,
+      "alias": "8К82КМ",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 11,
+      "alias": "Proton-M",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 12,
+      "alias": "11К77",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 13,
+      "alias": "14А125",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 14,
+      "alias": "14А127",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 14,
+      "alias": "Angara-A5",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 15,
+      "alias": "11К25",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 15,
+      "alias": "Energia",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 16,
+      "alias": "11А52",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 16,
+      "alias": "N-1",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 17,
+      "alias": "11К65М",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 18,
+      "alias": "11К69",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 19,
+      "alias": "ПС-1",
+      "alias_type": "название"
+    },
+    {
+      "product_id": 19,
+      "alias": "Sputnik-1",
+      "alias_type": "английское название"
+    },
+    {
+      "product_id": 20,
+      "alias": "ЗКА № 3",
+      "alias_type": "индекс заказчика"
+    },
+    {
+      "product_id": 22,
+      "alias": "Е-6 № 13",
+      "alias_type": "индекс заказчика"
+    },
+    {
+      "product_id": 26,
+      "alias": "ДОС-6",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 25,
+      "alias": "ДОС-1",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 27,
+      "alias": "11Ф732",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 28,
+      "alias": "11Ф615А61",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 29,
+      "alias": "Ураган-М",
+      "alias_type": "название"
+    },
+    {
+      "product_id": 39,
+      "alias": "8Д74",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 40,
+      "alias": "8Д75",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 41,
+      "alias": "11Д43",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 43,
+      "alias": "11Д520",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 44,
+      "alias": "11Д521",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 45,
+      "alias": "14Д22",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 46,
+      "alias": "11Д111",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 34,
+      "alias": "11С824",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 35,
+      "alias": "12КРБ",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 36,
+      "alias": "14С44",
+      "alias_type": "индекс разработчика"
+    },
+    {
+      "product_id": 38,
+      "alias": "11С861",
+      "alias_type": "индекс разработчика"
+    }
+  ],
+  "product_designers": [
+    {
+      "product_id": 1,
+      "person_id": 1,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 3,
+      "person_id": 1,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 16,
+      "person_id": 1,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 15,
+      "person_id": 2,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 10,
+      "person_id": 3,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 12,
+      "person_id": 4,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 17,
+      "person_id": 4,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 46,
+      "person_id": 5,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 41,
+      "person_id": 2,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 43,
+      "person_id": 2,
+      "designer_role": "главный конструктор"
+    },
+    {
+      "product_id": 29,
+      "person_id": 8,
+      "designer_role": "главный конструктор"
+    }
+  ],
+  "product_links": [
+    {
+      "product_id": 2,
+      "related_product_id": 1,
+      "relation_type": "создан на базе",
+      "note": "Модификация Р-7 для запуска спутников."
+    },
+    {
+      "product_id": 3,
+      "related_product_id": 1,
+      "relation_type": "создан на базе",
+      "note": "Третья ступень добавлена к Р-7."
+    },
+    {
+      "product_id": 4,
+      "related_product_id": 3,
+      "relation_type": "модификация",
+      "note": "Усиленная третья ступень."
+    },
+    {
+      "product_id": 5,
+      "related_product_id": 4,
+      "relation_type": "создан на базе",
+      "note": "Развитие семейства."
+    },
+    {
+      "product_id": 6,
+      "related_product_id": 5,
+      "relation_type": "модификация",
+      "note": "Модернизация двигателей."
+    },
+    {
+      "product_id": 7,
+      "related_product_id": 6,
+      "relation_type": "модификация",
+      "note": "Новая система управления."
+    },
+    {
+      "product_id": 8,
+      "related_product_id": 7,
+      "relation_type": "модификация",
+      "note": "Форсированный двигатель третьей ступени."
+    },
+    {
+      "product_id": 11,
+      "related_product_id": 10,
+      "relation_type": "модификация",
+      "note": "Новая система управления и головной обтекатель."
+    },
+    {
+      "product_id": 14,
+      "related_product_id": 13,
+      "relation_type": "модификация",
+      "note": "Тяжёлая конфигурация семейства."
+    },
+    {
+      "product_id": 35,
+      "related_product_id": 11,
+      "relation_type": "входит в состав",
+      "note": "Штатный разгонный блок."
+    },
+    {
+      "product_id": 36,
+      "related_product_id": 8,
+      "relation_type": "входит в состав",
+      "note": "Применяется с носителями среднего класса."
+    },
+    {
+      "product_id": 37,
+      "related_product_id": 8,
+      "relation_type": "входит в состав",
+      "note": "Разгонный блок для лёгких аппаратов."
+    },
+    {
+      "product_id": 39,
+      "related_product_id": 1,
+      "relation_type": "устанавливается",
+      "note": "Двигатель первой ступени."
+    },
+    {
+      "product_id": 40,
+      "related_product_id": 1,
+      "relation_type": "устанавливается",
+      "note": "Двигатель второй ступени."
+    },
+    {
+      "product_id": 41,
+      "related_product_id": 10,
+      "relation_type": "устанавливается",
+      "note": "Двигатель первой ступени."
+    },
+    {
+      "product_id": 42,
+      "related_product_id": 11,
+      "relation_type": "устанавливается",
+      "note": "Форсированный двигатель первой ступени."
+    },
+    {
+      "product_id": 43,
+      "related_product_id": 15,
+      "relation_type": "устанавливается",
+      "note": "Двигатель первой ступени."
+    },
+    {
+      "product_id": 45,
+      "related_product_id": 14,
+      "relation_type": "устанавливается",
+      "note": "Двигатель универсального модуля."
+    },
+    {
+      "product_id": 46,
+      "related_product_id": 16,
+      "relation_type": "устанавливается",
+      "note": "Двигатель первой ступени."
+    },
+    {
+      "product_id": 48,
+      "related_product_id": 34,
+      "relation_type": "устанавливается",
+      "note": "Маршевый двигатель блока."
+    },
+    {
+      "product_id": 48,
+      "related_product_id": 36,
+      "relation_type": "устанавливается",
+      "note": "Маршевый двигатель блока."
+    }
+  ],
+  "product_sources": [
+    {
+      "product_id": 1,
+      "source_id": 1,
+      "page_ref": "с. 512",
+      "verified_on": "2025-01-15"
+    },
+    {
+      "product_id": 1,
+      "source_id": 2,
+      "page_ref": "с. 44",
+      "verified_on": "2025-02-01"
+    },
+    {
+      "product_id": 1,
+      "source_id": 6,
+      "page_ref": null,
+      "verified_on": "2025-02-10"
+    },
+    {
+      "product_id": 19,
+      "source_id": 1,
+      "page_ref": "с. 470",
+      "verified_on": "2025-01-15"
+    },
+    {
+      "product_id": 19,
+      "source_id": 8,
+      "page_ref": "с. 12",
+      "verified_on": "2025-01-20"
+    },
+    {
+      "product_id": 19,
+      "source_id": 9,
+      "page_ref": "Ф. 12, оп. 3",
+      "verified_on": "2025-03-01"
+    },
+    {
+      "product_id": 3,
+      "source_id": 1,
+      "page_ref": "с. 96",
+      "verified_on": "2025-01-15"
+    },
+    {
+      "product_id": 20,
+      "source_id": 9,
+      "page_ref": "Ф. 1, оп. 1",
+      "verified_on": "2025-03-01"
+    },
+    {
+      "product_id": 10,
+      "source_id": 5,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 11,
+      "source_id": 5,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 14,
+      "source_id": 4,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 15,
+      "source_id": 11,
+      "page_ref": "л. 15",
+      "verified_on": "2025-02-15"
+    },
+    {
+      "product_id": 15,
+      "source_id": 6,
+      "page_ref": null,
+      "verified_on": "2025-02-10"
+    },
+    {
+      "product_id": 16,
+      "source_id": 1,
+      "page_ref": "с. 356",
+      "verified_on": "2025-01-15"
+    },
+    {
+      "product_id": 16,
+      "source_id": 6,
+      "page_ref": null,
+      "verified_on": "2025-02-10"
+    },
+    {
+      "product_id": 8,
+      "source_id": 10,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 8,
+      "source_id": 7,
+      "page_ref": null,
+      "verified_on": "2025-03-05"
+    },
+    {
+      "product_id": 26,
+      "source_id": 1,
+      "page_ref": "с. 288",
+      "verified_on": "2025-01-15"
+    },
+    {
+      "product_id": 26,
+      "source_id": 4,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 29,
+      "source_id": 7,
+      "page_ref": null,
+      "verified_on": "2025-03-05"
+    },
+    {
+      "product_id": 39,
+      "source_id": 2,
+      "page_ref": "с. 61",
+      "verified_on": "2025-02-01"
+    },
+    {
+      "product_id": 43,
+      "source_id": 6,
+      "page_ref": null,
+      "verified_on": "2025-02-10"
+    },
+    {
+      "product_id": 35,
+      "source_id": 5,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    },
+    {
+      "product_id": 36,
+      "source_id": 4,
+      "page_ref": null,
+      "verified_on": "2025-03-12"
+    }
+  ],
+  "launches": [
+    {
+      "id": 1,
+      "launch_date": "1957-10-04",
+      "launcher_id": 1,
+      "payload_id": 19,
+      "payload_designation": "ПС-1",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО 215×939 км",
+      "is_manned": false,
+      "note": "Первый искусственный спутник Земли."
+    },
+    {
+      "id": 2,
+      "launch_date": "1957-11-03",
+      "launcher_id": 1,
+      "payload_id": null,
+      "payload_designation": "Спутник-2",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Второй искусственный спутник Земли."
+    },
+    {
+      "id": 3,
+      "launch_date": "1961-04-12",
+      "launcher_id": 3,
+      "payload_id": 20,
+      "payload_designation": "Восток-1",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": true,
+      "note": "Первый полёт человека в космос."
+    },
+    {
+      "id": 4,
+      "launch_date": "1963-06-16",
+      "launcher_id": 4,
+      "payload_id": null,
+      "payload_designation": "Восток-6",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": true,
+      "note": "Полёт В.В. Терешковой."
+    },
+    {
+      "id": 5,
+      "launch_date": "1969-02-21",
+      "launcher_id": 16,
+      "payload_id": null,
+      "payload_designation": "Н-1 № 3Л",
+      "site_id": 1,
+      "result": "аварийный",
+      "orbit": null,
+      "is_manned": false,
+      "note": "Авария первой ступени."
+    },
+    {
+      "id": 6,
+      "launch_date": "1971-04-19",
+      "launcher_id": 10,
+      "payload_id": 25,
+      "payload_designation": "ДОС-1",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Выведена первая орбитальная станция."
+    },
+    {
+      "id": 7,
+      "launch_date": "1972-11-23",
+      "launcher_id": 16,
+      "payload_id": null,
+      "payload_designation": "Н-1 № 7Л",
+      "site_id": 1,
+      "result": "аварийный",
+      "orbit": null,
+      "is_manned": false,
+      "note": "Последний пуск Н-1."
+    },
+    {
+      "id": 8,
+      "launch_date": "1986-02-20",
+      "launcher_id": 10,
+      "payload_id": 26,
+      "payload_designation": "ДОС-6",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Выведен базовый блок станции «Мир»."
+    },
+    {
+      "id": 9,
+      "launch_date": "1987-05-15",
+      "launcher_id": 15,
+      "payload_id": null,
+      "payload_designation": "Полюс (СКИФ-Д)",
+      "site_id": 1,
+      "result": "частично успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Первый пуск «Энергии»."
+    },
+    {
+      "id": 10,
+      "launch_date": "1988-11-15",
+      "launcher_id": 15,
+      "payload_id": null,
+      "payload_designation": "Буран",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Полёт многоразового корабля «Буран»."
+    },
+    {
+      "id": 11,
+      "launch_date": "1998-11-20",
+      "launcher_id": 10,
+      "payload_id": null,
+      "payload_designation": "Заря (ФГБ)",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Первый модуль МКС."
+    },
+    {
+      "id": 12,
+      "launch_date": "2000-07-12",
+      "launcher_id": 10,
+      "payload_id": null,
+      "payload_designation": "Звезда",
+      "site_id": 1,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Служебный модуль МКС."
+    },
+    {
+      "id": 13,
+      "launch_date": "2014-07-09",
+      "launcher_id": 13,
+      "payload_id": null,
+      "payload_designation": "Ангара-1.2ПП",
+      "site_id": 2,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Первый пуск «Ангары-1.2»."
+    },
+    {
+      "id": 14,
+      "launch_date": "2014-12-23",
+      "launcher_id": 14,
+      "payload_id": null,
+      "payload_designation": "Испытательная нагрузка",
+      "site_id": 2,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Первый пуск «Ангары-А5»."
+    },
+    {
+      "id": 15,
+      "launch_date": "2023-08-11",
+      "launcher_id": 8,
+      "payload_id": null,
+      "payload_designation": "Луна-25",
+      "site_id": 4,
+      "result": "аварийный",
+      "orbit": null,
+      "is_manned": false,
+      "note": "Аппарат потерян при посадке."
+    },
+    {
+      "id": 16,
+      "launch_date": "2024-12-14",
+      "launcher_id": 14,
+      "payload_id": null,
+      "payload_designation": "Испытательная нагрузка",
+      "site_id": 2,
+      "result": "успешный",
+      "orbit": "НОО",
+      "is_manned": false,
+      "note": "Третий испытательный пуск."
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "event_date": "1957-10-04",
+      "event_type_id": 1,
+      "title": "Первый пуск Р-7 со спутником ПС-1",
+      "description": "Начало космической эры: на орбиту выведен первый искусственный спутник Земли.",
+      "product_id": 1,
+      "site_id": 1,
+      "source_id": 1
+    },
+    {
+      "id": 2,
+      "event_date": "1961-04-12",
+      "event_type_id": 3,
+      "title": "Первый полёт человека в космос",
+      "description": "Ю.А. Гагарин совершил полёт на корабле «Восток-1».",
+      "product_id": 20,
+      "site_id": 1,
+      "source_id": 1
+    },
+    {
+      "id": 3,
+      "event_date": "1965-03-18",
+      "event_type_id": 3,
+      "title": "Первый выход человека в открытый космос",
+      "description": "А.А. Леонов вышел в открытый космос с корабля «Восход-2».",
+      "product_id": 4,
+      "site_id": 1,
+      "source_id": 1
+    },
+    {
+      "id": 4,
+      "event_date": "1971-04-19",
+      "event_type_id": 1,
+      "title": "Выведена станция «Салют-1»",
+      "description": "Первая долговременная орбитальная станция.",
+      "product_id": 25,
+      "site_id": 1,
+      "source_id": 1
+    },
+    {
+      "id": 5,
+      "event_date": "1986-02-20",
+      "event_type_id": 1,
+      "title": "Выведен базовый блок станции «Мир»",
+      "description": "Начало эксплуатации многомодульной станции.",
+      "product_id": 26,
+      "site_id": 1,
+      "source_id": 1
+    },
+    {
+      "id": 6,
+      "event_date": "1988-11-15",
+      "event_type_id": 3,
+      "title": "Полёт «Бурана»",
+      "description": "Многоразовый корабль совершил беспилотный полёт.",
+      "product_id": 15,
+      "site_id": 1,
+      "source_id": 11
+    },
+    {
+      "id": 7,
+      "event_date": "1998-11-20",
+      "event_type_id": 3,
+      "title": "Начало сборки МКС",
+      "description": "Выведен функционально-грузовой блок «Заря».",
+      "product_id": 33,
+      "site_id": 1,
+      "source_id": 4
+    },
+    {
+      "id": 8,
+      "event_date": "2014-07-09",
+      "event_type_id": 1,
+      "title": "Первый пуск «Ангары-1.2»",
+      "description": "Начало лётных испытаний семейства «Ангара».",
+      "product_id": 13,
+      "site_id": 2,
+      "source_id": 5
+    },
+    {
+      "id": 9,
+      "event_date": "2023-08-11",
+      "event_type_id": 4,
+      "title": "Авария «Луны-25»",
+      "description": "Аппарат потерян на этапе посадки.",
+      "product_id": 8,
+      "site_id": 4,
+      "source_id": 4
+    }
+  ],
+  "collections": [
+    {
+      "id": 1,
+      "user_id": 2,
+      "title": "Ракеты-носители семейства Р-7",
+      "description": "Носители, созданные на базе Р-7.",
+      "is_public": true
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "title": "Лунная программа",
+      "description": "Носители и аппараты лунной программы.",
+      "is_public": true
+    },
+    {
+      "id": 3,
+      "user_id": 4,
+      "title": "Пионеры космонавтики",
+      "description": "Первые аппараты и корабли.",
+      "is_public": false
+    },
+    {
+      "id": 4,
+      "user_id": 5,
+      "title": "Орбитальные станции",
+      "description": "Станции от «Салюта-1» до МКС.",
+      "is_public": false
+    },
+    {
+      "id": 5,
+      "user_id": 1,
+      "title": "Двигатели большой тяги",
+      "description": "ЖРД с тягой более 1000 кН.",
+      "is_public": true
+    }
+  ],
+  "collection_items": [
+    {
+      "collection_id": 1,
+      "product_id": 1,
+      "position": 1,
+      "note": "Первый носитель семейства."
+    },
+    {
+      "collection_id": 1,
+      "product_id": 2,
+      "position": 2,
+      "note": null
+    },
+    {
+      "collection_id": 1,
+      "product_id": 3,
+      "position": 3,
+      "note": null
+    },
+    {
+      "collection_id": 1,
+      "product_id": 4,
+      "position": 4,
+      "note": null
+    },
+    {
+      "collection_id": 1,
+      "product_id": 5,
+      "position": 5,
+      "note": null
+    },
+    {
+      "collection_id": 1,
+      "product_id": 8,
+      "position": 6,
+      "note": null
+    },
+    {
+      "collection_id": 2,
+      "product_id": 16,
+      "position": 1,
+      "note": "Сверхтяжёлый носитель."
+    },
+    {
+      "collection_id": 2,
+      "product_id": 21,
+      "position": 2,
+      "note": null
+    },
+    {
+      "collection_id": 2,
+      "product_id": 22,
+      "position": 3,
+      "note": null
+    },
+    {
+      "collection_id": 2,
+      "product_id": 34,
+      "position": 4,
+      "note": "Разгонный блок лунной программы."
+    },
+    {
+      "collection_id": 3,
+      "product_id": 19,
+      "position": 1,
+      "note": null
+    },
+    {
+      "collection_id": 3,
+      "product_id": 20,
+      "position": 2,
+      "note": null
+    },
+    {
+      "collection_id": 3,
+      "product_id": 23,
+      "position": 3,
+      "note": null
+    },
+    {
+      "collection_id": 3,
+      "product_id": 24,
+      "position": 4,
+      "note": null
+    },
+    {
+      "collection_id": 4,
+      "product_id": 25,
+      "position": 1,
+      "note": null
+    },
+    {
+      "collection_id": 4,
+      "product_id": 26,
+      "position": 2,
+      "note": null
+    },
+    {
+      "collection_id": 4,
+      "product_id": 33,
+      "position": 3,
+      "note": null
+    },
+    {
+      "collection_id": 5,
+      "product_id": 39,
+      "position": 1,
+      "note": null
+    },
+    {
+      "collection_id": 5,
+      "product_id": 41,
+      "position": 2,
+      "note": null
+    },
+    {
+      "collection_id": 5,
+      "product_id": 43,
+      "position": 3,
+      "note": null
+    },
+    {
+      "collection_id": 5,
+      "product_id": 44,
+      "position": 4,
+      "note": null
+    }
+  ],
+  "favorites": [
+    {
+      "user_id": 4,
+      "product_id": 1
+    },
+    {
+      "user_id": 4,
+      "product_id": 19
+    },
+    {
+      "user_id": 5,
+      "product_id": 26
+    },
+    {
+      "user_id": 6,
+      "product_id": 14
+    }
+  ],
+  "maps": {
+    "class_by_code": {
+      "RN": 1,
+      "KA": 2,
+      "RB": 3,
+      "ZHRD": 4,
+      "PK": 5,
+      "OS": 6
+    },
+    "class_by_id": {
+      "1": {
+        "code": "RN",
+        "name": "Ракеты-носители",
+        "parent_id": null
+      },
+      "2": {
+        "code": "KA",
+        "name": "Космические аппараты",
+        "parent_id": null
+      },
+      "3": {
+        "code": "RB",
+        "name": "Разгонные блоки",
+        "parent_id": null
+      },
+      "4": {
+        "code": "ZHRD",
+        "name": "Жидкостные ракетные двигатели",
+        "parent_id": null
+      },
+      "5": {
+        "code": "PK",
+        "name": "Пилотируемые корабли",
+        "parent_id": 2
+      },
+      "6": {
+        "code": "OS",
+        "name": "Орбитальные станции",
+        "parent_id": 2
+      }
+    },
+    "organization_by_id": {
+      "1": {
+        "id": 1,
+        "name": "Ракетно-космическая корпорация «Энергия» им. С.П. Королёва",
+        "short_name": "РКК «Энергия»",
+        "org_type": "КБ"
+      },
+      "2": {
+        "id": 2,
+        "name": "Центральный научно-исследовательский институт машиностроения",
+        "short_name": "ЦНИИмаш",
+        "org_type": "НИИ"
+      },
+      "3": {
+        "id": 3,
+        "name": "Государственный космический научно-производственный центр им. М.В. Хруничева",
+        "short_name": "ГКНПЦ им. М.В. Хруничева",
+        "org_type": "завод"
+      },
+      "4": {
+        "id": 4,
+        "name": "Ракетно-космический центр «Прогресс»",
+        "short_name": "ЦСКБ-Прогресс",
+        "org_type": "КБ"
+      },
+      "5": {
+        "id": 5,
+        "name": "НПО «Энергомаш» им. академика В.П. Глушко",
+        "short_name": "НПО «Энергомаш»",
+        "org_type": "КБ"
+      },
+      "6": {
+        "id": 6,
+        "name": "Конструкторское бюро «Южное» им. М.К. Янгеля",
+        "short_name": "КБ «Южное»",
+        "org_type": "КБ"
+      },
+      "7": {
+        "id": 7,
+        "name": "Южный машиностроительный завод им. А.М. Макарова",
+        "short_name": "ЮМЗ",
+        "org_type": "завод"
+      },
+      "8": {
+        "id": 8,
+        "name": "НПО «Машиностроения»",
+        "short_name": "НПО «Машиностроения»",
+        "org_type": "КБ"
+      },
+      "9": {
+        "id": 9,
+        "name": "ПАО «Кузнецов»",
+        "short_name": "ПАО «Кузнецов»",
+        "org_type": "завод"
+      },
+      "10": {
+        "id": 10,
+        "name": "НПО им. С.А. Лавочкина",
+        "short_name": "НПО им. С.А. Лавочкина",
+        "org_type": "КБ"
+      },
+      "11": {
+        "id": 11,
+        "name": "АО «Информационные спутниковые системы» им. М.Ф. Решетнёва",
+        "short_name": "АО «ИСС»",
+        "org_type": "КБ"
+      },
+      "12": {
+        "id": 12,
+        "name": "Государственная корпорация по космической деятельности «Роскосмос»",
+        "short_name": "Роскосмос",
+        "org_type": "министерство"
+      },
+      "13": {
+        "id": 13,
+        "name": "Министерство общего машиностроения СССР",
+        "short_name": "МОМ",
+        "org_type": "министерство"
+      },
+      "14": {
+        "id": 14,
+        "name": "Производственное объединение «Полёт»",
+        "short_name": "ПО «Полёт»",
+        "org_type": "завод"
+      },
+      "15": {
+        "id": 15,
+        "name": "Конструкторское бюро химавтоматики",
+        "short_name": "КБХА",
+        "org_type": "КБ"
+      }
+    },
+    "source_by_id": {
+      "1": {
+        "id": 1,
+        "title": "Космонавтика: Энциклопедия",
+        "url": null
+      },
+      "2": {
+        "id": 2,
+        "title": "Ракетно-космическая корпорация «Энергия» им. С.П. Королёва",
+        "url": null
+      },
+      "3": {
+        "id": 3,
+        "title": "Байконур: Космодром",
+        "url": null
+      },
+      "4": {
+        "id": 4,
+        "title": "Государственная корпорация «Роскосмос»: официальный сайт",
+        "url": "https://www.roscosmos.ru"
+      },
+      "5": {
+        "id": 5,
+        "title": "ГКНПЦ им. М.В. Хруничева: официальный сайт",
+        "url": "https://www.khrunichev.ru"
+      },
+      "6": {
+        "id": 6,
+        "title": "Encyclopedia Astronautica",
+        "url": "http://www.astronautix.com"
+      },
+      "7": {
+        "id": 7,
+        "title": "Gunter's Space Page",
+        "url": "https://space.skyrocket.de"
+      },
+      "8": {
+        "id": 8,
+        "title": "Первый искусственный спутник Земли",
+        "url": null
+      },
+      "9": {
+        "id": 9,
+        "title": "Государственный музей истории космонавтики им. К.Э. Циолковского: каталог фондов",
+        "url": null
+      },
+      "10": {
+        "id": 10,
+        "title": "РКЦ «Прогресс»: ракеты-носители «Союз-2»",
+        "url": "https://www.samspace.ru"
+      },
+      "11": {
+        "id": 11,
+        "title": "Архив РКК «Энергия»: опись 12, дело 45 (расчётно-пояснительная записка по изделию 11К25)",
+        "url": null
+      }
+    },
+    "person_by_id": {
+      "1": {
+        "id": 1,
+        "full_name": "Королёв Сергей Павлович"
+      },
+      "2": {
+        "id": 2,
+        "full_name": "Глушко Валентин Петрович"
+      },
+      "3": {
+        "id": 3,
+        "full_name": "Челомей Владимир Николаевич"
+      },
+      "4": {
+        "id": 4,
+        "full_name": "Янгель Михаил Кузмич"
+      },
+      "5": {
+        "id": 5,
+        "full_name": "Кузнецов Николай Дмитриевич"
+      },
+      "6": {
+        "id": 6,
+        "full_name": "Пилюгин Николай Алексеевич"
+      },
+      "7": {
+        "id": 7,
+        "full_name": "Мишин Василий Павлович"
+      },
+      "8": {
+        "id": 8,
+        "full_name": "Решетнёв Михаил Фёдорович"
+      }
+    },
+    "role_by_id": {
+      "1": {
+        "code": "guest",
+        "name": "Гость"
+      },
+      "2": {
+        "code": "user",
+        "name": "Пользователь"
+      },
+      "3": {
+        "code": "editor",
+        "name": "Редактор"
+      },
+      "4": {
+        "code": "admin",
+        "name": "Администратор"
+      }
+    },
+    "user_by_id": {
+      "1": {
+        "id": 1,
+        "login": "admin",
+        "display_name": "Администратор системы",
+        "role_id": 4
+      },
+      "2": {
+        "id": 2,
+        "login": "editor",
+        "display_name": "Соколов А. В.",
+        "role_id": 3
+      },
+      "3": {
+        "id": 3,
+        "login": "editor_kuznecov",
+        "display_name": "Кузнецов И. П.",
+        "role_id": 3
+      },
+      "4": {
+        "id": 4,
+        "login": "user_smirnov",
+        "display_name": "Смирнов П. А.",
+        "role_id": 2
+      },
+      "5": {
+        "id": 5,
+        "login": "user_kuznecova",
+        "display_name": "Кузнецова М. И.",
+        "role_id": 2
+      },
+      "6": {
+        "id": 6,
+        "login": "user_orlov",
+        "display_name": "Орлов Д. С.",
+        "role_id": 2
+      }
+    },
+    "propellant_by_id": {
+      "1": {
+        "id": 1,
+        "name": "керосин",
+        "kind": "горючее"
+      },
+      "2": {
+        "id": 2,
+        "name": "жидкий кислород",
+        "kind": "окислитель"
+      },
+      "3": {
+        "id": 3,
+        "name": "НДМГ",
+        "kind": "горючее"
+      },
+      "4": {
+        "id": 4,
+        "name": "азотный тетраоксид",
+        "kind": "окислитель"
+      },
+      "5": {
+        "id": 5,
+        "name": "жидкий водород",
+        "kind": "горючее"
+      }
+    },
+    "site_by_id": {
+      "1": {
+        "id": 1,
+        "name": "Байконур"
+      },
+      "2": {
+        "id": 2,
+        "name": "Плесецк"
+      },
+      "3": {
+        "id": 3,
+        "name": "Капустин Яр"
+      },
+      "4": {
+        "id": 4,
+        "name": "Восточный"
+      },
+      "5": {
+        "id": 5,
+        "name": "Свободный"
+      }
+    },
+    "event_type_by_id": {
+      "1": {
+        "code": "first_launch",
+        "name": "Первый пуск"
+      },
+      "2": {
+        "code": "design_start",
+        "name": "Начало разработки"
+      },
+      "3": {
+        "code": "orbit",
+        "name": "Вывод на орбиту"
+      },
+      "4": {
+        "code": "failure",
+        "name": "Авария"
+      },
+      "5": {
+        "code": "retire",
+        "name": "Прекращение эксплуатации"
+      },
+      "6": {
+        "code": "anniversary",
+        "name": "Юбилейное событие"
+      }
+    },
+    "source_type_by_id": {
+      "1": {
+        "code": "book",
+        "name": "Печатное издание"
+      },
+      "2": {
+        "code": "article",
+        "name": "Статья"
+      },
+      "3": {
+        "code": "web",
+        "name": "Веб-ресурс"
+      },
+      "4": {
+        "code": "museum",
+        "name": "Музейный каталог"
+      },
+      "5": {
+        "code": "archive",
+        "name": "Архивный документ"
+      }
+    },
+    "country_by_id": {
+      "1": {
+        "id": 1,
+        "code": "SUN",
+        "name": "СССР"
+      },
+      "2": {
+        "id": 2,
+        "code": "RUS",
+        "name": "Россия"
+      },
+      "3": {
+        "id": 3,
+        "code": "UKR",
+        "name": "Украина"
+      },
+      "4": {
+        "id": 4,
+        "code": "KAZ",
+        "name": "Казахстан"
+      }
+    },
+    "family_by_id": {
+      "1": {
+        "id": 1,
+        "name": "Р-7"
+      },
+      "2": {
+        "id": 2,
+        "name": "Спутник"
+      },
+      "3": {
+        "id": 3,
+        "name": "Восток"
+      },
+      "4": {
+        "id": 4,
+        "name": "Восход"
+      },
+      "5": {
+        "id": 5,
+        "name": "Союз"
+      },
+      "6": {
+        "id": 6,
+        "name": "Союз-2"
+      },
+      "7": {
+        "id": 7,
+        "name": "Союз-5"
+      },
+      "8": {
+        "id": 8,
+        "name": "Протон"
+      },
+      "9": {
+        "id": 9,
+        "name": "Зенит"
+      },
+      "10": {
+        "id": 10,
+        "name": "Ангара"
+      },
+      "11": {
+        "id": 11,
+        "name": "Энергия"
+      },
+      "12": {
+        "id": 12,
+        "name": "Н-1"
+      },
+      "13": {
+        "id": 13,
+        "name": "Космос"
+      },
+      "14": {
+        "id": 14,
+        "name": "Циклон"
+      },
+      "15": {
+        "id": 15,
+        "name": "Луна"
+      },
+      "16": {
+        "id": 16,
+        "name": "Венера"
+      },
+      "17": {
+        "id": 17,
+        "name": "Марс"
+      },
+      "18": {
+        "id": 18,
+        "name": "Салют"
+      },
+      "19": {
+        "id": 19,
+        "name": "Мир"
+      },
+      "20": {
+        "id": 20,
+        "name": "МКС"
+      },
+      "21": {
+        "id": 21,
+        "name": "Восток-КА"
+      },
+      "22": {
+        "id": 22,
+        "name": "Союз-КА"
+      },
+      "23": {
+        "id": 23,
+        "name": "Прогресс"
+      },
+      "24": {
+        "id": 24,
+        "name": "ГЛОНАСС"
+      },
+      "25": {
+        "id": 25,
+        "name": "Канопус"
+      },
+      "26": {
+        "id": 26,
+        "name": "Ресурс"
+      },
+      "27": {
+        "id": 27,
+        "name": "Спектр"
+      },
+      "28": {
+        "id": 28,
+        "name": "Блок Д"
+      },
+      "29": {
+        "id": 29,
+        "name": "Бриз"
+      },
+      "30": {
+        "id": 30,
+        "name": "Фрегат"
+      },
+      "31": {
+        "id": 31,
+        "name": "Волга"
+      }
+    }
+  }
+}
