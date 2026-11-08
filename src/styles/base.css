@@ -1253,41 +1253,25 @@ dialog.modal::backdrop {
   justify-content: flex-end;
 }
 
-.page-figures {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 14px clamp(18px, 2.2vw, 32px);
-}
-
-.page-figures__item {
-  min-width: 0;
-  padding-left: 14px;
-  border-left: 1px solid var(--line-strong);
-}
-
-.page-figures__item dt {
-  color: var(--ink-2);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.4;
-}
-
-.page-figures__item dd {
-  margin-top: 4px;
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.3vw, 1.25rem);
-  white-space: nowrap;
-}
-
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 10px;
   margin-bottom: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
+}
+
+.section-head__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .section-head__title {

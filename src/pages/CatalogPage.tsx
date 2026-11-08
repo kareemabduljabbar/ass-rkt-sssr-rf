@@ -1,6 +1,16 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { X } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  ArrowRight,
+  BookOpen,
+  Boxes,
+  Building2,
+  FolderOpen,
+  GitCompareArrows,
+  History,
+  Weight,
+  X,
+} from 'lucide-react';
 import { getProductFacets, getProducts } from '@/api/endpoints';
 import type { CatalogFacets } from '@/api/types';
 import { useApi } from '@/hooks/useApi';
@@ -16,7 +26,7 @@ import {
   writeCatalogParams,
   type CatalogState,
 } from '@/lib/catalog';
-import { formatNumber, formatYear, humanizeStatus, quoteName } from '@/lib/format';
+import { formatNumber, humanizeStatus, quoteName } from '@/lib/format';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CompareTray } from '@/components/catalog/CompareTray';
 import { FilterPanel } from '@/components/catalog/FilterPanel';
@@ -172,24 +182,41 @@ export function CatalogPage() {
     products.error === null && data && outOfRange,
   );
 
-  const figures = useMemo(() => {
+  const facts = useMemo(() => {
     const facetData = facets.data;
     if (!facetData) return [];
-    const result: Array<{ label: string; value: string }> = [];
-    const { year_min: yearMin, year_max: yearMax, mass_min: massMin, mass_max: massMax } = facetData.ranges;
-    if (yearMin !== null && yearMax !== null) {
-      result.push({ label: 'Первый пуск', value: `${formatYear(yearMin)}–${formatYear(yearMax)}` });
+    const result: Array<{ label: string; value: string; note: string; icon: ReactNode }> = [];
+    const { year_min: yearMin, mass_min: massMin, mass_max: massMax } = facetData.ranges;
+    if (yearMin !== null) {
+      result.push({
+        label: 'Первый пуск',
+        value: String(yearMin),
+        note: 'год первого пуска в каталоге',
+        icon: <History size={16} aria-hidden="true" />,
+      });
     }
     if (facetData.classes.length > 0) {
       result.push({
         label: 'Классов техники',
         value: String(facetData.classes.length),
+        note: 'видов ракетно-космической техники',
+        icon: <Boxes size={16} aria-hidden="true" />,
       });
     }
     if (massMin !== null && massMax !== null) {
       result.push({
         label: 'Стартовая масса, т',
         value: `${formatNumber(massMin)}–${formatNumber(massMax)}`,
+        note: 'диапазон по опубликованным карточкам',
+        icon: <Weight size={16} aria-hidden="true" />,
+      });
+    }
+    if (facetData.developers.length > 0) {
+      result.push({
+        label: 'Разработчиков',
+        value: String(facetData.developers.length),
+        note: 'организации — создатели техники',
+        icon: <Building2 size={16} aria-hidden="true" />,
       });
     }
     return result;
@@ -208,16 +235,62 @@ export function CatalogPage() {
               наименованию, индексам и синонимам; отбор по классу, назначению, разработчику,
               топливу и характеристикам.
             </p>
-            {figures.length > 0 ? (
-              <dl className="page-figures" aria-label="Сводные сведения открытого каталога">
-                {figures.map((figure) => (
-                  <div key={figure.label} className="page-figures__item">
-                    <dt>{figure.label}</dt>
-                    <dd>{figure.value}</dd>
+            {facts.length > 0 ? (
+              <div className="hero-facts" aria-label="Сводные сведения открытого каталога">
+                {facts.map((fact) => (
+                  <div key={fact.label} className="hero-fact">
+                    <span className="hero-fact__icon" aria-hidden="true">
+                      {fact.icon}
+                    </span>
+                    <span className="hero-fact__label">{fact.label}</span>
+                    <span className="hero-fact__value">{fact.value}</span>
+                    <span className="hero-fact__note">{fact.note}</span>
                   </div>
                 ))}
-              </dl>
+              </div>
             ) : null}
+            <nav className="hero-quicklinks" aria-label="Быстрые переходы к разделам">
+              <Link to="/timeline" className="hero-quicklink">
+                <span className="hero-quicklink__icon" aria-hidden="true">
+                  <History size={18} />
+                </span>
+                <span className="hero-quicklink__body">
+                  <span className="hero-quicklink__title">Хронология</span>
+                  <span className="hero-quicklink__desc">Ключевые события</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
+              </Link>
+              <Link to="/references" className="hero-quicklink">
+                <span className="hero-quicklink__icon" aria-hidden="true">
+                  <BookOpen size={18} />
+                </span>
+                <span className="hero-quicklink__body">
+                  <span className="hero-quicklink__title">Справочники</span>
+                  <span className="hero-quicklink__desc">Организации и источники</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
+              </Link>
+              <Link to="/collections" className="hero-quicklink">
+                <span className="hero-quicklink__icon" aria-hidden="true">
+                  <FolderOpen size={18} />
+                </span>
+                <span className="hero-quicklink__body">
+                  <span className="hero-quicklink__title">Подборки</span>
+                  <span className="hero-quicklink__desc">Личные наборы изделий</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
+              </Link>
+              <Link to="/compare" className="hero-quicklink">
+                <span className="hero-quicklink__icon" aria-hidden="true">
+                  <GitCompareArrows size={18} />
+                </span>
+                <span className="hero-quicklink__body">
+                  <span className="hero-quicklink__title">Сравнение</span>
+                  <span className="hero-quicklink__desc">До пяти изделий бок о бок</span>
+                </span>
+                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
+              </Link>
+            </nav>
           </div>
         </header>
 

@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Download, GitCompareArrows, Plus, X } from 'lucide-react';
+import { Download, GitCompareArrows, Plus, Sigma, Table2, X } from 'lucide-react';
 import { getCompare, getProduct } from '@/api/endpoints';
 import { useApi } from '@/hooks/useApi';
 import { useDocumentTitle } from '@/hooks/useDocumentTitle';
@@ -182,8 +182,9 @@ export function ComparePage() {
             <p className="eyebrow">Сравнение</p>
             <h1 className="page-title">Сравнение изделий</h1>
             <p className="page-lead">
-              Сопоставьте от двух до пяти изделий по характеристикам. Различающиеся значения
-              выделяются фоном и знаком «≠», совпадающие остаются без выделения.
+              Сопоставьте от двух до пяти изделий по характеристикам. Лучшее значение в строке
+              подсвечено синим — для масс конструкций лучше меньшее, для мощности и нагрузки —
+              большее; совпадающие и неизвестные значения остаются без выделения.
             </p>
           </div>
           <div className="page-head__actions">
@@ -352,6 +353,9 @@ export function ComparePage() {
 
                 <section className="compare-summary" aria-labelledby="compare-summary-title">
                   <div className="section-head">
+                    <span className="section-head__icon" aria-hidden="true">
+                      <Sigma size={17} />
+                    </span>
                     <h2 className="section-head__title" id="compare-summary-title">
                       Автоматические итоги
                     </h2>
@@ -391,6 +395,9 @@ export function ComparePage() {
 
                 <section className="compare-table-section" aria-labelledby="compare-table-title">
                   <div className="section-head">
+                    <span className="section-head__icon" aria-hidden="true">
+                      <Table2 size={17} />
+                    </span>
                     <h2 className="section-head__title" id="compare-table-title">
                       Таблица характеристик
                     </h2>
@@ -398,10 +405,8 @@ export function ComparePage() {
 
                   <div className="compare-legend" aria-label="Обозначения в таблице">
                     <span className="compare-legend__item">
-                      <span className="compare-diff-mark" aria-hidden="true">
-                        ≠
-                      </span>
-                      Различающееся значение — выделено фоном и знаком «≠»
+                      <span className="compare-best-swatch" aria-hidden="true" />
+                      Синим — лучшее значение среди выбранных изделий
                     </span>
                     <span className="compare-legend__item">
                       <span className="mono">нет данных</span> — значение не заполнено
@@ -491,22 +496,14 @@ export function ComparePage() {
                                       key={item.id}
                                       className={[
                                         'compare-cell',
-                                        row.differs ? 'is-diff' : '',
+                                        row.bestIndices.includes(cellIndex) ? 'is-best' : '',
                                         !cell.applicable ? 'is-na' : '',
                                         cell.missing ? 'is-missing' : '',
                                       ]
                                         .filter(Boolean)
                                         .join(' ')}
                                     >
-                                      {row.differs ? (
-                                        <span className="compare-diff-mark" aria-hidden="true">
-                                          ≠
-                                        </span>
-                                      ) : null}
                                       <span>{cell.text}</span>
-                                      {row.differs ? (
-                                        <span className="visually-hidden"> — различается</span>
-                                      ) : null}
                                     </td>
                                   );
                                 })}

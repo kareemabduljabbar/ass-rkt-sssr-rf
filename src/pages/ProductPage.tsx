@@ -3,8 +3,13 @@ import { Link, useLocation, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
   ExternalLink,
+  FileText,
   FolderPlus,
+  Gauge,
   GitCompareArrows,
+  Images,
+  Info,
+  Layers,
   Pencil,
   Printer,
   Star,
@@ -38,9 +43,22 @@ import {
 } from '@/components/ui/StateViews';
 import { LaunchResultBadge, StatusBadge } from '@/components/ui/StatusBadge';
 
-function SectionHead({ title, id }: { title: string; id: string }) {
+function SectionHead({
+  icon,
+  title,
+  id,
+}: {
+  icon?: ReactNode;
+  title: string;
+  id: string;
+}) {
   return (
     <div className="section-head">
+      {icon ? (
+        <span className="section-head__icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <h2 className="section-head__title" id={id}>
         {title}
       </h2>
@@ -340,6 +358,7 @@ export function ProductPage() {
 
         <section className="card product-gallery" aria-labelledby="gallery-title">
           <SectionHead
+            icon={<Images size={17} />}
             title={`Фотогалерея${gallery.length > 0 ? ` · ${gallery.length}` : ''}`}
             id="gallery-title"
           />
@@ -365,7 +384,7 @@ export function ProductPage() {
         <div className="product-layout">
           <div className="product-main">
             <section className="card product-section" aria-labelledby="overview-title">
-              <SectionHead title="Общие сведения" id="overview-title" />
+              <SectionHead icon={<Info size={17} />} title="Общие сведения" id="overview-title" />
               <dl className="meta-grid">
                 {metaRows.map((row) => (
                   <div key={row.label} className="meta-grid__item">
@@ -377,7 +396,7 @@ export function ProductPage() {
             </section>
 
             <section className="card product-section" aria-labelledby="specs-title">
-              <SectionHead title="Характеристики" id="specs-title" />
+              <SectionHead icon={<Gauge size={17} />} title="Характеристики" id="specs-title" />
               {groups.length === 0 ? (
                 <p className="muted">Характеристики не заполнены.</p>
               ) : (
@@ -402,6 +421,7 @@ export function ProductPage() {
             {product.stages.length > 0 ? (
               <section className="card product-section" aria-labelledby="stages-title" id="stages">
                 <SectionHead
+                  icon={<Layers size={17} />}
                   title={`Ступени · ${product.stages.length}`}
                   id="stages-title"
                 />
@@ -473,7 +493,7 @@ export function ProductPage() {
             ) : null}
 
             <section className="card product-section" aria-labelledby="description-title">
-              <SectionHead title="Описание" id="description-title" />
+              <SectionHead icon={<FileText size={17} />} title="Описание" id="description-title" />
               {product.description ? (
                 <p className="prose">{product.description}</p>
               ) : (

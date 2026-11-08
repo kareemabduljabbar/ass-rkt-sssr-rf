@@ -257,6 +257,9 @@ export function ServicePage() {
 
         <section className="card product-section" aria-labelledby="service-summary-title">
           <div className="section-head">
+            <span className="section-head__icon" aria-hidden="true">
+              <BarChart3 size={17} />
+            </span>
             <h2 className="section-head__title" id="service-summary-title">
               Сводка по данным
             </h2>
@@ -289,6 +292,9 @@ export function ServicePage() {
 
         <section className="service-actions" aria-labelledby="service-editor-title">
           <div className="section-head">
+            <span className="section-head__icon" aria-hidden="true">
+              <BookOpenCheck size={17} />
+            </span>
             <h2 className="section-head__title" id="service-editor-title">
               Доступно редактору
             </h2>
@@ -299,6 +305,9 @@ export function ServicePage() {
         {isAdmin ? (
           <section className="service-actions" aria-labelledby="service-admin-title">
             <div className="section-head">
+              <span className="section-head__icon" aria-hidden="true">
+                <ShieldCheck size={17} />
+              </span>
               <h2 className="section-head__title" id="service-admin-title">
                 Дополнительно администратору
               </h2>

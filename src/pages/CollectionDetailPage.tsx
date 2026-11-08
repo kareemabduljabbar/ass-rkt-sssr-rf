@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Download, Globe, Lock, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Download, Globe, ListChecks, Lock, Plus, Trash2 } from 'lucide-react';
 import { errorMessage } from '@/api/http';
 import {
   addCollectionItem,
@@ -237,6 +237,9 @@ function CollectionDetailContent({ id }: { id: number }) {
 
         <section className="card product-section" aria-labelledby="collection-items-title">
           <div className="section-head">
+            <span className="section-head__icon" aria-hidden="true">
+              <ListChecks size={17} />
+            </span>
             <h2 className="section-head__title" id="collection-items-title">
               Состав подборки{data.items.length > 0 ? ` · ${data.items.length}` : ''}
             </h2>

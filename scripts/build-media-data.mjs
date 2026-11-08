@@ -526,7 +526,7 @@ const productMedia = {
   },
   16: { cover: 'n1-mockup', gallery: ['n1-kh8'] },
   19: { cover: 'sputnik-replica', gallery: ['sputnik-stamp'] },
-  20: { cover: 'gagarin', gallery: ['vostok-stamp', 'r7-vdnkh'] },
+  20: { cover: 'r7-vdnkh', gallery: ['vostok-stamp', 'gagarin'] },
   26: { cover: 'mir-station', gallery: ['mir-atlantis'] },
   29: { cover: 'glonass-m', gallery: ['glonass-m-maks'] },
   35: { cover: 'briz-m', gallery: ['proton-m-night'] },

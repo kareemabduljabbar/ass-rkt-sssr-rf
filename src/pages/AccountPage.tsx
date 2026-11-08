@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { LogOut } from 'lucide-react';
+import { KeyRound, LogOut, UserRound } from 'lucide-react';
 import { ApiError, errorMessage } from '@/api/http';
 import { useAuth } from '@/state/AuthContext';
 import { useToast } from '@/state/ToastContext';
@@ -121,6 +121,9 @@ export function AccountPage() {
           <div className="account-main">
             <section className="card product-section" aria-labelledby="account-profile-title">
               <div className="section-head">
+                <span className="section-head__icon" aria-hidden="true">
+                  <UserRound size={17} />
+                </span>
                 <h2 className="section-head__title" id="account-profile-title">
                   Профиль
                 </h2>
@@ -161,6 +164,9 @@ export function AccountPage() {
 
             <section className="card product-section" aria-labelledby="account-password-title">
               <div className="section-head">
+                <span className="section-head__icon" aria-hidden="true">
+                  <KeyRound size={17} />
+                </span>
                 <h2 className="section-head__title" id="account-password-title">
                   Смена пароля
                 </h2>

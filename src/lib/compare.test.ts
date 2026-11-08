@@ -84,6 +84,39 @@ describe('Сравнение изделий', () => {
     expect(mass?.differs).toBe(true);
   });
 
+  it('отмечает лучшее значение: для нагрузки и тяги — большее, для масс конструкций — меньшее', () => {
+    const rows = buildCompareRows([rocketA, rocketB]);
+    const payload = rows.find((row) => row.key === 'payload_leo_t');
+    expect(payload?.bestIndices).toEqual([1]);
+    const mass = rows.find((row) => row.key === 'launch_mass_t');
+    expect(mass?.bestIndices).toEqual([1]);
+    const stages = rows.find((row) => row.key === 'stages_count');
+    expect(stages?.bestIndices).toEqual([]);
+    const text = rows.find((row) => row.key === 'launcher_propellants');
+    expect(text?.bestIndices).toEqual([]);
+
+    const craftA = item({
+      id: 4,
+      name: 'Г',
+      class_code: 'KA',
+      class_name: 'Космические корабли',
+      characteristics: [
+        { key: 'mass_dry_kg', group: 'Космический аппарат', label: 'Сухая масса', unit: 'кг', value: 7000 },
+      ],
+    });
+    const craftB = item({
+      id: 5,
+      name: 'Д',
+      class_code: 'KA',
+      class_name: 'Космические корабли',
+      characteristics: [
+        { key: 'mass_dry_kg', group: 'Космический аппарат', label: 'Сухая масса', unit: 'кг', value: 5000 },
+      ],
+    });
+    const dryRows = buildCompareRows([craftA, craftB]);
+    expect(dryRows.find((row) => row.key === 'mass_dry_kg')?.bestIndices).toEqual([1]);
+  });
+
   it('считает автоматические итоги: массы, нагрузку, тип техники и топливо', () => {
     const twoRockets = summarizeCompare([rocketA, rocketB]);
     expect(twoRockets.maxLaunchMass).toEqual({ value: 313, names: ['Б'] });

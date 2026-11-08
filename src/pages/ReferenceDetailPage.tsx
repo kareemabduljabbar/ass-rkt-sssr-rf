@@ -1,5 +1,17 @@
+import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ExternalLink } from 'lucide-react';
+import {
+  ArrowLeft,
+  BookOpen,
+  BookUser,
+  Boxes,
+  Building2,
+  ExternalLink,
+  History,
+  Link2,
+  Rocket,
+  UserRound,
+} from 'lucide-react';
 import { getReference } from '@/api/endpoints';
 import { safeExternalUrl } from '@/api/http';
 import type {
@@ -26,9 +38,22 @@ import { ErrorState, LoadingState, MissingValue } from '@/components/ui/StateVie
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { NotFoundPage } from './NotFoundPage';
 
-function DetailSectionHead({ title, id }: { title: string; id: string }) {
+function DetailSectionHead({
+  icon,
+  title,
+  id,
+}: {
+  icon?: ReactNode;
+  title: string;
+  id: string;
+}) {
   return (
     <div className="section-head">
+      {icon ? (
+        <span className="section-head__icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
       <h2 className="section-head__title" id={id}>
         {title}
       </h2>
@@ -91,7 +116,7 @@ function OrganizationView({ org }: { org: OrganizationDetail }) {
 
       <div className="detail-column">
         <section className="card product-section" aria-labelledby="org-info-title">
-          <DetailSectionHead title="Сведения об организации" id="org-info-title" />
+          <DetailSectionHead icon={<Building2 size={17} />} title="Сведения об организации" id="org-info-title" />
           <dl className="meta-grid">
             <div className="meta-grid__item">
               <dt>Полное наименование</dt>
@@ -121,7 +146,7 @@ function OrganizationView({ org }: { org: OrganizationDetail }) {
         </section>
 
         <section className="card product-section" aria-labelledby="org-history-title">
-          <DetailSectionHead title="Исторические наименования" id="org-history-title" />
+          <DetailSectionHead icon={<History size={17} />} title="Исторические наименования" id="org-history-title" />
           {org.name_history.length === 0 ? (
             <p className="muted">Исторические наименования не указаны.</p>
           ) : (
@@ -153,6 +178,7 @@ function OrganizationView({ org }: { org: OrganizationDetail }) {
 
         <section className="card product-section" aria-labelledby="org-products-title">
           <DetailSectionHead
+            icon={<Link2 size={17} />}
             title={`Связанные изделия${org.related_products.length > 0 ? ` · ${org.related_products.length}` : ''}`}
             id="org-products-title"
           />
@@ -187,7 +213,7 @@ function PersonView({ person }: { person: PersonDetail }) {
 
       <div className="detail-column">
         <section className="card product-section" aria-labelledby="person-info-title">
-          <DetailSectionHead title="Сведения" id="person-info-title" />
+          <DetailSectionHead icon={<UserRound size={17} />} title="Сведения" id="person-info-title" />
           <dl className="meta-grid">
             <div className="meta-grid__item">
               <dt>Фамилия, имя, отчество</dt>
@@ -205,7 +231,7 @@ function PersonView({ person }: { person: PersonDetail }) {
         </section>
 
         <section className="card product-section" aria-labelledby="person-bio-title">
-          <DetailSectionHead title="Биография" id="person-bio-title" />
+          <DetailSectionHead icon={<BookUser size={17} />} title="Биография" id="person-bio-title" />
           {person.biography ? (
             <p className="prose">{person.biography}</p>
           ) : (
@@ -215,6 +241,7 @@ function PersonView({ person }: { person: PersonDetail }) {
 
         <section className="card product-section" aria-labelledby="person-products-title">
           <DetailSectionHead
+            icon={<Link2 size={17} />}
             title={`Связанные изделия${person.related_products.length > 0 ? ` · ${person.related_products.length}` : ''}`}
             id="person-products-title"
           />
@@ -253,7 +280,7 @@ function EquipmentClassView({ cls }: { cls: EquipmentClassDetail }) {
 
       <div className="detail-column">
         <section className="card product-section" aria-labelledby="class-info-title">
-          <DetailSectionHead title="Сведения о классе" id="class-info-title" />
+          <DetailSectionHead icon={<Boxes size={17} />} title="Сведения о классе" id="class-info-title" />
           <dl className="meta-grid">
             <div className="meta-grid__item">
               <dt>Код</dt>
@@ -301,6 +328,7 @@ function EquipmentClassView({ cls }: { cls: EquipmentClassDetail }) {
 
         <section className="card product-section" aria-labelledby="class-products-title">
           <DetailSectionHead
+            icon={<Rocket size={17} />}
             title={`Изделия класса${cls.products.length > 0 ? ` · ${cls.products.length}` : ''}`}
             id="class-products-title"
           />
@@ -372,7 +400,7 @@ function SourceView({ source }: { source: SourceDetail }) {
 
       <div className="detail-column">
         <section className="card product-section" aria-labelledby="source-info-title">
-          <DetailSectionHead title="Библиографические сведения" id="source-info-title" />
+          <DetailSectionHead icon={<BookOpen size={17} />} title="Библиографические сведения" id="source-info-title" />
           <dl className="meta-grid">
             <div className="meta-grid__item">
               <dt>Тип источника</dt>
@@ -428,6 +456,7 @@ function SourceView({ source }: { source: SourceDetail }) {
 
         <section className="card product-section" aria-labelledby="source-products-title">
           <DetailSectionHead
+            icon={<Link2 size={17} />}
             title={`Связанные изделия${source.related_products.length > 0 ? ` · ${source.related_products.length}` : ''}`}
             id="source-products-title"
           />

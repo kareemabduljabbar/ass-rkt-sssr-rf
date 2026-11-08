@@ -107,20 +107,14 @@
   gap: 6px;
 }
 
-.compare-diff-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.compare-best-swatch {
+  display: inline-block;
   flex: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 2px;
-  background: var(--accent);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  box-shadow: inset 2px 0 0 var(--accent);
 }
 
 .compare-table-wrap {
@@ -255,14 +249,10 @@
   font-variant-numeric: tabular-nums;
 }
 
-.compare-cell.is-diff {
+.compare-cell.is-best {
   background: var(--accent-soft);
   box-shadow: inset 3px 0 0 var(--accent);
-}
-
-.compare-cell.is-diff .compare-diff-mark {
-  margin-right: 6px;
-  vertical-align: 1px;
+  font-weight: 600;
 }
 
 .compare-cell.is-na,

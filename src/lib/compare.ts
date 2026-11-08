@@ -54,7 +54,30 @@ export interface CompareRow {
   unit: string | null;
   cells: CompareCell[];
   differs: boolean;
+
+  bestIndices: number[];
 }
+
+
+const MIN_IS_BETTER_KEYS = new Set(['mass_dry_kg', 'engine_mass_kg', 'propellant_mass_kg']);
+
+
+const MAX_IS_BETTER_KEYS = new Set([
+  'launch_mass_t',
+  'payload_leo_t',
+  'payload_geo_t',
+  'payload_sso_t',
+  'stages_count',
+  'crew_capacity',
+  'power_w',
+  'lifetime_years',
+  'thrust_kn',
+  'restarts',
+  'thrust_vacuum_kn',
+  'thrust_sea_kn',
+  'isp_vacuum_s',
+  'isp_sea_s',
+]);
 
 function displayCharacteristic(characteristic: Characteristic): string {
   return formatWithUnit(characteristic.value, characteristic.unit);
@@ -116,6 +139,27 @@ export function buildCompareRows(items: CompareItem[]): CompareRow[] {
         missing: false,
       };
     });
+
+
+
+    const numericValues = items.map((item) => {
+      const value = item.characteristics.find((c) => c.key === key)?.value;
+      return typeof value === 'number' && Number.isFinite(value) ? value : null;
+    });
+    const polarity = MIN_IS_BETTER_KEYS.has(key)
+      ? 'min'
+      : MAX_IS_BETTER_KEYS.has(key)
+        ? 'max'
+        : null;
+    let bestIndices: number[] = [];
+    if (polarity !== null) {
+      const present = numericValues.filter((value): value is number => value !== null);
+      if (present.length >= 2 && new Set(present).size > 1) {
+        const target = polarity === 'max' ? Math.max(...present) : Math.min(...present);
+        bestIndices = numericValues.flatMap((value, index) => (value === target ? [index] : []));
+      }
+    }
+
     return {
       key,
       group: definition.group,
@@ -123,6 +167,7 @@ export function buildCompareRows(items: CompareItem[]): CompareRow[] {
       unit: definition.unit,
       cells,
       differs: new Set(cells.map((cell) => cell.text)).size > 1,
+      bestIndices,
     };
   });
 }
