@@ -421,7 +421,7 @@ export function TimelinePage() {
                                   </div>
                                 ) : null}
                                 {event.source ? (
-                                  <div>
+                                  <div className="timeline-card__meta-item timeline-card__meta-item--source">
                                     <dt>Источник</dt>
                                     <dd>
                                       <Link

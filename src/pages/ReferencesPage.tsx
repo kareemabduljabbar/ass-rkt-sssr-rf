@@ -480,5 +480,7 @@ export function ReferencesPage() {
       />
     );
   }
-  return <ReferencesList type={type} />;
+
+
+  return <ReferencesList key={type} type={type} />;
 }

@@ -627,7 +627,10 @@
 .compare-col-head__media {
   width: 100%;
   max-width: 150px;
-  margin-bottom: 10px;
+  margin: 0 auto 10px;
+}
+.compare-col-head .media-credit {
+  display: none;
 }
 
 .summary-card {

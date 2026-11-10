@@ -132,6 +132,18 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 5px;
+  min-width: 0;
+}
+.timeline-card__meta-item--source {
+  flex-basis: 100%;
+}
+
+.timeline-card__meta-item--source dt {
+  flex: none;
+}
+
+.timeline-card__meta-item--source dd {
+  flex: 1 1 auto;
 }
 
 .timeline-card__meta dt {

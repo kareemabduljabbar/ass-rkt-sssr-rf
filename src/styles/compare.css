@@ -140,6 +140,7 @@
   border-spacing: 0;
   font-size: 14px;
   line-height: 1.45;
+  table-layout: fixed;
 }
 
 .compare-table th,
@@ -168,7 +169,7 @@
   left: 0;
   top: 0;
   z-index: 4;
-  min-width: 200px;
+  width: 200px;
   color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -177,14 +178,14 @@
   text-transform: uppercase;
 }
 
-.compare-col-head {
-  min-width: 190px;
+.compare-table .compare-col-head {
+  text-align: center;
 }
 
 .compare-col-head__main {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
+  justify-content: center;
   gap: 8px;
 }
 
