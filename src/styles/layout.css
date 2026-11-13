@@ -561,6 +561,7 @@
 
 .breadcrumbs {
   padding-top: 18px;
+  margin-bottom: clamp(16px, 2vw, 24px);
   color: var(--ink-2);
   font-size: 12.5px;
   line-height: 1.4;

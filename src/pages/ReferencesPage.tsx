@@ -185,17 +185,12 @@ function EquipmentClassesTable({ items }: { items: EquipmentClassSummary[] }) {
           </tr>
         </thead>
         <tbody>
-          {rows.map(({ item, depth }) => (
+          {rows.map(({ item }) => (
             <tr key={item.id}>
               <td data-label="Код" className="mono">
                 {item.code}
               </td>
-              <th
-                scope="row"
-                data-label="Класс техники"
-                className={depth > 0 ? 'class-row--child' : undefined}
-                style={{ paddingInlineStart: `${12 + depth * 22}px` }}
-              >
+              <th scope="row" data-label="Класс техники">
                 <div className="ref-cell">
                   <div className="ref-cell__media">
                     <MediaFigure

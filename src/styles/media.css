@@ -220,10 +220,10 @@
 
 .hero-fact__value {
   color: var(--ink);
-  font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+  font-size: clamp(1.05rem, 1.6vw, 1.4rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .hero-fact__note {
@@ -231,80 +231,157 @@
   font-size: 11.5px;
   line-height: 1.35;
 }
-.hero-quicklinks {
+.home-section {
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+}
+
+.home-section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 12px;
+}
+
+.home-section__title {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  letter-spacing: -0.02em;
+}
+
+.home-section__hint {
+  color: var(--ink-3);
+  font-size: 12.5px;
+}
+
+.home-sections {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin-top: clamp(20px, 2.4vw, 30px);
 }
 
-.hero-quicklink {
+.home-section-card {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 12px;
   min-width: 0;
-  padding: 10px 12px;
+  padding: 14px;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--card);
   color: var(--ink);
   text-decoration: none;
+  box-shadow: 0 1px 2px rgba(22, 27, 31, 0.05);
   transition:
     border-color var(--transition),
     box-shadow var(--transition),
     transform var(--transition);
 }
 
-.hero-quicklink:hover {
+.home-section-card:hover {
   border-color: var(--accent-line);
   box-shadow: var(--shadow-hover);
   transform: translateY(-2px);
 }
 
-.hero-quicklink__icon {
+.home-section-card__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
   border-radius: var(--radius);
   background: var(--accent-soft);
   color: var(--accent);
 }
 
-.hero-quicklink__body {
+.home-section-card__body {
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 3px;
   min-width: 0;
 }
 
-.hero-quicklink__title {
-  font-size: 13.5px;
+.home-section-card__title {
+  font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
 
-.hero-quicklink__desc {
-  overflow: hidden;
+.home-section-card__desc {
   color: var(--ink-3);
-  font-size: 11.5px;
-  line-height: 1.35;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
-.hero-quicklink__arrow {
+.home-section-card__arrow {
   flex: none;
+  align-self: center;
   margin-left: auto;
   color: var(--ink-3);
-  transition: transform var(--transition), color var(--transition);
+  transition:
+    transform var(--transition),
+    color var(--transition);
 }
 
-.hero-quicklink:hover .hero-quicklink__arrow {
+.home-section-card:hover .home-section-card__arrow {
   color: var(--accent);
   transform: translateX(2px);
+}
+
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcase-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px;
+}
+
+.showcase-card__media {
+  flex: 0 0 88px;
+  width: 88px;
+}
+.showcase-card .media-credit {
+  display: none;
+}
+
+.showcase-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.showcase-card__name {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.showcase-card__name:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.showcase-card__meta {
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .media-figure {
@@ -726,6 +803,11 @@
   .hero-facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .home-sections,
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 1000px) {
@@ -766,10 +848,6 @@
 }
 
 @media (max-width: 760px) {
-  .hero-quicklinks {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .timeline-card {
     grid-template-columns: 1fr;
   }
@@ -790,6 +868,11 @@
 
 @media (max-width: 560px) {
   .hero-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .home-sections,
+  .showcase {
     grid-template-columns: 1fr;
   }
 

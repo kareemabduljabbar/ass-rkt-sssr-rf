@@ -26,11 +26,13 @@ import {
   writeCatalogParams,
   type CatalogState,
 } from '@/lib/catalog';
-import { formatNumber, humanizeStatus, quoteName } from '@/lib/format';
+import { formatNumber, formatYear, humanizeStatus, quoteName } from '@/lib/format';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CompareTray } from '@/components/catalog/CompareTray';
 import { FilterPanel } from '@/components/catalog/FilterPanel';
 import { ProductTable } from '@/components/catalog/ProductTable';
+import { MediaFigure } from '@/components/ui/MediaFigure';
+import { StatusBadge } from '@/components/ui/StatusBadge';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { Pagination } from '@/components/ui/Pagination';
 
@@ -205,8 +207,8 @@ export function CatalogPage() {
     }
     if (massMin !== null && massMax !== null) {
       result.push({
-        label: 'Стартовая масса, т',
-        value: `${formatNumber(massMin)}–${formatNumber(massMax)}`,
+        label: 'Стартовая масса',
+        value: `от ${formatNumber(massMin)} до ${formatNumber(massMax)} т`,
         note: 'диапазон по опубликованным карточкам',
         icon: <Weight size={16} aria-hidden="true" />,
       });
@@ -221,6 +223,12 @@ export function CatalogPage() {
     }
     return result;
   }, [facets.data]);
+
+
+  const showcase = useApi(
+    (signal) => getProducts({ page_size: 4, sort: 'first_launch_year', order: 'asc' }, signal),
+    [],
+  );
 
   return (
     <div className="page catalog-page">
@@ -249,50 +257,103 @@ export function CatalogPage() {
                 ))}
               </div>
             ) : null}
-            <nav className="hero-quicklinks" aria-label="Быстрые переходы к разделам">
-              <Link to="/timeline" className="hero-quicklink">
-                <span className="hero-quicklink__icon" aria-hidden="true">
-                  <History size={18} />
-                </span>
-                <span className="hero-quicklink__body">
-                  <span className="hero-quicklink__title">Хронология</span>
-                  <span className="hero-quicklink__desc">Ключевые события</span>
-                </span>
-                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
-              </Link>
-              <Link to="/references" className="hero-quicklink">
-                <span className="hero-quicklink__icon" aria-hidden="true">
-                  <BookOpen size={18} />
-                </span>
-                <span className="hero-quicklink__body">
-                  <span className="hero-quicklink__title">Справочники</span>
-                  <span className="hero-quicklink__desc">Организации и источники</span>
-                </span>
-                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
-              </Link>
-              <Link to="/collections" className="hero-quicklink">
-                <span className="hero-quicklink__icon" aria-hidden="true">
-                  <FolderOpen size={18} />
-                </span>
-                <span className="hero-quicklink__body">
-                  <span className="hero-quicklink__title">Подборки</span>
-                  <span className="hero-quicklink__desc">Личные наборы изделий</span>
-                </span>
-                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
-              </Link>
-              <Link to="/compare" className="hero-quicklink">
-                <span className="hero-quicklink__icon" aria-hidden="true">
-                  <GitCompareArrows size={18} />
-                </span>
-                <span className="hero-quicklink__body">
-                  <span className="hero-quicklink__title">Сравнение</span>
-                  <span className="hero-quicklink__desc">До пяти изделий бок о бок</span>
-                </span>
-                <ArrowRight size={15} aria-hidden="true" className="hero-quicklink__arrow" />
-              </Link>
-            </nav>
           </div>
         </header>
+
+        <section className="home-section" aria-label="Разделы системы">
+          <div className="home-section__head">
+            <h2 className="home-section__title">Разделы системы</h2>
+            <p className="home-section__hint">Каталог, хронология, справочники и личный кабинет — в одном месте</p>
+          </div>
+          <div className="home-sections">
+            <Link to="/timeline" className="home-section-card">
+              <span className="home-section-card__icon" aria-hidden="true">
+                <History size={20} />
+              </span>
+              <span className="home-section-card__body">
+                <span className="home-section-card__title">Хронология</span>
+                <span className="home-section-card__desc">
+                  Пуски, аварии и достижения по годам, от первого спутника до наших дней
+                </span>
+              </span>
+              <ArrowRight size={16} aria-hidden="true" className="home-section-card__arrow" />
+            </Link>
+            <Link to="/references" className="home-section-card">
+              <span className="home-section-card__icon" aria-hidden="true">
+                <BookOpen size={20} />
+              </span>
+              <span className="home-section-card__body">
+                <span className="home-section-card__title">Справочники</span>
+                <span className="home-section-card__desc">
+                  Конструкторские бюро, персоналии, классы техники и источники сведений
+                </span>
+              </span>
+              <ArrowRight size={16} aria-hidden="true" className="home-section-card__arrow" />
+            </Link>
+            <Link to="/collections" className="home-section-card">
+              <span className="home-section-card__icon" aria-hidden="true">
+                <FolderOpen size={20} />
+              </span>
+              <span className="home-section-card__body">
+                <span className="home-section-card__title">Подборки</span>
+                <span className="home-section-card__desc">
+                  Личные наборы изделий для рассказа, занятия или исследования
+                </span>
+              </span>
+              <ArrowRight size={16} aria-hidden="true" className="home-section-card__arrow" />
+            </Link>
+            <Link to="/compare" className="home-section-card">
+              <span className="home-section-card__icon" aria-hidden="true">
+                <GitCompareArrows size={20} />
+              </span>
+              <span className="home-section-card__body">
+                <span className="home-section-card__title">Сравнение</span>
+                <span className="home-section-card__desc">
+                  Таблица характеристик до пяти изделий бок о бок, лучшее значение — синим
+                </span>
+              </span>
+              <ArrowRight size={16} aria-hidden="true" className="home-section-card__arrow" />
+            </Link>
+          </div>
+        </section>
+
+        <section className="home-section" aria-label="Изделия с самыми ранними пусками">
+          <div className="home-section__head">
+            <h2 className="home-section__title">Хроника каталога</h2>
+            <p className="home-section__hint">Изделия с самыми ранними первыми пусками</p>
+          </div>
+          {showcase.loading && !showcase.data ? (
+            <LoadingState label="Загрузка витрины…" rows={1} />
+          ) : null}
+          {showcase.data && showcase.data.items.length > 0 ? (
+            <ul className="showcase">
+              {showcase.data.items.map((product) => (
+                <li key={product.id} className="card showcase-card">
+                  <div className="showcase-card__media">
+                    <MediaFigure
+                      image={product.cover}
+                      variant="thumb"
+                      showCaption={false}
+                      placeholderLabel="Нет фото"
+                    />
+                  </div>
+                  <div className="showcase-card__body">
+                    <Link to={`/catalog/${product.id}`} className="showcase-card__name">
+                      {product.name}
+                    </Link>
+                    <span className="showcase-card__meta">
+                      {product.class_name}
+                      {product.first_launch_year !== null
+                        ? ` · первый пуск ${formatYear(product.first_launch_year)}`
+                        : ''}
+                    </span>
+                    <StatusBadge status={product.status} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
 
         <div className="catalog-layout">
           <FilterPanel
