@@ -112,14 +112,6 @@
   color: var(--on-accent);
 }
 
-.site-footer .brand-mark {
-  color: var(--on-accent);
-}
-
-.site-footer .brand-mark rect[fill='var(--accent)'] {
-  fill: var(--brass-decor);
-}
-
 .site-footer__title {
   color: var(--on-accent);
 }
