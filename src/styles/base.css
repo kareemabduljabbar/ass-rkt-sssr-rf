@@ -500,54 +500,49 @@ legend {
   text-transform: uppercase;
   line-height: 1.4;
 }
-
 .status-badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  padding: 4px 8px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.3;
-  white-space: normal;
+  padding: 3px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(20, 43, 64, 0.07);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.status-badge__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-3);
+}
+
+.status-badge--active .status-badge__dot {
+  background: #2f7d5c;
+}
+
+.status-badge--development .status-badge__dot {
+  background: #d9a83c;
+}
+
+.status-badge--retired .status-badge__dot {
+  background: #8b9096;
+}
+
+.status-badge--cancelled .status-badge__dot {
+  background: #a4453c;
 }
 
 .status-badge--lg {
-  padding: 7px 11px;
-  font-size: 13.5px;
-}
-
-.status-badge--active {
-  background: var(--status-active-bg);
-  border-color: var(--status-active-border);
-  color: var(--status-active-text);
-}
-
-.status-badge--development {
-  background: var(--status-development-bg);
-  border-color: var(--status-development-border);
-  color: var(--status-development-text);
-}
-
-.status-badge--retired {
-  background: var(--status-retired-bg);
-  border-color: var(--status-retired-border);
-  color: var(--status-retired-text);
-}
-
-.status-badge--cancelled {
-  background: var(--status-cancelled-bg);
-  border-color: var(--status-cancelled-border);
-  color: var(--status-cancelled-text);
-}
-
-.status-badge--neutral {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--ink-2);
+  padding: 5px 13px;
+  font-size: 12.5px;
 }
 
 .result-badge {
@@ -1241,7 +1236,7 @@ dialog.modal::backdrop {
 .page-lead {
   max-width: 68ch;
   color: var(--ink-2);
-  font-size: clamp(1rem, 1.2vw, 1.1rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.55;
 }
 
@@ -1275,7 +1270,7 @@ dialog.modal::backdrop {
 }
 
 .section-head__title {
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   letter-spacing: -0.015em;
 }
 

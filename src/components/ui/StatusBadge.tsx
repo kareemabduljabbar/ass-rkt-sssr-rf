@@ -1,22 +1,20 @@
-import { Activity, Archive, Wrench, XCircle } from 'lucide-react';
 import { humanizeStatus } from '@/lib/format';
 
 type StatusTone = 'active' | 'development' | 'retired' | 'cancelled' | 'neutral';
 
-const STATUS_MAP: Record<string, { tone: StatusTone; Icon: typeof Activity }> = {
-  'эксплуатируется': { tone: 'active', Icon: Activity },
-  'в разработке': { tone: 'development', Icon: Wrench },
-  'снята с эксплуатации': { tone: 'retired', Icon: Archive },
-  'отменена': { tone: 'cancelled', Icon: XCircle },
+const STATUS_MAP: Record<string, StatusTone> = {
+  'эксплуатируется': 'active',
+  'в разработке': 'development',
+  'снята с эксплуатации': 'retired',
+  'отменена': 'cancelled',
 };
 
 
 export function StatusBadge({ status, className = '' }: { status: string; className?: string }) {
-  const meta = STATUS_MAP[status] ?? { tone: 'neutral' as const, Icon: Activity };
-  const { tone, Icon } = meta;
+  const tone = STATUS_MAP[status] ?? ('neutral' as const);
   return (
     <span className={`status-badge status-badge--${tone} ${className}`.trim()}>
-      <Icon size={14} aria-hidden="true" />
+      <span className="status-badge__dot" aria-hidden="true" />
       <span>{humanizeStatus(status)}</span>
     </span>
   );

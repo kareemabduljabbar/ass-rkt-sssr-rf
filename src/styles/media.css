@@ -9,7 +9,7 @@
 }
 
 .brand__eyebrow {
-  color: var(--brass);
+  color: var(--gold-on-dark);
 }
 
 .page-title {
@@ -68,41 +68,6 @@
 .utility-bar .user-menu__role {
   border-color: rgba(247, 244, 236, 0.38);
   background: rgba(247, 244, 236, 0.12);
-  color: var(--on-accent);
-}
-
-.site-nav {
-  background: var(--surface);
-}
-
-.site-nav__link {
-  font-weight: 600;
-}
-
-.site-nav__link:hover {
-  background: rgba(255, 255, 255, 0.65);
-}
-
-.site-nav__link.is-active {
-  border-bottom-color: var(--accent);
-  background: var(--accent);
-  color: var(--on-accent);
-}
-
-.site-nav__link.is-active:hover {
-  background: var(--accent-strong);
-  color: var(--on-accent);
-}
-
-.site-nav__link.is-active .site-nav__count {
-  border-color: var(--on-accent);
-  background: var(--on-accent);
-  color: var(--accent-strong);
-}
-
-.site-nav__link.is-active .site-nav__count.is-empty {
-  border-color: rgba(247, 244, 236, 0.62);
-  background: transparent;
   color: var(--on-accent);
 }
 
@@ -237,7 +202,7 @@
 }
 
 .home-section__title {
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
   letter-spacing: -0.02em;
 }
 
@@ -340,8 +305,8 @@
 }
 
 .showcase-card__media {
-  flex: 0 0 88px;
-  width: 88px;
+  flex: 0 0 110px;
+  width: 110px;
 }
 .showcase-card .media-credit {
   display: none;
@@ -357,7 +322,7 @@
 
 .showcase-card__name {
   color: var(--ink);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
   text-decoration: underline;
@@ -541,8 +506,8 @@
 }
 
 .product-cell__media {
-  flex: 0 0 104px;
-  width: 104px;
+  flex: 0 0 120px;
+  width: 120px;
 }
 
 .product-cell__body {
@@ -581,6 +546,33 @@
 
 .product-gallery > .media-figure {
   max-width: 680px;
+}
+.product-table .media-credit__caption,
+.favorite-item .media-credit__caption,
+.picker-item .media-credit__caption {
+  display: none;
+}
+
+.product-table .media-credit__meta,
+.favorite-item .media-credit__meta,
+.picker-item .media-credit__meta {
+  display: block;
+  overflow: hidden;
+  font-size: 9.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.product-table .media-credit__meta > * + *,
+.favorite-item .media-credit__meta > * + *,
+.picker-item .media-credit__meta > * + * {
+  margin-left: 8px;
+}
+
+.product-table .media-credit__meta > * + *::before,
+.favorite-item .media-credit__meta > * + *::before,
+.picker-item .media-credit__meta > * + *::before {
+  content: '· ';
 }
 
 .timeline-year__title {
