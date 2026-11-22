@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { useAuth } from '@/state/AuthContext';
 import { useCompare } from '@/state/CompareContext';
+import { UserMenu } from './UserMenu';
 
 const NAV_ITEMS = [
   { to: '/catalog', label: 'Каталог' },
@@ -44,6 +45,9 @@ export function SiteNav() {
             Служебный раздел
           </NavLink>
         ) : null}
+        <div className="site-nav__aside">
+          <UserMenu />
+        </div>
       </div>
     </nav>
   );

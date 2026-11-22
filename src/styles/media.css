@@ -29,43 +29,29 @@
 .page-lead {
   color: var(--ink-2);
 }
-.utility-bar {
-  border-bottom-color: var(--brass-decor);
-  background: var(--accent-strong);
-  color: var(--on-accent);
-}
-
-.utility-bar__meta {
-  color: rgba(247, 244, 236, 0.78);
-}
-
-.utility-bar__system {
-  color: var(--on-accent);
-}
-
-.utility-bar .user-area__link {
+.site-nav .user-area__link {
   color: var(--on-accent);
   text-decoration-color: rgba(247, 244, 236, 0.4);
 }
 
-.utility-bar .user-area__link:hover {
+.site-nav .user-area__link:hover {
   color: #ffffff;
   text-decoration-color: currentColor;
 }
 
-.utility-bar .user-area__sep {
+.site-nav .user-area__sep {
   color: rgba(247, 244, 236, 0.5);
 }
 
-.utility-bar .user-menu__button {
+.site-nav .user-menu__button {
   color: var(--on-accent);
 }
 
-.utility-bar .user-menu__button:hover {
+.site-nav .user-menu__button:hover {
   background: rgba(247, 244, 236, 0.12);
 }
 
-.utility-bar .user-menu__role {
+.site-nav .user-menu__role {
   border-color: rgba(247, 244, 236, 0.38);
   background: rgba(247, 244, 236, 0.12);
   color: var(--on-accent);
