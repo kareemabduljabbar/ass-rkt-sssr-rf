@@ -83,7 +83,7 @@ export function SiteHeader() {
         <Link to="/catalog" className="brand">
           <BrandMark />
           <span className="brand__text">
-            <span className="brand__eyebrow">АСС · Автоматизированная справочная система</span>
+            <span className="brand__eyebrow">Автоматизированная справочная система</span>
             <span className="brand__title">РКТ СССР и РФ</span>
             <span className="brand__subtitle">Ракетно-космическая техника СССР и Российской Федерации</span>
           </span>

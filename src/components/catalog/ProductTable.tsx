@@ -4,6 +4,7 @@ import { formatWithUnit, formatYear, quoteName } from '@/lib/format';
 import { MAX_COMPARE, useCompare } from '@/state/CompareContext';
 import { useToast } from '@/state/ToastContext';
 import { MediaFigure } from '@/components/ui/MediaFigure';
+import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { MissingValue } from '@/components/ui/StateViews';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 
@@ -67,6 +68,7 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
                         showCaption={false}
                         placeholderLabel="Нет фото"
                       />
+                      <MediaAttribution image={product.cover} />
                     </div>
                     <div className="product-cell__body">
                       <Link

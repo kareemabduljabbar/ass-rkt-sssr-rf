@@ -10,6 +10,7 @@ import { useAuth } from '@/state/AuthContext';
 import { useToast } from '@/state/ToastContext';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { MediaFigure } from '@/components/ui/MediaFigure';
+import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { LoginRequired } from '@/components/ui/LoginRequired';
@@ -45,7 +46,6 @@ export function FavoritesPage() {
         <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: 'Избранное' }]} />
         <header className="page-head">
           <div className="page-head__main">
-            <p className="eyebrow">Личный список</p>
             <h1 className="page-title">Избранное</h1>
             <p className="page-lead">
               Быстрый список изделий, отмеченных звёздочкой на карточке. Список привязан к вашей
@@ -118,6 +118,7 @@ export function FavoritesPage() {
                             showCaption={false}
                             placeholderLabel="Нет фото"
                           />
+                          <MediaAttribution image={product.cover} />
                         </div>
                         <div className="favorite-item__content">
                           <div className="favorite-item__title-row">

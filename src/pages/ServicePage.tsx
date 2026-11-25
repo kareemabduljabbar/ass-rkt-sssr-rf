@@ -209,7 +209,6 @@ export function ServicePage() {
         <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: 'Служебный раздел' }]} />
         <header className="page-head">
           <div className="page-head__main">
-            <p className="eyebrow">Служебный раздел · {user.role_name}</p>
             <h1 className="page-title">Редакторская работа и администрирование</h1>
             <p className="page-lead">
               Служебные операции выполняются в штатной панели Django Admin. Публичный клиент

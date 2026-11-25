@@ -171,7 +171,6 @@ export function TimelinePage() {
         <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: 'Хронология' }]} />
         <header className="timeline-hero">
           <div className="timeline-hero__copy">
-            <p className="eyebrow">Хронология</p>
             <h1 className="page-title">Хронология событий</h1>
             <p className="page-lead">
               Ключевые события истории отечественной ракетно-космической техники: первые пуски,

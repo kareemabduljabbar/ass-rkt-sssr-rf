@@ -25,6 +25,7 @@ import {
 } from '@/lib/references';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { MediaFigure } from '@/components/ui/MediaFigure';
+import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { EmptyState, ErrorState, LoadingState, MissingValue } from '@/components/ui/StateViews';
 import { Pagination } from '@/components/ui/Pagination';
 import { NotFoundPage } from './NotFoundPage';
@@ -88,6 +89,7 @@ function OrganizationsTable({ items }: { items: OrganizationSummary[] }) {
                       showCaption={false}
                       placeholderLabel="Нет фото"
                     />
+                    <MediaAttribution image={org.image} />
                   </div>
                   <div className="ref-cell__body">
                     <Link to={`/references/organizations/${org.id}`} className="ref-title">
@@ -144,6 +146,7 @@ function PersonsTable({ items }: { items: PersonSummary[] }) {
                       showCaption={false}
                       placeholderLabel="Нет портрета"
                     />
+                    <MediaAttribution image={person.image} />
                   </div>
                   <div className="ref-cell__body">
                     <Link to={`/references/persons/${person.id}`} className="ref-title">
@@ -199,6 +202,7 @@ function EquipmentClassesTable({ items }: { items: EquipmentClassSummary[] }) {
                       showCaption={false}
                       placeholderLabel="Нет фото"
                     />
+                    <MediaAttribution image={item.image} />
                   </div>
                   <div className="ref-cell__body">
                     <Link to={`/references/equipment-classes/${item.id}`} className="ref-title">
@@ -342,7 +346,6 @@ function ReferencesList({ type }: { type: ReferenceTabType }) {
         />
         <header className="references-hero">
           <div className="references-hero__copy">
-            <p className="eyebrow">Справочники</p>
             <h1 className="page-title">Справочники</h1>
             <p className="page-lead">
               Единая структура справочных записей: организации, персоналии, типы техники и источники.

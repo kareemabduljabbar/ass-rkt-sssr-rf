@@ -533,32 +533,70 @@
 .product-gallery > .media-figure {
   max-width: 680px;
 }
-.product-table .media-credit__caption,
-.favorite-item .media-credit__caption,
-.picker-item .media-credit__caption {
+.product-table .media-credit,
+.favorite-item .media-credit,
+.ref-cell .media-credit,
+.showcase-card .media-credit {
   display: none;
 }
 
-.product-table .media-credit__meta,
-.favorite-item .media-credit__meta,
-.picker-item .media-credit__meta {
-  display: block;
-  overflow: hidden;
-  font-size: 9.5px;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+.product-cell__media,
+.favorite-item__media,
+.ref-cell__media {
+  position: relative;
 }
 
-.product-table .media-credit__meta > * + *,
-.favorite-item .media-credit__meta > * + *,
-.picker-item .media-credit__meta > * + * {
-  margin-left: 8px;
+.attribution {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 5;
 }
 
-.product-table .media-credit__meta > * + *::before,
-.favorite-item .media-credit__meta > * + *::before,
-.picker-item .media-credit__meta > * + *::before {
-  content: '· ';
+.attribution__trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(247, 244, 236, 0.55);
+  border-radius: 50%;
+  background: rgba(20, 43, 64, 0.72);
+  color: #f7f4ec;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.attribution__trigger:hover,
+.attribution__trigger:focus-visible {
+  background: var(--accent);
+}
+
+.attribution__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 260px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow-overlay);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.attribution__panel a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-line);
+  text-underline-offset: 2px;
 }
 
 .timeline-year__title {
@@ -623,8 +661,8 @@
 }
 
 .ref-cell__media {
-  flex: 0 0 86px;
-  width: 86px;
+  flex: 0 0 110px;
+  width: 110px;
 }
 
 .ref-cell__body {
@@ -847,8 +885,8 @@
   }
 
   .ref-cell__media {
-    flex-basis: 74px;
-    width: 74px;
+    flex-basis: 92px;
+    width: 92px;
   }
 
   .product-cell__media {

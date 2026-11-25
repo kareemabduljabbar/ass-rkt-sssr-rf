@@ -188,7 +188,7 @@
 
 .brand-mark {
   flex: none;
-  width: clamp(56px, 4.8vw, 72px);
+  width: clamp(64px, 5.4vw, 80px);
   height: auto;
   color: var(--on-accent);
 }

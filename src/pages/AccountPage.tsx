@@ -109,7 +109,6 @@ export function AccountPage() {
         <Breadcrumbs items={[{ label: 'Каталог', to: '/catalog' }, { label: 'Личный кабинет' }]} />
         <header className="page-head">
           <div className="page-head__main">
-            <p className="eyebrow">Учётная запись</p>
             <h1 className="page-title">{user.display_name}</h1>
             <p className="page-lead">
               Вы вошли как <span className="mono">{user.login}</span>. Роль: {user.role_name}.

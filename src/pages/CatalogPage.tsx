@@ -236,7 +236,6 @@ export function CatalogPage() {
         <Breadcrumbs items={[{ label: 'АСС «РКТ СССР и РФ»' }, { label: 'Каталог' }]} />
         <header className="catalog-hero">
           <div className="catalog-hero__copy">
-            <p className="eyebrow">Каталог</p>
             <h1 className="page-title">Изделия ракетно-космической техники</h1>
             <p className="page-lead">
               Опубликованные карточки отечественной ракетно-космической техники. Поиск по

@@ -64,7 +64,6 @@ export function CollectionsPage() {
   const pageHead = (
     <header className="page-head">
       <div className="page-head__main">
-        <p className="eyebrow">Подборки</p>
         <h1 className="page-title">Подборки</h1>
         <p className="page-lead">
           Личные наборы изделий для рассказа, занятия или исследования. В подборке может быть до 50

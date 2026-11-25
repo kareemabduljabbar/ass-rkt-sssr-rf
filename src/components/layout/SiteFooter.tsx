@@ -22,7 +22,7 @@ export function SiteFooter() {
           <div className="site-footer__brand">
             <BrandMark size={40} />
             <div>
-              <p className="site-footer__title">АСС «РКТ СССР и РФ»</p>
+              <p className="site-footer__title">РКТ СССР и РФ</p>
               <p className="site-footer__desc">
                 Автоматизированная справочная система «Ракетно-космическая техника СССР и Российской
                 Федерации». Каталог, сравнение, хронология и справочники по опубликованным карточкам с
@@ -81,7 +81,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div className="site-footer__bottom">
-          <span>© {year} АСС «РКТ СССР и РФ» · Версия 1.0</span>
+          <span>© {year} РКТ СССР и РФ</span>
           <span>Учебный прототип · REST API v1 · Русский язык</span>
         </div>
       </div>

@@ -179,7 +179,6 @@ export function ComparePage() {
 
         <header className="page-head">
           <div className="page-head__main">
-            <p className="eyebrow">Сравнение</p>
             <h1 className="page-title">Сравнение изделий</h1>
             <p className="page-lead">
               Сопоставьте от двух до пяти изделий по характеристикам. Лучшее значение в строке
