@@ -10,7 +10,6 @@ import { useAuth } from '@/state/AuthContext';
 import { useToast } from '@/state/ToastContext';
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { MediaFigure } from '@/components/ui/MediaFigure';
-import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { LoginRequired } from '@/components/ui/LoginRequired';
@@ -118,7 +117,6 @@ export function FavoritesPage() {
                             showCaption={false}
                             placeholderLabel="Нет фото"
                           />
-                          <MediaAttribution image={product.cover} />
                         </div>
                         <div className="favorite-item__content">
                           <div className="favorite-item__title-row">

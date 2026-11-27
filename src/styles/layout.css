@@ -188,7 +188,7 @@
 
 .brand-mark {
   flex: none;
-  width: clamp(64px, 5.4vw, 80px);
+  width: clamp(76px, 6.4vw, 96px);
   height: auto;
   color: var(--on-accent);
 }
@@ -526,7 +526,7 @@
 }
 
 .breadcrumbs {
-  padding-top: 18px;
+  padding-top: clamp(28px, 3.2vw, 44px);
   margin-bottom: clamp(16px, 2vw, 24px);
   color: var(--ink-2);
   font-size: 12.5px;

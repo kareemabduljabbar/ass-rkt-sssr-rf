@@ -21,7 +21,6 @@ import { Breadcrumbs } from '@/components/layout/Breadcrumbs';
 import { CollectionFormDialog } from '@/components/collections/CollectionFormDialog';
 import { ProductPickerDialog } from '@/components/catalog/ProductPickerDialog';
 import { MediaFigure } from '@/components/ui/MediaFigure';
-import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { ConfirmDialog } from '@/components/ui/Modal';
 import { ErrorState, LoadingState } from '@/components/ui/StateViews';
 import { LoginRequired } from '@/components/ui/LoginRequired';
@@ -289,7 +288,6 @@ function CollectionDetailContent({ id }: { id: number }) {
                               showCaption={false}
                               placeholderLabel="Нет фото"
                             />
-                            <MediaAttribution image={item.product.cover} />
                           </div>
                           <div className="ref-cell__body">
                             <Link to={`/catalog/${item.product.id}`} className="ref-title">

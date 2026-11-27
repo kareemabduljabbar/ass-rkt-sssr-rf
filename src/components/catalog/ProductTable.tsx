@@ -4,7 +4,6 @@ import { formatWithUnit, formatYear, quoteName } from '@/lib/format';
 import { MAX_COMPARE, useCompare } from '@/state/CompareContext';
 import { useToast } from '@/state/ToastContext';
 import { MediaFigure } from '@/components/ui/MediaFigure';
-import { MediaAttribution } from '@/components/ui/MediaAttribution';
 import { MissingValue } from '@/components/ui/StateViews';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 
@@ -38,17 +37,23 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
         <thead>
           <tr>
             <th scope="col" className="cell-name">
-              Наименование и семейство
+              Наименование
             </th>
-            <th scope="col">Индекс / обозначение</th>
-            <th scope="col">Первый пуск</th>
+            <th scope="col" className="cell-index">
+              Индекс
+            </th>
+            <th scope="col" className="cell-year">
+              Первый пуск
+            </th>
             <th scope="col" className="cell-number">
               Стартовая масса
             </th>
             <th scope="col" className="cell-number">
               Нагрузка на НОО
             </th>
-            <th scope="col">Статус</th>
+            <th scope="col" className="cell-status">
+              Статус
+            </th>
             <th scope="col" className="cell-compare">
               Сравнение
             </th>
@@ -68,7 +73,6 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
                         showCaption={false}
                         placeholderLabel="Нет фото"
                       />
-                      <MediaAttribution image={product.cover} />
                     </div>
                     <div className="product-cell__body">
                       <Link
@@ -85,7 +89,7 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
                     </div>
                   </div>
                 </th>
-                <td data-label="Индекс или обозначение">
+                <td data-label="Индекс или обозначение" className="cell-index">
                   {product.indices.length > 0 ? (
                     <span className="mono">{product.indices.join(' · ')}</span>
                   ) : (
@@ -113,7 +117,7 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
                     <MissingValue />
                   )}
                 </td>
-                <td data-label="Статус">
+                <td data-label="Статус" className="cell-status">
                   <StatusBadge status={product.status} />
                 </td>
                 <td className="cell-compare" data-label="Сравнение">

@@ -391,10 +391,14 @@
   text-align: left;
   text-transform: uppercase;
   vertical-align: bottom;
+  white-space: nowrap;
 }
 
+.product-table thead th.cell-index,
+.product-table thead th.cell-year,
 .product-table thead th.cell-number,
-.product-table thead th.cell-year {
+.product-table thead th.cell-status,
+.product-table thead th.cell-compare {
   text-align: center;
 }
 
@@ -403,7 +407,7 @@
   padding: 13px 10px;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .product-table tbody tr:hover {
@@ -416,14 +420,24 @@
 
 .product-table .cell-year {
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 13.5px;
   text-align: center;
   white-space: nowrap;
 }
 
-.product-table .cell-number {
+.product-table .cell-index {
   font-family: var(--font-mono);
   font-size: 12.5px;
+  text-align: center;
+}
+
+.product-table .cell-status {
+  text-align: center;
+}
+
+.product-table .cell-number {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
   font-variant-numeric: tabular-nums;
   text-align: center;
   white-space: nowrap;
