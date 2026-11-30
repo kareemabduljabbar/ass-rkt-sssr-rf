@@ -1,11 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#142B40"/>
-  <circle cx="32" cy="32" r="22.5" fill="none" stroke="#B49354" stroke-width="1.4"/>
-  <ellipse cx="32" cy="32" rx="27" ry="10.5" fill="none" stroke="#B49354" stroke-width="1" opacity="0.6" transform="rotate(-24 32 32)"/>
-  <path d="M32 13 C36.3 18.2 38.3 23.6 38.3 29.4 L38.3 37.5 L25.7 37.5 L25.7 29.4 C25.7 23.6 27.7 18.2 32 13 Z" fill="#F4F2EB"/>
-  <path d="M32 13 C34.3 15.8 35.8 18.5 36.7 21 L27.3 21 C28.2 18.5 29.7 15.8 32 13 Z" fill="#B49354"/>
-  <circle cx="32" cy="26.5" r="2.9" fill="#142B40"/>
-  <path d="M25.7 31.5 L20.5 39.8 L25.7 37.9 Z" fill="#B49354"/>
-  <path d="M38.3 31.5 L43.5 39.8 L38.3 37.9 Z" fill="#B49354"/>
-  <path d="M29 37.5 L32 45.5 L35 37.5 Z" fill="#B49354"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <mask id="mask-back-orbit" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <g fill="#000000" stroke="#000000" stroke-width="16" stroke-linejoin="round">
+        <path d="M256 66 C242 98 235 126 235 152 V324 H241 L237 336 H275 L271 324 H277 V152 C277 126 270 98 256 66 Z"/>
+        <path d="M227 178 C214 212 198 262 190 310 L198 324 H227 Z"/>
+        <path d="M285 178 C298 212 314 262 322 310 L314 324 H285 Z"/>
+      </g>
+    </mask>
+
+    <mask id="mask-rocket" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <g transform="translate(256 236) rotate(-26)">
+        <path d="M-182 0 A182 64 0 0 0 182 0" stroke="#000000" stroke-width="23" stroke-linecap="round"/>
+      </g>
+    </mask>
+
+    <mask id="mask-front-orbit" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+      <rect width="512" height="512" fill="#ffffff"/>
+      <g transform="translate(256 236) rotate(-26)">
+        <circle cx="160.7" cy="30" r="17" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+
+  
+  <circle cx="256" cy="256" r="222" stroke="#D8B878" stroke-width="14"/>
+
+  
+  <path d="M118.27 395.45 A240 240 0 0 1 393.73 395.45 A196 196 0 0 1 118.27 395.45 Z" fill="#B49354"/>
+  <path d="M122 392.89 A240 240 0 0 1 390 392.89" stroke="#D8B878" stroke-width="8" stroke-linecap="round"/>
+
+  
+  <g mask="url(#mask-back-orbit)">
+    <g transform="translate(256 236) rotate(-26)">
+      <path d="M182 0 A182 64 0 0 0 -182 0" stroke="#B49354" stroke-width="8" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  
+  <g mask="url(#mask-rocket)" fill="#F4F2EB">
+    <path d="M256 66 C242 98 235 126 235 152 V324 H241 L237 336 H275 L271 324 H277 V152 C277 126 270 98 256 66 Z"/>
+    <path d="M227 178 C214 212 198 262 190 310 L198 324 H227 Z"/>
+    <path d="M285 178 C298 212 314 262 322 310 L314 324 H285 Z"/>
+  </g>
+
+  
+  <g mask="url(#mask-front-orbit)">
+    <g transform="translate(256 236) rotate(-26)">
+      <path d="M-182 0 A182 64 0 0 0 182 0" stroke="#D8B878" stroke-width="11" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(256 236) rotate(-26)">
+    <circle cx="160.7" cy="30" r="11" fill="#F4F2EB"/>
+  </g>
 </svg>

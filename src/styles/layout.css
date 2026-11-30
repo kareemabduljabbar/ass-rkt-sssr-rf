@@ -526,7 +526,7 @@
 }
 
 .breadcrumbs {
-  padding-top: clamp(28px, 3.2vw, 44px);
+  padding-top: 18px;
   margin-bottom: clamp(16px, 2vw, 24px);
   color: var(--ink-2);
   font-size: 12.5px;
