@@ -48,9 +48,6 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
             <th scope="col" className="cell-number">
               Стартовая масса
             </th>
-            <th scope="col" className="cell-number">
-              Нагрузка на НОО
-            </th>
             <th scope="col" className="cell-status">
               Статус
             </th>
@@ -106,13 +103,6 @@ export function ProductTable({ products, fromSearch }: ProductTableProps) {
                 <td data-label="Стартовая масса" className="cell-number">
                   {product.launch_mass_t !== null ? (
                     formatWithUnit(product.launch_mass_t, 'т')
-                  ) : (
-                    <MissingValue />
-                  )}
-                </td>
-                <td data-label="Нагрузка на НОО" className="cell-number">
-                  {product.payload_leo_t !== null ? (
-                    formatWithUnit(product.payload_leo_t, 'т')
                   ) : (
                     <MissingValue />
                   )}
