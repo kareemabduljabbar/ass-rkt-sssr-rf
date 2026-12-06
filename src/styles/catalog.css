@@ -422,7 +422,7 @@
   min-width: 230px;
 }
 
-.product-table .cell-year {
+.product-table tbody .cell-year {
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 500;
@@ -431,7 +431,7 @@
   white-space: nowrap;
 }
 
-.product-table .cell-index {
+.product-table tbody .cell-index {
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 500;
@@ -442,7 +442,7 @@
   text-align: center;
 }
 
-.product-table .cell-number {
+.product-table tbody .cell-number {
   color: var(--ink-2);
   font-size: 14px;
   font-weight: 500;
