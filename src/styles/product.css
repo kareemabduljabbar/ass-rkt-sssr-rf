@@ -151,6 +151,8 @@
 
 .meta-grid__item dd {
   min-width: 0;
+  color: var(--ink);
+  font-weight: 500;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -176,28 +178,32 @@
 
 .spec-row {
   display: grid;
-  grid-template-columns: minmax(180px, 45%) minmax(0, 1fr);
+  grid-template-columns: minmax(200px, 42%) minmax(0, 1fr);
   align-items: baseline;
   gap: 14px;
-  padding: 9px 0;
+  padding: 10px 0;
   border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 
 .spec-row dt {
   color: var(--ink-2);
+  font-weight: 500;
   line-height: 1.5;
 }
 
 .spec-row dd {
   min-width: 0;
-  text-align: right;
+  color: var(--ink);
+  font-weight: 500;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
 
 .spec-row dd .mono {
+  color: var(--ink);
   font-size: 14px;
+  font-weight: 500;
 }
 
 .product-actions {
@@ -443,8 +449,8 @@
   flex-direction: column;
   gap: 4px;
   margin-top: 8px;
-  font-size: 11.5px;
-  line-height: 1.4;
+  font-size: 12.5px;
+  line-height: 1.45;
 }
 
 .source-item__meta > div {
@@ -461,7 +467,7 @@
 .source-item__meta dd {
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   overflow-wrap: anywhere;
 }
 
@@ -492,10 +498,6 @@
   .spec-row {
     grid-template-columns: 1fr;
     gap: 2px;
-  }
-
-  .spec-row dd {
-    text-align: left;
   }
 
   .relation-row {
