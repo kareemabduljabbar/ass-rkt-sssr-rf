@@ -94,7 +94,7 @@
   border-radius: 2px;
   background: var(--accent-soft);
   color: var(--accent-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 9.5px;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -201,7 +201,7 @@
 
 .brand__eyebrow {
   color: var(--gold-on-dark);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.12em;
@@ -236,7 +236,7 @@
   display: block;
   margin-bottom: 6px;
   color: rgba(247, 244, 236, 0.66);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -293,7 +293,7 @@
   border: 1px solid rgba(247, 244, 236, 0.3);
   border-radius: 2px;
   color: rgba(247, 244, 236, 0.7);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.4;
 }
@@ -392,7 +392,7 @@
   border-radius: 999px;
   background: var(--brass-decor);
   color: var(--accent);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 600;
   line-height: 1;
@@ -476,7 +476,7 @@
 .site-footer__heading {
   margin-bottom: 10px;
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -519,7 +519,7 @@
   padding-block: 14px;
   border-top: 1px solid var(--line);
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;

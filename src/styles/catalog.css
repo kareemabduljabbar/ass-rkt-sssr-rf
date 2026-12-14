@@ -43,7 +43,7 @@
   border-radius: 2px;
   background: var(--accent);
   color: #fff;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
 }
 
@@ -191,7 +191,7 @@
 
 .choice__count {
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
 }
 
@@ -213,7 +213,7 @@
 .catalog-count {
   margin: 0;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 13px;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
@@ -558,7 +558,7 @@
 .picker-count {
   margin: 12px 0 8px;
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
 }
 
@@ -696,7 +696,7 @@
     content: attr(data-label);
     padding-top: 2px;
     color: var(--ink-2);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 10px;
     letter-spacing: 0.06em;
     line-height: 1.4;

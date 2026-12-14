@@ -52,7 +52,7 @@ export function MediaPlaceholder({ label = 'Фотоматериал не пре
           <path d="M160 336 H292" />
           <path d="M206 118 H246" />
         </g>
-        <g fontFamily="IBM Plex Mono, monospace" fontSize="12" fill="currentColor" opacity="0.55">
+        <g fontFamily="Golos Text, sans-serif" fontSize="12" fill="currentColor" opacity="0.55">
           <text x="40" y="392">АСС · РКТ СССР И РФ</text>
           <text x="458" y="392">FIG. — / PLACEHOLDER</text>
         </g>

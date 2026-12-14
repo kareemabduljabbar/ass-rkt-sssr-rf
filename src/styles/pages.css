@@ -55,7 +55,7 @@
 .timeline-year__title {
   grid-column: span 2;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   font-weight: 500;
   line-height: 1;
@@ -359,7 +359,7 @@
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--card);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12px;
 }
 
@@ -510,7 +510,7 @@
 
 .collection-card__meta dt {
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 9.5px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -518,7 +518,7 @@
 
 .collection-card__meta dd {
   margin: 0;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11.5px;
 }
 
@@ -693,7 +693,7 @@
 .stat-card dd {
   margin-top: 4px;
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 1.35rem;
   font-weight: 500;
   line-height: 1.2;
@@ -848,7 +848,7 @@
     content: attr(data-label);
     padding-top: 2px;
     color: var(--ink-2);
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: 10px;
     letter-spacing: 0.06em;
     line-height: 1.4;

@@ -6,9 +6,6 @@ import '@fontsource/golos-text/600.css';
 import '@fontsource/golos-text/700.css';
 import '@fontsource/golos-text/800.css';
 import '@fontsource/golos-text/900.css';
-import '@fontsource/ibm-plex-mono/400.css';
-import '@fontsource/ibm-plex-mono/500.css';
-import '@fontsource/ibm-plex-mono/600.css';
 import '@/styles/index.css';
 import App from './App';
 

@@ -115,7 +115,7 @@ legend {
 }
 
 .mono {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -364,7 +364,7 @@ legend {
   margin-top: 1px;
   border: 1px solid var(--danger);
   border-radius: 50%;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 600;
 }
@@ -493,7 +493,7 @@ legend {
   border-radius: 2px;
   background: var(--surface);
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -557,7 +557,7 @@ legend {
 }
 
 .result-badge__symbol {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-weight: 600;
 }
 
@@ -591,7 +591,7 @@ legend {
   padding: 3px 7px;
   border: 1px solid var(--line);
   border-radius: 2px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.05em;
@@ -724,7 +724,7 @@ legend {
 }
 
 .loading-state__label {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -869,7 +869,7 @@ legend {
 
 .data-table .cell-number {
   text-align: right;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.9em;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -880,7 +880,7 @@ legend {
 .ref-table td[data-label='Годы жизни'],
 .ref-table td[data-label='Первый пуск'],
 .ref-table td[data-label='Изделий в каталоге'] {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12.5px;
 }
 
@@ -959,7 +959,7 @@ legend {
   border-radius: 2px;
   background: var(--surface);
   color: var(--ink-2);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 9.5px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -967,7 +967,7 @@ legend {
 }
 
 .engine-count {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 0.9em;
   color: var(--ink-2);
 }
@@ -1007,7 +1007,7 @@ legend {
   border-radius: var(--radius);
   background: var(--card);
   color: var(--ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 12.5px;
   transition: border-color var(--transition), background-color var(--transition);
 }
